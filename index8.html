@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamenty Aksjomatyczne Przestrzeni Euklidesowej E⁴ Witolda Nawrota i ich Redukcja Konstrukcyjna w Arenie (E⁴, τ)</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --accent: #1e3a8a;
+    --accent-light: #eff6ff;
+    --border: #cbd5e1;
+    --theorem-bg: #f8fafc;
+    --theorem-border: #2563eb;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.72;
+    color: var(--text);
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .paper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--bg);
+    padding: 3.5rem 4rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+  }
+  header {
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  .series-tag {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  h1 {
+    font-size: 1.85rem;
+    line-height: 1.3;
+    color: #0f172a;
+    margin: 0.4rem 0 1rem 0;
+  }
+  .author {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.3rem;
+  }
+  .affiliation {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .abstract {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 1.8rem 0 2.2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .abstract-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .abstract p {
+    margin: 0;
+    font-size: 0.97rem;
+    text-align: justify;
+  }
+  .keywords {
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 1.38rem;
+    color: #0f172a;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.35rem;
+    margin-top: 2.3rem;
+    margin-bottom: 1rem;
+  }
+  h3 {
+    font-size: 1.12rem;
+    color: var(--accent);
+    margin-top: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+  h4 {
+    font-size: 1.02rem;
+    color: #1e293b;
+    margin-top: 1.2rem;
+    margin-bottom: 0.45rem;
+  }
+  p {
+    margin: 0 0 1rem 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 0.5rem 0 1.2rem 1.5rem;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 0.55rem;
+    text-align: justify;
+  }
+  .axiom-box, .theorem-box, .note-box {
+    background: var(--theorem-bg);
+    border: 1px solid #dbeafe;
+    border-left: 4px solid var(--theorem-border);
+    padding: 1rem 1.35rem;
+    margin: 1.2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .note-box {
+    border-left-color: #64748b;
+    background: #f8fafc;
+  }
+  .eq {
+    display: block;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.08rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  .qed {
+    float: right;
+    font-weight: bold;
+    color: var(--accent);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eff6ff;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .paper {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<article class="paper">
+        <header>
+    <div class="series-tag">Fundamenty Aksjomatyczne i Matematyczne Areny (<em>E</em><sup>4</sup>, &tau;) — Praca Bazowa (Wersja v63)</div>
+    <h1>Fundamenty Aksjomatyczne Przestrzeni Euklidesowej <em>E</em><sup>4</sup> Witolda Nawrota i ich Redukcja Konstrukcyjna dla Klas Teorii Fizycznych w Arenie (<em>E</em><sup>4</sup>, &tau;)</h1>
+    <div class="author">Jarosław Biesiadziński</div>
+    <div class="affiliation">Wprowadzenie aksjomatyczne, aparat różniczkowo-algebraiczny i dowód minimalności dla dowolnych teorii opartych na fundamencie euklidesowym (<em>E</em><sup>4</sup>, &tau;)</div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Streszczenie</div>
+    <p>
+      Niniejszy artykuł stanowi uniwersalne wprowadzenie formalne i matematyczne do całej klasy teorii
+      fizycznych opartych na minimalnym fundamencie euklidesowym — płaskiej, czterowymiarowej przestrzeni
+      <em>E</em><sup>4</sup> oraz zewnętrznym parametrze ewolucji (Superczasie &tau;) — zapoczątkowanym przez
+      Witolda Nawrota. Wykazano, że trzy wyjściowe postulaty kinematyczne modelu <em>E</em><sup>4</sup> (wymiar
+      <em>D</em> = 4 o sygnaturze dodatnio określonej (+,+,+,+), ściśle monotoniczny Superczas &tau; oraz zasada
+      stałej prędkości <em>c</em> każdego obiektu i zaburzenia względem &tau;) można ująć w ramy spójnej architektury warunkowej: w klasie rozmaitości spełniających przesłanki strukturalne G1–G4 oraz Q1–Q4 z zakresu geometrii form różniczkowych, symetrii oraz analizy funkcjonalnej geometria tła jest globalnie izometryczna z <em>E</em><sup>4</sup> (nie przesądzając, że założenia te są konieczne dla każdej fizycznie sensownej teorii). Ponadto zbudowano kompletny, neutralny względem wyboru konkretnego
+      modelu aparat matematyczny areny (<em>E</em><sup>4</sup>, &tau;) — obejmujący rachunek form różniczkowych
+      i operator Hodge&rsquo;a, własność Markowa i dodatniość odbicia Osterwaldera–Schradera, lokalne pola
+      cechowania z kowariantnym więzem stożkowo-osiowym oraz algebry Clifforda <em>Cl</em>(0, 4) i
+      <em>Cl</em>(1, 4). Konstrukcja ta stanowi wspólny fundament dla szerokiego spektrum dalszych opracowań:
+      od kwantowych teorii cechowania i grawitacji (w tym E<sup>4</sup>SM+G oraz modeli unifikacyjnych),
+      przez teorie ciągłego ośrodka <em>E</em><sup>4</sup>, aż po dyskretne i emergentne modele czasoprzestrzeni.
+    </p>
+    <div class="keywords">
+      <strong>Słowa kluczowe:</strong> przestrzeń euklidesowa <em>E</em><sup>4</sup>, Superczas &tau;, model Witolda Nawrota, minimalność euklidesowa, dodatniość odbicia Osterwaldera–Schradera, algebra Clifforda <em>Cl</em>(1, 4), teorie euklidesowe <em>E</em><sup>4</sup>.
+    </div>
+  </section>
+
+  <h2>1. Wprowadzenie i konwencje notacyjne</h2>
+  <p>
+    W standardowym sformułowaniu fizyki relatywistycznej i kwantowej czasoprzestrzeń Minkowskiego o sygnaturze
+    pseudoeuklidesowej (+, &minus;, &minus;, &minus;) przyjmuje się jako pierwotną, niepodważalną scenę zjawisk.
+    Podejście to wymusza jednak stosowanie formalnej rotacji Wicka (<em>t</em> &rarr; &minus;<em>i</em>&tau;<sub><em>E</em></sub>)
+    w celu zapewnienia zbieżności kwantowych całek po trajektoriach oraz prowadzi do trudności w pogodzeniu
+    geometrycznego opisu grawitacji, pól cechowania i dynamiki ośrodków ciągłych z kwantową teorią pola.
+  </p>
+  <p>
+    Alternatywną drogę zaproponował Witold Nawrot, przyjmując jako obiektywną arenę rzeczywistości płaską,
+    czterowymiarową przestrzeń euklidesową <em>E</em><sup>4</sup> wyposażoną w zewnętrzny parametr ewolucji
+    (Superczas &tau;) oraz zasadę stałej prędkości <em>c</em> każdego obiektu i grzbietu fali względem &tau;.
+    Celem niniejszej pracy bazowej jest nie tylko wykazanie, że same aksjomaty Nawrota wynikają z głębszych
+    wymogów spójności analitycznej i geometrycznej, lecz także dostarczenie uniwersalnego, samowystarczalnego
+    aparatu matematycznego (analizy różniczkowej i form na <em>E</em><sup>4</sup>, odbicia Osterwaldera–Schradera,
+    cechowania oraz algebry Clifforda), na którym można budować dowolne teorie fizyczne osadzone w arenie
+    (<em>E</em><sup>4</sup>, &tau;) — w szczególności kwantowe rekonstrukcje oddziaływań i grawitacji (np.
+    E<sup>4</sup>SM+G), modele unifikacyjne (GUT), teorie ośrodków ciągłych <em>E</em><sup>4</sup> oraz inne
+    konstrukcje euklidesowe rozwijające ideę Nawrota.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Poziom struktury</th>
+        <th>Współrzędne i indeksy</th>
+        <th>Metryka i konwencje podstawowe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bazowa przestrzeń euklidesowa <em>E</em><sup>4</sup></strong></td>
+        <td><em>X</em><sup>&mu;</sup> = (<em>X</em><sup>1</sup>, <em>X</em><sup>2</sup>, <em>X</em><sup>3</sup>, <em>X</em><sup>4</sup>)<br>(&mu;, &nu; &isin; {1, 2, 3, 4})</td>
+        <td>Dodatnio określona metryka euklidesowa:<br>&delta;<sub>&mu;&nu;</sub> = &delta;<sup>&mu;&nu;</sup> = diag(+1, +1, +1, +1)</td>
+      </tr>
+      <tr>
+        <td><strong>Zewnętrzny parametr ewolucji</strong></td>
+        <td>&tau; &isin; &#8477;<sub>+</sub> (<em>d</em>&tau; &gt; 0)</td>
+        <td>Uniwersalny, ściśle monotoniczny Superczas; współrzędna łuku ewolucyjnego <em>X</em><sup>0</sup> &equiv; <em>c</em>&tau;</td>
+      </tr>
+      <tr>
+        <td><strong>5-wymiarowa arena kinematyczna (<em>E</em><sup>4</sup>, &tau;)</strong></td>
+        <td><em>X</em><sup><em>A</em></sup> = (<em>X</em><sup>0</sup>, <em>X</em><sup>1</sup>, <em>X</em><sup>2</sup>, <em>X</em><sup>3</sup>, <em>X</em><sup>4</sup>)<br>(<em>A</em>, <em>B</em> &isin; {0, 1, 2, 3, 4})</td>
+        <td>Metryka stożkowa 5D przestrzeni stycznej:<br><em>G</em><sub><em>AB</em></sub> = <em>G</em><sup><em>AB</em></sup> = diag(+1, &minus;1, &minus;1, &minus;1, &minus;1)</td>
+      </tr>
+      <tr>
+        <td><strong>Prędkość w <em>E</em><sup>4</sup></strong></td>
+        <td><em>u</em><sup>&mu;</sup> &equiv; <em>&#7818;</em><sup>&mu;</sup> = <em>dX</em><sup>&mu;</sup> / <em>d</em>&tau;</td>
+        <td>Norma euklidesowa: &delta;<sub>&mu;&nu;</sub><em>&#7818;</em><sup>&mu;</sup><em>&#7818;</em><sup>&nu;</sup> = <em>c</em><sup>2</sup></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Fundamenty Aksjomatyczne <em>E</em><sup>4</sup> Witolda Nawrota</h2>
+  <p>
+    Cały formalizm modelu <em>E</em><sup>4</sup> opiera się na trzech wyjściowych postulatach dotyczących struktury przestrzeni euklidesowej, parametru ewolucji oraz stałej prędkości propagacji.
+  </p>
+
+  <div class="axiom-box">
+    <strong>Aksjomat I (Płaska arena <em>E</em><sup>4</sup>):</strong> Rzeczywistość fizyczna jest osadzona w płaskiej, 4-wymiarowej przestrzeni euklidesowej <em>E</em><sup>4</sup> o kartezjańskich współrzędnych <em>X</em><sup>&mu;</sup> (&mu; = 1, 2, 3, 4) i dodatnio określonej metryce &delta;<sub>&mu;&nu;</sub> = diag(+1, +1, +1, +1).
+  </div>
+
+  <div class="axiom-box">
+    <strong>Aksjomat II (Zewnętrzny Superczas &tau;):</strong> Istnieje uniwersalny, zewnętrzny i ściśle monotoniczny parametr porządkujący ewolucję wszystkich stanów fizycznych — Superczas &tau; &isin; &#8477;<sub>+</sub> (<em>d</em>&tau; &gt; 0).
+  </div>
+
+  <div class="axiom-box">
+    <strong>Aksjomat III (Zasada stałej prędkości <em>c</em>):</strong> Każdy obiekt, cząstka i grzbiet fali porusza się w <em>E</em><sup>4</sup> ze stałą co do wartości prędkością <em>c</em> względem Superczasu &tau;:
+    <span class="eq">&delta;<sub>&mu;&nu;</sub> <em>&#7818;</em><sup>&mu;</sup> <em>&#7818;</em><sup>&nu;</sup> = <em>c</em><sup>2</sup></span>
+  </div>
+
+    <h2>3. Twierdzenie o Minimalności i Aparat Matematyczny Areny (<em>E</em><sup>4</sup>, &tau;)</h2>
+  <p>
+    Poniższy wywód formułuje zestaw precyzyjnych przesłanek strukturalnych G1–G4 oraz Q1–Q4 z zakresu teorii form różniczkowych, geometrii riemannowskiej i konstruktywnej analizy funkcjonalnej, wykazując warunkowo, że w klasie modeli spełniających te założenia arena bazowa jest globalnie izometryczna z <em>E</em><sup>4</sup> (nie przesądzając o konieczności tych założeń dla każdej teorii fizycznej), a następnie
+    buduje na tej podstawie kompletny aparat różniczkowy, całkowy, miarowy, cechowania i spinorowy wymagany
+    przez dowolną teorię pola lub ośrodka ciągłego osadzoną w (<em>E</em><sup>4</sup>, &tau;).
+  </p>
+
+  <div class="note-box">
+    <strong>Struktura konstrukcyjna Sekcji 3:</strong> Podsekcja <strong>3.1</strong> wyłania wymiar <em>D</em> = 4
+    oraz sygnaturę euklidesową (+,+,+,+) z Założenia minimalności euklidesowej (redukcja Aksjomatu I).
+    Podsekcja <strong>3.2</strong> ustala zwięzłe konwencje orientacji, form różniczkowych i zmiennych linkowych na <em>E</em><sup>4</sup>.
+    Podsekcja <strong>3.3</strong> dowodzi własności Markowa i dodatniości odbicia Osterwaldera–Schradera (OS)
+    wraz z rekonstrukcją przestrzeni Hilberta &#8459;. Podsekcja <strong>3.4</strong> formułuje lokalną symetrię
+    cechowania i kowariantne więzy redukcji obserwatora, Podsekcja <strong>3.5</strong> konstruuje algebry
+    Clifforda <em>Cl</em>(0, 4) oraz <em>Cl</em>(1, 4), natomiast Podsekcja <strong>3.6</strong> wyprowadza
+    Superczas &tau; oraz stałą <em>c</em> (redukcja Aksjomatów II i III).
+  </div>
+
+  <h3>3.1. Zakres twierdzeń i rozdzielenie wyników: klasyfikacja geometrii tła oraz rekonstrukcja kwantowa na kracie</h3>
+  <p>
+    W tej podsekcji rozpatrujemy dwa odrębne zagadnienia: <strong>klasyfikację geometrii tła</strong> oraz <strong>rekonstrukcję kwantową w regularyzacji kratowej</strong>. Posługują się one różnymi przesłankami i prowadzą do różnych wniosków — żaden z tych wyników nie jest wyprowadzany z drugiego, a ich zestawienie nie przesądza o konieczności tych założeń dla każdej teorii fizycznej.
+  </p>
+
+  <div class="note-box">
+    <strong>Architektura logiczna Sekcji 3.1 (rozdzielenie dwóch filarów):</strong>
+    <ul style="margin: 0.45rem 0 0.35rem 1.4rem;">
+      <li><strong>Filar I — Klasyfikacja geometrii tła (wynik klasyczny, Podsekcje 3.1.2–3.1.4):</strong><br>
+      <em>Założenia:</em> przesłanki geometryczne <strong>G1–G4</strong> (wraz z dodatnią określonością metryki riemannowskiej).<br>
+      <em>Wniosek geometryczny:</em> w tej klasie założeń rozmaitość ma wymiar <em>D</em> = 4, jest płaska (<em>K</em> = 0, Riem(<em>g</em>) &equiv; 0) i globalnie izometryczna z <em>E</em><sup>4</sup> = (&#8477;<sup>4</sup>, &delta;).<br>
+      <em>Zakres wniosku:</em> jest to warunkowa klasyfikacja geometrii tła. Nie konstruuje ona miary probabilistycznej, przestrzeni stanów, operatora transferu ani teorii kwantowej pola.</li>
+      <li><strong>Filar II — Rekonstrukcja kwantowa na kracie (wynik analityczny, Podsekcja 3.1.5):</strong><br>
+      <em>Założenia:</em> przesłanki kwantowo-kratowe <strong>Q1–Q4</strong> przy ustalonym kroku sieci <em>a</em> &gt; 0 (obejmujące osobno warunki dotyczące miary referencyjnej, całkowalności wagi, dodatniości odbicia OS oraz realizacji operatora przejścia).<br>
+      <em>Wniosek kwantowo-analityczny:</em> przy spełnieniu tych warunków można znormalizować miarę probabilistyczną &mu;, zrekonstruować rzeczywistą przestrzeń Hilberta &#8459;<sub>OS</sub> (w tym sektor fizyczny &#8459;<sub>phys</sub>) i otrzymać samosprzężony operator transferu <em>T</em><sub><em>a</em></sub> będący kontrakcją, a na odpowiedniej podprzestrzeni zdefiniować jego nieujemny generator spektralny <em>H</em><sub><em>a</em></sub> &ge; 0.<br>
+      <em>Zakres wniosku:</em> jest to rekonstrukcja w regularyzacji kratowej dla ustalonego <em>a</em> &gt; 0. Nie dowodzi ona istnienia granicy kontinuum <em>a</em> &rarr; 0, oddziałującej teorii w kontinuum ani luki masowej.</li>
+      <li><strong>Relacja między wynikami i ograniczenie ogólne:</strong>
+      Przesłanki <strong>G1–G4</strong> same nie implikują <strong>Q1–Q4</strong>, a <strong>Q1–Q4</strong> same nie implikują klasyfikacji geometrii z Filaru I. Zestawienie obu wyników tworzy wspólny aparat dla dalszych modeli, ale nie stanowi dowodu, że geometria wymusza rekonstrukcję kwantową ani że rekonstrukcja kwantowa wymusza tę geometrię. Oba wyniki mają charakter warunkowy i nie wyprowadzają bez dodatkowych założeń uniwersalnego Superczasu &tau;, zasady stałej prędkości <em>c</em>, konkretnej dynamiki pól ani pełnej teorii fizycznej (zagadnienia te są przedmiotem Podsekcji 3.3–3.6 oraz Dodatku A).</li>
+    </ul>
+  </div>
+
+  <h4>3.1.1. Konwencje ogólne dla Filaru I (geometria tła)</h4>
+  <p>
+    Celem tej podsekcji jest wskazanie dostatecznych warunków, przy których geometria tła jest globalnie izometryczna z <em>E</em><sup>4</sup> = (&#8477;<sup>4</sup>, &delta;), oraz opis odrębnych warunków rekonstrukcji przestrzeni stanów na skończonej kracie. Wynik ma charakter <strong>warunkowy</strong>: nie dowodzi konieczności przyjętych przesłanek dla każdej teorii fizycznej.
+  </p>
+  <p>
+    Niech (<em>M</em>, <em>g</em>) będzie niepustą, gładką, spójną i zorientowaną rozmaitością bez brzegu, wymiaru <em>D</em> &ge; 3, z dodatnio określoną metryką riemannowską. Dodatnia określoność jest tutaj <strong>założeniem</strong>, a nie wnioskiem z samodualności. Niech <em>P</em> &rarr; <em>M</em> będzie wiązką główną o zwartej grupie Liego <em>G</em>, a &langle;&middot;, &middot;&rangle;<sub>&#120100;</sub> dodatnio określonym, Ad(<em>G</em>)-niezmienniczym iloczynem skalarnym na jej algebrze Liego.
+  </p>
+  <p>
+    W konwencji geometrycznej <em>A</em> jest koneksją, <em>F</em><sub><em>A</em></sub> = <em>dA</em> + <em>A</em> &wedge; <em>A</em> jej krzywizną, a <em>e</em> &gt; 0 stałą sprzężenia (w konwencji fizycznej <em>e</em> = <em>g</em><sub>YM</sub>; tu rezerwujemy symbol <em>g</em> wyłącznie dla metryki). Przyjmujemy &hbar; = 1 i normalizację:
+  </p>
+  <span class="eq"><em>S</em><sub>YM</sub>[<em>A</em>; <em>g</em>] = (1 / 2<em>e</em><sup>2</sup>) &int;<sub><em>M</em></sub> &langle;<em>F</em><sub><em>A</em></sub> &wedge; &starf;<sub><em>g</em></sub><em>F</em><sub><em>A</em></sub>&rangle;<sub>&#120100;</sub> = (1 / 4<em>e</em><sup>2</sup>) &int;<sub><em>M</em></sub> &langle;<em>F</em><sub>&mu;&nu;</sub>, <em>F</em><sup>&mu;&nu;</sup>&rangle;<sub>&#120100;</sub> <em>d</em>vol<sub><em>g</em></sub></span>
+  <p>
+    Na niezwartym <em>M</em> rozważamy koneksje o skończonym działaniu, a przy wyprowadzaniu równań pola — wariacje o zwartym nośniku.
+  </p>
+
+  <h4>3.1.2. Przesłanki geometryczne</h4>
+  <div class="axiom-box">
+    <strong>Przesłanki geometryczne G1–G4 (dla Twierdzeń I.A.1 i I.A.2):</strong>
+    <ol style="margin: 0.45rem 0 0.3rem 1.4rem;">
+      <li><strong>G1 — rzeczywista samodualność 2-form i zachowanie stopnia przez operator Hodge&rsquo;a:</strong>
+        Niech <em>M</em> będzie gładką, zorientowaną rozmaitością riemannowską o wymiarze <em>D</em> &ge; 3, z dodatnio określoną metryką <em>g</em>. Przyjmujemy jako założenie strukturalne, że operator Hodge&rsquo;a wyznaczony przez <em>g</em> i orientację, ograniczony do 2-form, jest rzeczywistym endomorfizmem włókna (dla każdego <em>p</em> &isin; <em>M</em>):
+        <span class="eq">&starf;<sub><em>g</em>,<em>p</em></sub> : &Lambda;<sup>2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em> &longrightarrow; &Lambda;<sup>2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em></span>
+        (bez dodatkowego utożsamienia form różnych stopni). Jest to dodatkowe założenie <strong>G1</strong>; nie wynika ono z samego istnienia operatora Hodge&rsquo;a ani z samej dodatniej określoności metryki. W wymiarze <em>D</em> operator Hodge&rsquo;a ma bowiem typ &starf;<sub><em>g</em></sub> : &Lambda;<sup>2</sup><em>T</em><sup>*</sup><em>M</em> &rarr; &Lambda;<sup><em>D</em>&minus;2</sup><em>T</em><sup>*</sup><em>M</em>; zgodność tego typu z założonym endomorfizmem wymusza <em>D</em> &minus; 2 = 2, a zatem <strong><em>D</em> = 4</strong>. Dla dodatnio określonej metryki w wymiarze 4 zachodzi &starf;<sub><em>g</em></sub><sup>2</sup> = +id na 2-formach, skąd otrzymujemy rzeczywisty rozkład włóknisty
+        <span class="eq">&Lambda;<sub>&#8477;</sub><sup>2</sup><em>T</em><sup>*</sup><em>M</em> = &Lambda;<sub>+</sub><sup>2</sup> &oplus; &Lambda;<sub>&minus;</sub><sup>2</sup>, &emsp; &Lambda;<sub>&plusmn;</sub><sup>2</sup> = {&omega; &isin; &Lambda;<sup>2</sup><em>T</em><sup>*</sup><em>M</em> : &starf;<sub><em>g</em></sub>&omega; = &plusmn;&omega;}</span>
+        w którym wymiar włókien obu podprzestrzeni własnych wynosi po <strong>3</strong>.<br>
+        <em>Zakres wniosku:</em> <strong>G1</strong> wyprowadza <em>D</em> = 4 warunkowo, przy przyjętym wymogu, że &starf;<sub><em>g</em></sub> jest endomorfizmem rzeczywistego włókna 2-form. Nie jest to bezwarunkowy wniosek z geometrii riemannowskiej ani twierdzenie, że każda teoria fizyczna musi spełniać <strong>G1</strong>.
+      </li>
+      <li><strong>G2 — maksymalna symetria metryki:</strong> Pełna grupa izometrii tła spełnia dim&nbsp;Isom(<em>M</em>, <em>g</em>) = <em>D</em>(<em>D</em> + 1)/2. Jest to warunek dotyczący metryki; sam stan <em>F</em><sub><em>A</em></sub> = 0 nie implikuje tego warunku.</li>
+      <li><strong>G3 — globalna homotetia właściwa:</strong> Istnieje dyfeomorfizm <em>f</em> : <em>M</em> &rarr; <em>M</em> i stała &lambda; &gt; 0, &lambda; &ne; 1, takie że <em>f</em><sup>*</sup><em>g</em> = &lambda;<sup>2</sup><em>g</em>. Parametr &lambda; skaluje długości, a &lambda;<sup>2</sup> — metrykę.</li>
+      <li><strong>G4 — warunki globalne:</strong> Rozmaitość (<em>M</em>, <em>g</em>) jest geodezyjnie zupełna i jednospójna (&pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}).</li>
+    </ol>
+  </div>
+  <p>
+    Przesłanki te są dostateczne; nie twierdzimy, że tworzą logicznie niezależny ani najmniejszy możliwy zestaw. W szczególności globalna homotetia jest mocnym warunkiem geometrycznym i nie wynika z klasycznej niezmienniczości Weylowskiej działania.
+  </p>
+
+  <h4>3.1.3. Klasyfikacja geometrii</h4>
+  <div class="theorem-box">
+    <strong>Twierdzenie I.A.1 (Niepustość klasy modeli klasycznych):</strong>
+    Przestrzeń euklidesowa <strong>(&#8477;<sup>4</sup>, &delta;) = <em>E</em><sup>4</sup></strong>, ze standardową orientacją, trywialną wiązką główną <em>P</em> = &#8477;<sup>4</sup> &times; <em>G</em>, koneksją próżniową <em>A</em> = 0 (<em>F</em><sub><em>A</em></sub> = 0) oraz globalną homotetią <em>f</em>(<em>x</em>) = &lambda;<em>x</em> (&lambda; &gt; 0, &lambda; &ne; 1), spełnia wszystkie przesłanki geometryczne <strong>G1–G4</strong> oraz własności działania z 3.1.4.
+  </div>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie I.A.2 (Warunkowa jednoznaczność areny — Teza I.A):</strong>
+    Każda gładka, spójna, zupełna, jednospójna i zorientowana rozmaitość riemannowska (<em>M</em><sup><em>D</em></sup>, <em>g</em>) spełniająca konwencje z 3.1.1 oraz przesłanki <strong>G1–G4</strong> ma wymiar <strong><em>D</em> = 4</strong>, zerową krzywiznę sekcyjną (<strong><em>K</em> = 0</strong>, Riem(<em>g</em>) &equiv; 0) i jest globalnie izometryczna z <strong>(&#8477;<sup>4</sup>, &delta;) = <em>E</em><sup>4</sup></strong> (odtwarzając warunkowo <strong>Aksjomat I Witolda Nawrota</strong>).
+  </div>
+
+  <p><strong>Dowód Twierdzeń I.A.1 oraz I.A.2 (pełny wywód w 5 krokach):</strong></p>
+  <ol>
+    <li><strong>Krok 1 (Teoria form) — Przesłanka G1 wymusza <em>D</em> = 4 i rozkład (3, 3):</strong>
+      Z definicji operatora Hodge&rsquo;a na zorientowanej rozmaitości riemannowskiej wymiaru <em>D</em> jego ograniczenie do 2-form (w tym do 2-formy krzywizny <em>F</em><sub><em>A</em></sub>) ma typ
+      &starf;<sub><em>g</em>,<em>p</em></sub> : &Lambda;<sup>2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em> &rarr; &Lambda;<sup><em>D</em>&minus;2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em>.
+      Zgodność tego typu z założeniem <strong>G1</strong> (&Lambda;<sup>2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em> &rarr; &Lambda;<sup>2</sup><em>T</em><sub><em>p</em></sub><sup>*</sup><em>M</em>) wymusza równość stopni <em>D</em> &minus; 2 = 2, a zatem <strong><em>D</em> = 4</strong> (niezależnie od przesłanek <strong>G2–G4</strong>).
+      Dla dodatnio określonej metryki riemannowskiej w wymiarze <em>D</em> = 4 zachodzi &starf;<sub><em>g</em></sub><sup>2</sup>|<sub>&Lambda;<sup><em>k</em></sup></sub> = (&minus;1)<sup><em>k</em>(4&minus;<em>k</em>)</sup><em>I</em>, więc na 2-formach &starf;<sub><em>g</em></sub><sup>2</sup> = +id, a rzutniki <em>P</em><sub>&plusmn;</sub> = &frac12;(<em>I</em> &plusmn; &starf;<sub><em>g</em></sub>) indukują rzeczywisty rozkład włóknisty na dwie podwiązki własne o wymiarze włókien równym <strong>3</strong> każda:
+      <span class="eq">&Lambda;<sub>&#8477;</sub><sup>2</sup><em>T</em><sup>*</sup><em>M</em> = &Lambda;<sub>+</sub><sup>2</sup> &oplus; &Lambda;<sub>&minus;</sub><sup>2</sup>, &emsp; &Lambda;<sub>&plusmn;</sub><sup>2</sup> = {&omega; &isin; &Lambda;<sup>2</sup><em>T</em><sup>*</sup><em>M</em> : &starf;<sub><em>g</em></sub>&omega; = &plusmn;&omega;}</span>
+    </li>
+    <li><strong>Krok 2 (Maksymalna symetria z G2) — Stałość krzywizny sekcyjnej sec<sub><em>g</em></sub> &equiv; <em>K</em> (bez założenia istnienia odbić):</strong>
+      Niech <em>H</em> = Isom(<em>M</em>, <em>g</em>) będzie pełną grupą izometrii. Na mocy <em>twierdzenia Myersa–Steenroda</em> (1939) jest to grupa Liego działająca gładko na <em>M</em>. Z przesłanki <strong>G2</strong> oraz Kroku 1 (<em>D</em> = 4) otrzymujemy:
+      <span class="eq">dim&nbsp;<em>H</em> = <em>D</em>(<em>D</em> + 1)/2 = 10</span>
+      <em>Stabilizator i reprezentacja izotropii:</em> Ustalmy dowolny punkt <em>p</em> &isin; <em>M</em>. Jego stabilizator <em>H</em><sub><em>p</em></sub> działa przez różniczkę na przestrzeni stycznej, dając homomorfizm:
+      <span class="eq">&rho;<sub><em>p</em></sub> : <em>H</em><sub><em>p</em></sub> &rarr; O(<em>T</em><sub><em>p</em></sub><em>M</em>, <em>g</em><sub><em>p</em></sub>) &cong; O(4), &emsp; <em>h</em> &map; (<em>dh</em>)<sub><em>p</em></sub></span>
+      Homomorfizm ten jest wierny: izometria ustalająca punkt <em>p</em> i mająca w nim różniczkę równą identyczności jest identycznością na całej spójnej rozmaitości <em>M</em> (wynika to z zachowywania geodezyjnych i lokalnych odwzorowań wykładniczych oraz propagowania lokalnej identyczności po spójnej rozmaitości). Różniczka homomorfizmu &rho;<sub><em>p</em></sub> jest więc injektywna, skąd dim&nbsp;<em>H</em><sub><em>p</em></sub> &le; 6.<br>
+      <em>Tranzytywność działania na rozmaitości:</em> Wzór na wymiar orbity daje:
+      <span class="eq">10 = dim&nbsp;<em>H</em> = dim(<em>H</em> &middot; <em>p</em>) + dim&nbsp;<em>H</em><sub><em>p</em></sub> &le; 4 + 6 = 10</span>
+      Obie granice są osiągnięte dla każdego punktu: dim(<em>H</em> &middot; <em>p</em>) = 4 oraz dim&nbsp;<em>H</em><sub><em>p</em></sub> = 6. Każda orbita <em>H</em> &middot; <em>p</em> jest otwarta, ponieważ mapa orbitowa ma pełną rangę. Orbity tworzą rozłączny podział <em>M</em> na zbiory otwarte; spójność <em>M</em> wymusza istnienie dokładnie jednej orbity — działanie <em>H</em> jest zatem tranzytywne.<br>
+      <em>Składowa tożsamości — bez założenia istnienia odbić:</em> Oznaczmy przez <em>H</em><sub><em>p</em></sub><sup>0</sup> składową tożsamości stabilizatora. Jej obraz przez &rho;<sub><em>p</em></sub> jest spójny i zawiera identyczność, a zatem leży w SO(4). Ponieważ różniczka &rho;<sub><em>p</em></sub> jest injektywna, a obie algebry Liego mają wymiar 6, jej obraz jest całą algebrą &#120112;&#120108;(4). Ograniczenie &rho;<sub><em>p</em></sub> do <em>H</em><sub><em>p</em></sub><sup>0</sup> jest więc lokalnym dyfeomorfizmem w otoczeniu identyczności; jego obraz zawiera otwarte otoczenie identyczności w SO(4) i jest otwartą podgrupą. Ponieważ grupa SO(4) jest spójna, otrzymujemy:
+      <span class="eq">&rho;<sub><em>p</em></sub>(<em>H</em><sub><em>p</em></sub><sup>0</sup>) = SO(4)</span>
+      Wniosek ten dotyczy obrotów zachowujących orientację przestrzeni stycznej: <strong>nie zakładamy ani nie wyprowadzamy tutaj istnienia izometrii odwracających orientację</strong> (pełny stabilizator może mieć dodatkowe składowe, lecz nie są one potrzebne do dowodu).<br>
+      <em>Izotropia na płaszczyznach i stałość krzywizny:</em> Grupa SO(4) działa tranzytywnie na niezorientowanych 2-płaszczyznach w <em>T</em><sub><em>p</em></sub><em>M</em> — dla dowolnych dwóch takich płaszczyzn można wybrać bazy ortonormalne i uzupełnić je do dodatnio zorientowanych baz całej przestrzeni stycznej, a odwzorowanie jednej pełnej bazy na drugą należy wówczas do SO(4) i przenosi pierwszą płaszczyznę na drugą. Ponieważ krzywizna sekcyjna nie zależy od orientacji płaszczyzny i jest niezmiennicza względem izometrii, w punkcie <em>p</em> nie zależy ona od wyboru 2-płaszczyzny &sigma; &sub; <em>T</em><sub><em>p</em></sub><em>M</em>, natomiast tranzytywność działania <em>H</em> na <em>M</em> zapewnia niezależność od punktu <em>p</em>. Istnieje zatem jedna stała <em>K</em> &isin; &#8477; taka, że <strong>sec<sub><em>g</em></sub>(<em>p</em>, &sigma;) = <em>K</em></strong> dla każdego <em>p</em> &isin; <em>M</em> i każdej 2-płaszczyzny &sigma; &sub; <em>T</em><sub><em>p</em></sub><em>M</em>.
+    </li>
+    <li><strong>Krok 3 (Globalna homotetia z G3) — Skalowanie krzywizny sekcyjnej i wymuszenie płaskości <em>K</em> = 0:</strong>
+      Rozważmy stałe przeskalowanie metryki <em>g&#771;</em> = &lambda;<sup>2</sup><em>g</em> (&lambda; &gt; 0). Ponieważ koneksja Leviego–Civity jest niezmiennicza względem stałej homotetii (&nabla;<sup><em>g&#771;</em></sup> = &nabla;<sup><em>g</em></sup>), tensor krzywizny Riemanna typu (1, 3) pozostaje niezmieniony (<em>R</em><sub><em>g&#771;</em></sub>(<em>X</em>, <em>Y</em>)<em>Z</em> = <em>R</em><sub><em>g</em></sub>(<em>X</em>, <em>Y</em>)<em>Z</em>), natomiast tensor typu (0, 4) oraz kwadrat pola dwuwektora bazy ortonormalnej skalują się odpowiednio jako:
+      <span class="eq"><em>g&#771;</em>(<em>R</em><sub><em>g&#771;</em></sub>(<em>u</em>, <em>v</em>)<em>v</em>, <em>u</em>) = &lambda;<sup>2</sup> <em>g</em>(<em>R</em><sub><em>g</em></sub>(<em>u</em>, <em>v</em>)<em>v</em>, <em>u</em>), &emsp; |<em>u</em> &wedge; <em>v</em>|<sub><em>g&#771;</em></sub><sup>2</sup> = &lambda;<sup>4</sup> |<em>u</em> &wedge; <em>v</em>|<sub><em>g</em></sub><sup>2</sup></span>
+      Stąd krzywizna sekcyjna dowolnej 2-płaszczyzny &sigma; = span{<em>u</em>, <em>v</em>} &sub; <em>T</em><sub><em>p</em></sub><em>M</em> spełnia relację skalowania:
+      <span class="eq">sec<sub>&lambda;<sup>2</sup><em>g</em></sub>(<em>p</em>, &sigma;) = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">&lambda;<sup>2</sup> <em>g</em>(<em>R</em><sub><em>g</em></sub>(<em>u</em>, <em>v</em>)<em>v</em>, <em>u</em>)</span><span style="display:block; padding:0 3px;">&lambda;<sup>4</sup> |<em>u</em> &wedge; <em>v</em>|<sub><em>g</em></sub><sup>2</sup></span></span> = &lambda;<sup>&minus;2</sup> sec<sub><em>g</em></sub>(<em>p</em>, &sigma;) = &lambda;<sup>&minus;2</sup><em>K</em></span>
+      Z drugiej strony, z naturalności krzywizny sekcyjnej względem izometrii oraz stałości <em>K</em> na <em>M</em> (Krok 2) dla homotetii <em>f</em> : <em>M</em> &rarr; <em>M</em> spełniającej <em>f</em><sup>*</sup><em>g</em> = &lambda;<sup>2</sup><em>g</em> (<strong>G3</strong>) mamy:
+      <span class="eq">sec<sub><em>f</em><sup>*</sup><em>g</em></sub>(<em>p</em>, &sigma;) = sec<sub><em>g</em></sub>(<em>f</em>(<em>p</em>), <em>df</em><sub><em>p</em></sub>(&sigma;)) = <em>K</em></span>
+      Porównując obie równości, otrzymujemy:
+      <span class="eq"><em>K</em> = &lambda;<sup>&minus;2</sup><em>K</em> &emsp;&rArr;&emsp; (1 &minus; &lambda;<sup>&minus;2</sup>)<em>K</em> = 0 &emsp;&rArr;&emsp; <strong><em>K</em> = 0</strong></span>
+      (ponieważ &lambda; &gt; 0 oraz &lambda; &ne; 1, czyli &lambda;<sup>2</sup> &ne; 1). Z tożsamościowego zerowania się krzywizny sekcyjnej wszystkich 2-płaszczyzn wynika na mocy jednoznaczności algebraicznego tensora krzywizny (przez polaryzację) zanik całego tensora Riemanna: <strong>Riem(<em>g</em>) &equiv; 0</strong>.
+    </li>
+    <li><strong>Krok 4 (Warunki globalne z G4 i twierdzenie Cartana–Hadamarda) — Globalna izometria z <em>E</em><sup>4</sup>:</strong>
+      Ustalmy dowolny punkt <em>p</em> &isin; <em>M</em>. Ponieważ rozmaitość (<em>M</em>, <em>g</em>) jest spójna, geodezyjnie zupełna, jednospójna (&pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}, przesłanka <strong>G4</strong>) oraz ma niedodatnią krzywiznę sekcyjną (sec<sub><em>g</em></sub> &equiv; 0 &le; 0, Krok 3), spełnione są wszystkie założenia <em>twierdzenia Cartana–Hadamarda</em>. Wynika z niego, że odwzorowanie wykładnicze
+      <span class="eq">exp<sub><em>p</em></sub> : <em>T</em><sub><em>p</em></sub><em>M</em> &longrightarrow; <em>M</em></span>
+      jest <strong>globalnym dyfeomorfizmem</strong> (bez założenia jednospójności exp<sub><em>p</em></sub> byłoby jedynie nakryciem riemannowskim, dopuszczając płaskie ilorazy &#8477;<sup>4</sup>/&Gamma;, np. torus <em>T</em><sup>4</sup>).<br>
+      Samo twierdzenie Cartana–Hadamarda gwarantuje dyfeomorficzność, lecz nie przesądza jeszcze o zachowaniu metryki. Aby wykazać izometryczność exp<sub><em>p</em></sub>, dla dowolnych wektorów <em>v</em>, <em>w</em> &isin; <em>T</em><sub><em>p</em></sub><em>M</em> rozważamy gładką rodzinę geodezyjnych &alpha;(<em>s</em>, <em>t</em>) = exp<sub><em>p</em></sub>(<em>t</em>(<em>v</em> + <em>sw</em>)) (<em>t</em> &isin; [0, 1]). Pole wariacyjne <em>J</em>(<em>t</em>) = &part;<sub><em>s</em></sub>&alpha;(0, <em>t</em>) wzdłuż geodezyjnej &gamma;(<em>t</em>) = exp<sub><em>p</em></sub>(<em>tv</em>) spełnia równanie Jacobiego:
+      <span class="eq">&nabla;<sub><em>t</em></sub><sup>2</sup><em>J</em> + <em>R</em><sub><em>g</em></sub>(<em>J</em>, &gamma;&#775;)&gamma;&#775; = 0, &emsp; <em>J</em>(0) = 0, &emsp; &nabla;<sub><em>t</em></sub><em>J</em>(0) = <em>w</em></span>
+      Wobec <em>R</em><sub><em>g</em></sub> &equiv; 0 równanie upraszcza się do &nabla;<sub><em>t</em></sub><sup>2</sup><em>J</em> = 0, którego jedynym rozwiązaniem jest <em>J</em>(<em>t</em>) = <em>t P</em><sub><em>t</em></sub><em>w</em>, gdzie <em>P</em><sub><em>t</em></sub> : <em>T</em><sub><em>p</em></sub><em>M</em> &rarr; <em>T</em><sub>&gamma;(<em>t</em>)</sub><em>M</em> oznacza transport równoległy wzdłuż &gamma;. Przy kanonicznej identyfikacji <em>T</em><sub><em>v</em></sub>(<em>T</em><sub><em>p</em></sub><em>M</em>) &cong; <em>T</em><sub><em>p</em></sub><em>M</em> daje to <em>d</em>(exp<sub><em>p</em></sub>)<sub><em>v</em></sub>(<em>w</em>) = <em>J</em>(1) = <em>P</em><sub>1</sub><em>w</em>. Ponieważ transport równoległy jest izometrią liniową, dla każdego <em>v</em> &isin; <em>T</em><sub><em>p</em></sub><em>M</em> zachodzi:
+      <span class="eq">(exp<sub><em>p</em></sub><sup>*</sup><em>g</em>)<sub><em>v</em></sub>(<em>w</em>, <em>z</em>) = <em>g</em><sub>exp<sub><em>p</em></sub>(<em>v</em>)</sub>(<em>P</em><sub>1</sub><em>w</em>, <em>P</em><sub>1</sub><em>z</em>) = <em>g</em><sub><em>p</em></sub>(<em>w</em>, <em>z</em>)</span>
+      Po wybraniu liniowej izometrii <em>L</em> : (&#8477;<sup>4</sup>, &delta;) &rarr; (<em>T</em><sub><em>p</em></sub><em>M</em>, <em>g</em><sub><em>p</em></sub>) odwzorowanie <strong>&Phi; := (exp<sub><em>p</em></sub> &compfn; <em>L</em>)<sup>&minus;1</sup> : (<em>M</em>, <em>g</em>) &rarr; (&#8477;<sup>4</sup>, &delta;) = <em>E</em><sup>4</sup></strong> jest globalną izometrią (dowodząc <strong>Twierdzenia I.A.2</strong>).
+    </li>
+    <li><strong>Krok 5 (Weryfikacja modelu kanonicznego — dowód Twierdzenia I.A.1):</strong>
+      Dla (&#8477;<sup>4</sup>, &delta;) ze standardową orientacją, trywialną wiązką główną <em>P</em> = &#8477;<sup>4</sup> &times; <em>G</em> oraz koneksją próżniową <em>A</em> = 0:
+      operator Hodge&rsquo;a &starf;<sub><em>g</em>,<em>p</em></sub> zachowuje włókna 2-form (&starf;<sub><em>g</em></sub><sup>2</sup> = +id, <strong>G1</strong>);
+      &#8477;<sup>4</sup> jest geodezyjnie zupełna i jednospójna (<strong>G4</strong>) o pełnej grupie izometrii Isom(&#8477;<sup>4</sup>, &delta;) = &#8477;<sup>4</sup> &rtimes; O(4) wymiaru 4 + 6 = 10 (<strong>G2</strong>);
+      zaś dylatacja <em>f</em>(<em>x</em>) = &lambda;<em>x</em> (&lambda; &gt; 0, &lambda; &ne; 1) jest globalnym dyfeomorfizmem spełniającym <em>f</em><sup>*</sup>&delta; = &lambda;<sup>2</sup>&delta; (<strong>G3</strong>).
+      Jest to bezpośrednia realizacja klasycznych przesłanek, dowodząca niepustości badanej klasy modeli (nie stanowi natomiast dowodu istnienia oddziałującej kwantowej teorii Yanga–Millsa w kontinuum ani luki masowej). <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+  <h4>3.1.4. Własności działania — niezależne od klasyfikacji</h4>
+  <p>
+    <strong>Klasyczna niezmienniczość Weylowska:</strong> Dla lokalnego przeskalowania metryki <em>g&#770;</em> = &Omega;<sup>2</sup><em>g</em> (&Omega; : <em>M</em> &rarr; (0, &infin;)) zachodzi &langle;&alpha;, &beta;&rangle;<sub><em>g&#770;</em></sub> = &Omega;<sup>&minus;2<em>k</em></sup>&langle;&alpha;, &beta;&rangle;<sub><em>g</em></sub>, <em>d</em>vol<sub><em>g&#770;</em></sub> = &Omega;<sup><em>D</em></sup><em>d</em>vol<sub><em>g</em></sub> oraz &starf;<sub><em>g&#770;</em></sub>|<sub>&Lambda;<sup><em>k</em></sup></sub> = &Omega;<sup><em>D</em>&minus;2<em>k</em></sup>&starf;<sub><em>g</em></sub>. Koneksję <em>A</em> pozostawiamy niezmienioną z zerową wagą Weyla, więc krzywizna <em>F</em><sub><em>A</em></sub> nie zależy od metryki i nie pojawiają się pochodne &part;<sub>&mu;</sub>&Omega;:
+  </p>
+  <span class="eq"><em>S</em><sub>YM</sub>[<em>A</em>; &Omega;<sup>2</sup><em>g</em>] = (1 / 2<em>e</em><sup>2</sup>) &int;<sub><em>M</em></sub> &Omega;<sup><em>D</em>&minus;4</sup> &langle;<em>F</em><sub><em>A</em></sub> &wedge; &starf;<sub><em>g</em></sub><em>F</em><sub><em>A</em></sub>&rangle;<sub>&#120100;</sub></span>
+  <p>
+    W ustalonym już wymiarze <em>D</em> = 4 działanie jest klasycznie niezmiennicze (<strong><em>S</em><sub>YM</sub>[<em>A</em>; &Omega;<sup>2</sup><em>g</em>] = <em>S</em><sub>YM</sub>[<em>A</em>; <em>g</em>]</strong>) także dla niejednorodnej funkcji &Omega;(<em>x</em>) (a stała <em>e</em> jest bezwymiarowa: [<em>e</em>] = (4 &minus; <em>D</em>)/2 = 0 w jednostkach &hbar; = <em>c</em> = 1). Jest to konsekwencja ustalonego wymiaru — zgodna również z zakrzywionymi tłami <em>S</em><sup>4</sup>(<em>R</em>) oraz <em>H</em><sup>4</sup>(<em>R</em>) — a nie przesłanka dowodu płaskości <em>K</em> = 0. Na poziomie kwantowym symetria ta może zostać naruszona przez anomalię śladu i bieg sprzężenia.
+  </p>
+  <p>
+    <strong>Lokalność i ustalenie cechowania:</strong> Pierwsza wariacja działania daje lokalne równanie drugiego rzędu <em>d</em><sub><em>A</em></sub><sup>*</sup><em>F</em><sub><em>A</em></sub> = 0, którego linearyzacja bez ustalenia cechowania ma zdegenerowany symbol główny. Wokół koneksji <em>A</em> = 0 na &#8477;<sup>4</sup>, dla zaburzenia <em>a</em> &isin; &Omega;<sup>1</sup>(&#8477;<sup>4</sup>, &#120100;), operator zlinearyzowany jest proporcjonalny do <em>d</em><sup>*</sup><em>d</em>. Dodanie kwadratowego członu cechowania (1 / 2<em>e</em><sup>2</sup>)&parallel;<em>d</em><sup>*</sup><em>a</em>&parallel;<sup>2</sup> daje (z pominięciem czynnika <em>e</em><sup>&minus;2</sup>) operator Laplace&rsquo;a–Hodge&rsquo;a <em>L</em> = <em>d</em><sup>*</sup><em>d</em> + <em>dd</em><sup>*</sup> = &Delta;<sub><em>H</em></sub> o odwracalnym symbolu głównym &sigma;<sub>2</sub>(<em>L</em>)(<em>x</em>, &xi;) = |&xi;|<sub>&delta;</sub><sup>2</sup><em>I</em> (&xi; &ne; 0), co ustala lokalną eliptyczność.
+  </p>
+
+  <h4>3.1.5. Filar II: rekonstrukcja kwantowa w regularyzacji kratowej (przy ustalonym <em>a</em> &gt; 0)</h4>
+  <p>
+    Po ustaleniu geometrii <em>E</em><sup>4</sup> wybieramy skończoną kratę &Lambda;<sub><em>a</em></sub> = &Lambda;<sub><em>a</em>,spat</sub> &times; (<em>a</em>&#8484;<sub>2<em>L</em><sub>4</sub></sub>) &sub; <em>a</em>&#8484;<sup>4</sup> o kroku <em>a</em> &gt; 0 (gdzie okresowy kierunek <em>X</em><sup>4</sup> = <em>n</em><sub>4</sub><em>a</em> stanowi pomocniczą regularyzację IR skończonej objętości przed granicą <em>L</em><sub>4</sub> &rarr; &infin;), określony przekrój odbicia &Sigma; = &Sigma;<sub>0</sub> &cup; &Sigma;<sub><em>L</em><sub>4</sub></sub> (dzielący torus na połówki &Lambda;<sub>+</sub> = {0, &hellip;, <em>L</em><sub>4</sub>} i &Lambda;<sub>&minus;</sub> = {<em>L</em><sub>4</sub>, &hellip;, 2<em>L</em><sub>4</sub> &minus; 1, 0}) oraz zgodne warunki brzegowe. Poniższe przesłanki nie wynikają z <strong>G1–G4</strong>. Dla sektora bozonowego przyjmujemy:
+  </p>
+  <div class="axiom-box">
+    <strong>Przesłanki kwantowo-kratowe Q1–Q4 (dla Lematów I.B.1–I.B.3 i Tezy I.B):</strong>
+    <ol style="margin: 0.45rem 0 0.3rem 1.4rem;">
+      <li><strong>Q1 — miara referencyjna:</strong> Przestrzeń konfiguracji to &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> = <em>G</em><sup><em>N</em><sub><em>l</em></sub></sup> &times; <em>V</em><sub>&#8477;</sub><sup><em>N</em><sub>site</sub></sup> &cong; <em>G</em><sup><em>M</em></sup> &times; &#8477;<sup><em>N</em></sup> (gdzie <em>M</em> = <em>N</em><sub><em>l</em></sub>, <em>V</em><sub>&#8477;</sub> = <em>V</em> dla przestrzeni rzeczywistej lub realizacja <em>V</em><sub>&#8477;</sub> &cong; &#8477;<sup>2<em>d</em><sub>&#8450;</sub></sup> dla zespolonej przestrzeni unitarnej; fermiony wymagają osobnej całki Grassmanna), z miarą referencyjną <em>d</em>&nu; = &prod;<sub><em>l</em></sub> <em>dU</em><sub><em>l</em></sub> &prod;<sub><em>x</em></sub> <em>d</em>&phi;<sub><em>x</em></sub> będącą iloczynem znormalizowanych miar Haara <em>h</em>(<em>G</em>) = 1 i miary Lebesgue&rsquo;a &lambda;<sub><em>N</em></sub>. Materia transformuje się ortogonalnie (<em>R</em>(<em>G</em>) &sube; O(<em>V</em><sub>&#8477;</sub>)).</li>
+      <li><strong>Q2 — całkowalna waga:</strong> <em>S</em>(<em>U</em>, &phi;) jest rzeczywiste, mierzalne, niezmiennicze względem lokalnych transformacji cechowania (<em>S</em>(<em>U</em><sup><em>g</em></sup>, &phi;<sup><em>g</em></sup>) = <em>S</em>(<em>U</em>, &phi;)) i spełnia (po ewentualnej kontroli modów zerowych zgodnej z cechowaniem) oszacowanie <em>S</em>(<em>U</em>, &phi;) &ge; <em>b</em>&parallel;&phi;&parallel;<sup><em>p</em></sup> &minus; <em>C</em> jednostajnie względem <em>U</em> dla pewnych <em>b</em> &gt; 0, <em>p</em> &gt; 0, <em>C</em> &isin; &#8477;. Ponadto <em>S</em> &le; <em>C</em><sub>0</sub> &lt; &infin; na pewnym zbiorze mierzalnym <em>O</em> &sube; &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> o 0 &lt; &nu;(<em>O</em>) &lt; &infin;.</li>
+      <li><strong>Q3 — dodatniość odbicia i sektor fizyczny:</strong> Miara &mu; = <em>Z</em><sup>&minus;1</sup><em>e</em><sup>&minus;<em>S</em></sup>&nu; jest niezmiennicza względem inwolucji &theta; : <em>n</em><sub>4</sub> &map; &minus;<em>n</em><sub>4</sub> (mod 2<em>L</em><sub>4</sub>) (działającej na linkach przez <em>U</em><sub>&theta;<em>l</em></sub> lub <em>U</em><sub>&theta;<em>l</em></sub><sup>&minus;1</sup> zależnie od orientacji oraz na materii przez <em>J</em><sub><em>V</em></sub> z <em>J</em><sub><em>V</em></sub><sup>2</sup> = <em>I</em>, <em>J</em><sub><em>V</em></sub><em>R</em>(<em>g</em>)<em>J</em><sub><em>V</em></sub><sup>&minus;1</sup> = <em>R</em>(<em>g</em>)). Na wybranej rzeczywistej algebrze obserwabli &#8496;<sub>+</sub> &sub; <em>L</em><sup>2</sup>(&mu;) zlokalizowanych na &Lambda;<sub>+</sub>, zawierającej 1 z (1, 1)<sub>OS</sub> = 1, liniowy operator (&Theta;<em>F</em>)(&omega;) := <em>F</em>(&theta;&omega;) definiuje formę dwuliniową (<em>F</em>, <em>G</em>)<sub>OS</sub> = &int; <em>F</em>(&theta;&omega;)<em>G</em>(&omega;)&thinsp;<em>d</em>&mu;(&omega;), która jest dodatnio półokreślona. Istnieje fizyczna obserwabla <em>F</em> &isin; &#8496;<sub>+,phys</sub>, której wycentrowanie ma ściśle dodatnią normę OS: (<em>F</em> &minus; &langle;<em>F</em>&rangle;<sub>&mu;</sub>&thinsp;1, <em>F</em> &minus; &langle;<em>F</em>&rangle;<sub>&mu;</sub>&thinsp;1)<sub>OS</sub> &gt; 0.</li>
+      <li><strong>Q4 — realizacja przejścia:</strong> Na podprzestrzeni obserwabli wewnętrznych &#8496;<sub>+,0</sub> o gęstym obrazie &#119967;<sub>0</sub> = <em>q</em>(&#8496;<sub>+,0</sub>) w przestrzeni rekonstruowanej istnieje liniowa mapa <em>B</em> : &#8496;<sub>+,0</sub> &rarr; &#8496;<sub>+,0</sub> (lub &#8496;<sub>+</sub>), zachowująca obserwable fizyczne i spełniająca kontrakcyjność (<em>BF</em>, <em>BF</em>)<sub>OS</sub> &le; (<em>F</em>, <em>F</em>)<sub>OS</sub>, symetrię (<em>F</em>, <em>BG</em>)<sub>OS</sub> = (<em>BF</em>, <em>G</em>)<sub>OS</sub> oraz dodatniość (<em>F</em>, <em>BF</em>)<sub>OS</sub> &ge; 0 w formie OS. Jej iteracje realizują przejścia wielowarstwowe w zakresie <em>n</em> &lt; <em>L</em><sub>4</sub> uzasadnionym przez konstrukcję.</li>
+    </ol>
+  </div>
+
+  <div class="theorem-box">
+    <strong>Lemat I.B.1 (Istnienie, normalizacja i gauge-niezmienniczość miary probabilistycznej &mu;) <em>[por. Wilson 1974; Osterwalder–Seiler 1978, Rozdz. 2; Seiler 1982, Rozdz. 1–2]</em>:</strong>
+    Przy spełnieniu przesłanek <strong>Q1–Q2</strong> funkcja partycji spełnia <strong>0 &lt; <em>Z</em> &lt; &infin;</strong>, a unormowana waga definiuje na &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> miarę probabilistyczną <strong><em>d</em>&mu; = <em>Z</em><sup>&minus;1</sup> exp(&minus;<em>S</em>) &thinsp;<em>d</em>&nu;</strong> (&mu;(&#119966;<sub>&Lambda;<sub><em>a</em></sub></sub>) = 1), niezmienniczą względem lokalnych transformacji cechowania: (<em>T</em><sub><em>g</em></sub>)<sub>*</sub>&mu; = &mu;.
+  </div>
+  <p>
+    <strong>Dowód Lematu I.B.1 (pełny wywód w 5 krokach):</strong>
+    <em>Uwaga o kontroli modów zerowych:</em> Dowód stosuje się na pełnej przestrzeni &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> = <em>G</em><sup><em>M</em></sup> &times; &#8477;<sup><em>N</em></sup>, gdy koercywność zachodzi na tej przestrzeni (np. po dodaniu gauge-niezmienniczego członu masowego; zwykły warunek zerowej średniej &phi;&#772; = 0 nie jest na ogół zachowany przez niezależne obroty lokalne <em>R</em>(<em>g</em><sub><em>x</em></sub>)).
+  </p>
+  <ol>
+    <li><strong>Twierdzenie Haara i miara produktowa:</strong> Na zwartej grupie <em>G</em> znormalizowana lewostronnie niezmiennicza miara Haara <em>h</em> (<em>h</em>(<em>G</em>) = 1, <em>[Haar 1933]</em>) jest z jednoznaczności także prawostronnie niezmiennicza: <em>h</em>(<em>bA</em>) = <em>h</em>(<em>A</em>) = <em>h</em>(<em>Ab</em>) dla każdego <em>b</em> &isin; <em>G</em>. Ponieważ <em>h</em> jest skończona, a miara Lebesgue&rsquo;a &lambda;<sub><em>N</em></sub> na &#8477;<sup><em>N</em></sup> jest &sigma;-skończona (dla <em>N</em> = 0 przyjmujemy &#8477;<sup>0</sup> z masą 1), <em>twierdzenie o mierze produktowej</em> wyznacza jednoznaczną miarę referencyjną &nu; = <em>h</em><sup>&otimes;<em>M</em></sup> &otimes; &lambda;<sub><em>N</em></sub> o masie całkowitej <em>h</em><sup>&otimes;<em>M</em></sup>(<em>G</em><sup><em>M</em></sup>) = 1.</li>
+    <li><strong>Twierdzenie Tonellego i kryterium porównawcze Lebesgue&rsquo;a (<em>Z</em> &lt; &infin;):</strong> Z <strong>Q2</strong> nieujemna funkcja wagi <em>w</em>(<em>U</em>, &phi;) := exp(&minus;<em>S</em>(<em>U</em>, &phi;)) spełnia 0 &le; <em>w</em>(<em>U</em>, &phi;) &le; <em>e</em><sup><em>C</em></sup><em>e</em><sup>&minus;<em>b</em>&parallel;&phi;&parallel;<sup><em>p</em></sup></sup> =: <em>g</em>(<em>U</em>, &phi;). Na mocy <em>twierdzenia Tonellego</em> (<em>[Tonelli 1909]</em>, dla funkcji nieujemnych przed wykazaniem całkowalności) oraz zamiany na współrzędne polarne w &#8477;<sup><em>N</em></sup> (z podstawieniem <em>t</em> = <em>br</em><sup><em>p</em></sup> i równoważnością norm &parallel;&phi;&parallel; &ge; &alpha;|&phi;|) otrzymujemy:
+      <span class="eq">&int;<sub>&#119966;<sub>&Lambda;<sub><em>a</em></sub></sub></sub> <em>g</em> &thinsp;<em>d</em>&nu; = <em>e</em><sup><em>C</em></sup> &int;<sub>&#8477;<sup><em>N</em></sup></sub> <em>e</em><sup>&minus;<em>b</em>&parallel;&phi;&parallel;<sup><em>p</em></sup></sup> &thinsp;<em>d</em>&phi; &le; <em>e</em><sup><em>C</em></sup> (|<em>S</em><sup><em>N</em>&minus;1</sup>| / <em>p</em>) (<em>b</em>&alpha;<sup><em>p</em></sup>)<sup>&minus;<em>N</em>/<em>p</em></sup> &Gamma;(<em>N</em>/<em>p</em>) &lt; &infin;</span>
+      Z <em>kryterium porównawczego Lebesgue&rsquo;a</em> dostajemy <strong><em>Z</em> &lt; &infin;</strong>, po czym <em>twierdzenie Fubiniego</em> (<em>[Fubini 1907]</em>) stosuje się do <em>w</em> &isin; <em>L</em><sup>1</sup>(&nu;).</li>
+    <li><strong>Monotoniczność całki Lebesgue&rsquo;a (<em>Z</em> &gt; 0):</strong> Na zbiorze mierzalnym <em>O</em> z <strong>Q2</strong> (0 &lt; &nu;(<em>O</em>) &lt; &infin;, <em>S</em> &le; <em>C</em><sub>0</sub>) zachodzi <em>w</em> &ge; <em>e</em><sup>&minus;<em>C</em><sub>0</sub></sup>1<sub><em>O</em></sub>, skąd z monotoniczności całki <strong><em>Z</em> &ge; <em>e</em><sup>&minus;<em>C</em><sub>0</sub></sup>&nu;(<em>O</em>) &gt; 0</strong>. Łącznie <strong>0 &lt; <em>Z</em> &lt; &infin;</strong>.</li>
+    <li><strong>Twierdzenie Radona–Nikodyma (konstrukcja i gęstość &mu;):</strong> Skończona miara ważona &rho;(<em>A</em>) := &int;<sub><em>A</em></sub> <em>w</em> &thinsp;<em>d</em>&nu; (przeliczalnie addytywna na mocy <em>twierdzenia o zbieżności monotonicznej</em>) jest absolutnie ciągła względem &nu; (&rho; &ll; &nu;). Z jednoznaczności w <em>twierdzeniu Radona–Nikodyma</em> (<em>[Radon 1913; Nikodym 1930]</em>) zachodzi <em>d</em>&rho;/<em>d</em>&nu; = <em>e</em><sup>&minus;<em>S</em></sup> &nu;-p.w., a normalizacja &mu; := <em>Z</em><sup>&minus;1</sup>&rho; daje miarę probabilistyczną.</li>
+    <li><strong>Niezmienniczość względem lokalnego cechowania ((<em>T</em><sub><em>g</em></sub>)<sub>*</sub>&mu; = &mu;):</strong> Dla <em>T</em><sub><em>g</em></sub>(<em>U</em>, &phi;) = (<em>g</em><sub><em>x</em></sub><em>U</em><sub><em>l</em></sub><em>g</em><sub><em>y</em></sub><sup>&minus;1</sup>, <em>R</em>(<em>g</em><sub><em>x</em></sub>)&phi;<sub><em>x</em></sub>) dwustronna niezmienniczość miary Haara oraz <em>twierdzenie o zamianie zmiennych</em> dla blokowo diagonalnej macierzy ortogonalnej <em>Q</em><sub><em>g</em></sub> = &oplus;<sub><em>x</em></sub> <em>R</em>(<em>g</em><sub><em>x</em></sub>) (|det&nbsp;<em>Q</em><sub><em>g</em></sub>| = 1) dają (<em>T</em><sub><em>g</em></sub>)<sub>*</sub>&nu; = &nu;. Wraz z gauge-niezmienniczością <em>w</em> &compfn; <em>T</em><sub><em>g</em></sub> = <em>w</em> daje to <strong>(<em>T</em><sub><em>g</em></sub>)<sub>*</sub>&mu; = &mu;</strong> bezpośrednio na &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> bez procedury Faddejewa–Popowa. <span class="qed">&#9632;</span></li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Lemat I.B.2 (Rekonstrukcja rzeczywistej przestrzeni Hilberta &#8459;<sub>OS</sub> i nietrywialność sektora fizycznego dim&#8459;<sub>phys</sub> &ge; 2) <em>[por. Osterwalder–Schrader 1973, 1975; Osterwalder–Seiler 1978, Rozdz. 2]</em>:</strong>
+    Przy spełnieniu przesłanek <strong>Q1–Q3</strong> odwzorowanie ilorazowe <em>q</em> : &#8496;<sub>+</sub> &rarr; &#8496;<sub>+</sub> / &#119977; indukuje rzeczywiste przestrzenie Hilberta <strong>&#8459;<sub>OS</sub> = cl(&#8496;<sub>+</sub> / &#119977;)</strong> oraz jej domkniętą podprzestrzeń fizyczną <strong>&#8459;<sub>phys</sub> = cl(&#8496;<sub>+,phys</sub> / &#119977;<sub>phys</sub>)</strong> spełniające <strong>dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub> &ge; 2</strong> (zespoloną przestrzeń stanów otrzymujemy przez standardową kompleksyfikację &#8459;<sub>OS</sub><sup>&#8450;</sup> = &#8459;<sub>OS</sub> &otimes;<sub>&#8477;</sub> &#8450;).
+  </div>
+  <p>
+    <strong>Dowód Lematu I.B.2 (pełna rekonstrukcja przestrzeni Hilberta OS w 4 krokach):</strong>
+    <em>Uwaga:</em> Dla konkretnej kraty i inwolucji &Theta; należy każdorazowo zweryfikować hipotezy z <strong>Q3</strong> (własność Markowa sama nie implikuje automatycznie dodatniości odbicia; dla modelu Wilsona dowodzi jej <strong>Twierdzenie 3.1 poniżej</strong>).
+  </p>
+  <ol>
+    <li><strong>Symetryczność formy odbiciowej z &theta;-niezmienniczości miary:</strong>
+      Z inwolutywności &theta;<sup>2</sup> = id oraz &theta;-niezmienniczości miary &mu; (<strong>Q3</strong>), po zamianie zmiennych &omega; &map; &theta;&omega; otrzymujemy symetrię formy dwuliniowej:
+      <span class="eq">(<em>F</em>, <em>G</em>)<sub>OS</sub> = &int; <em>F</em>(&theta;&omega;) <em>G</em>(&omega;) &thinsp;<em>d</em>&mu;(&omega;) = &int; <em>F</em>(&omega;) <em>G</em>(&theta;&omega;) &thinsp;<em>d</em>&mu;(&omega;) = (<em>G</em>, <em>F</em>)<sub>OS</sub></span></li>
+    <li><strong>Nierówność Cauchy&rsquo;ego–Schwarza, podprzestrzeń zerowa &#119977; i uzupełnienie Hilberta:</strong>
+      Z dodatniej półokreśloności trójmianu kwadratowego (<em>F</em> + <em>tG</em>, <em>F</em> + <em>tG</em>)<sub>OS</sub> &ge; 0 dla każdego <em>t</em> &isin; &#8477; wynika nierówność Cauchy&rsquo;ego–Schwarza |(<em>F</em>, <em>G</em>)<sub>OS</sub>|<sup>2</sup> &le; (<em>F</em>, <em>F</em>)<sub>OS</sub>(<em>G</em>, <em>G</em>)<sub>OS</sub>. Stąd zbiór wektorów zerowych &#119977; = {<em>F</em> &isin; &#8496;<sub>+</sub> : (<em>F</em>, <em>F</em>)<sub>OS</sub> = 0} jest ortogonalny do całej algebry &#8496;<sub>+</sub> (<em>F</em> &minus; <em>F</em>&prime; &isin; &#119977; &rArr; (<em>F</em> &minus; <em>F</em>&prime;, <em>G</em>)<sub>OS</sub> = 0) i stanowi jej podprzestrzeń liniową. Iloczyn &langle;<em>qF</em>, <em>qG</em>&rangle;<sub>OS</sub> := (<em>F</em>, <em>G</em>)<sub>OS</sub> jest dobrze określony na przestrzeni prehilbertowskiej &#8496;<sub>+</sub> / &#119977;, której jednoznaczne uzupełnienie Hilberta daje <strong>&#8459;<sub>OS</sub> = cl(&#8496;<sub>+</sub> / &#119977;)</strong>.</li>
+    <li><strong>Naturalne izometryczne zanurzenie podprzestrzeni fizycznej &#8459;<sub>phys</sub> &sube; &#8459;<sub>OS</sub>:</strong>
+      Zawężenie formy do podalgebry obserwabli niezmienniczych względem cechowania &#8496;<sub>+,phys</sub> &sube; &#8496;<sub>+</sub> wyznacza jądro &#119977;<sub>phys</sub> = &#119977; &cap; &#8496;<sub>+,phys</sub>, indukując naturalne izometryczne zanurzenie <strong>&#8459;<sub>phys</sub> = cl(&#8496;<sub>+,phys</sub> / &#119977;<sub>phys</sub>) &sube; &#8459;<sub>OS</sub></strong> (skąd dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub>).</li>
+    <li><strong>Wektor próżni &Omega; = <em>q</em>1 i dolne oszacowanie wymiaru dim&#8459;<sub>phys</sub> &ge; 2:</strong>
+      Wektor próżni &Omega; = <em>q</em>1 &isin; &#8459;<sub>phys</sub> ma normę &parallel;&Omega;&parallel;<sub>OS</sub> = (1, 1)<sub>OS</sub><sup>1/2</sup> = 1 &ne; 0. Dla obserwabli fizycznej <em>F</em> &isin; &#8496;<sub>+,phys</sub> z <strong>Q3</strong> wektor wycentrowany &psi;<sub><em>F</em></sub> = <em>q</em>(<em>F</em> &minus; &langle;<em>F</em>&rangle;<sub>&mu;</sub>&thinsp;1) &isin; &#8459;<sub>phys</sub> jest na mocy &Theta;(1) = 1 ortogonalny do próżni (&langle;&Omega;, &psi;<sub><em>F</em></sub>&rangle;<sub>OS</sub> = &int; (<em>F</em> &minus; &langle;<em>F</em>&rangle;<sub>&mu;</sub>)&thinsp;<em>d</em>&mu; = 0) i ma ściśle dodatni kwadrat normy w formie OS (niebędący zwykłą wariancją probabilistyczną): &parallel;&psi;<sub><em>F</em></sub>&parallel;<sub>OS</sub><sup>2</sup> = &int; <em>F</em>(&theta;&omega;)<em>F</em>(&omega;)&thinsp;<em>d</em>&mu;(&omega;) &minus; &langle;<em>F</em>&rangle;<sub>&mu;</sub><sup>2</sup> &gt; 0. Dwa niezerowe, ortogonalne wektory &Omega;, &psi;<sub><em>F</em></sub> &isin; &#8459;<sub>phys</sub> dowodzą <strong>dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub> &ge; 2</strong>. <span class="qed">&#9632;</span></li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Lemat I.B.3 (Operator transferu <em>T</em><sub><em>a</em></sub>, podprzestrzeń redukująca &#8459;<sub>phys</sub> oraz spektralna definicja <em>H</em><sub><em>a</em></sub>) <em>[por. Osterwalder–Schrader 1973, 1975; Osterwalder–Seiler 1978, Rozdz. 2; Reed–Simon 1980, Rozdz. I, VII–VIII]</em>:</strong>
+    Przy spełnieniu przesłanek <strong>Q1–Q4</strong> na &#8459;<sub>OS</sub> istnieje jednoznaczna samosprzężona kontrakcja <strong>0 &le; <em>T</em><sub><em>a</em></sub> = <em>T</em><sub><em>a</em></sub><sup>*</sup> &le; <em>I</em></strong> spełniająca <strong><em>T</em><sub><em>na</em></sub> = <em>T</em><sub><em>a</em></sub><sup><em>n</em></sup></strong> (dla <em>n</em> &lt; <em>L</em><sub>4</sub>), dla której &#8459;<sub>phys</sub> jest podprzestrzenią redukującą. Ponadto:
+    <ul style="margin: 0.35rem 0 0.25rem 1.4rem;">
+      <li>jeżeli <strong>ker <em>T</em><sub><em>a</em></sub> = {0}</strong>, istnieje gęsto określony, nieujemny operator samosprzężony <strong><em>H</em><sub><em>a</em></sub> = &minus;<em>a</em><sup>&minus;1</sup> log <em>T</em><sub><em>a</em></sub> &ge; 0</strong> na całej &#8459;<sub>OS</sub> (zredukowany do &#8459;<sub>phys</sub>) taki, że <strong><em>T</em><sub><em>a</em></sub> = exp(&minus;<em>aH</em><sub><em>a</em></sub>)</strong>;</li>
+      <li>jeżeli <strong>ker <em>T</em><sub><em>a</em></sub> &ne; {0}</strong>, powyższe równości obowiązują dla ograniczenia <em>T</em><sub>eff,<em>a</em></sub> do podprzestrzeni redukującej <strong>&#8459;<sub>eff</sub> = (ker <em>T</em><sub><em>a</em></sub>)<sup>&perp;</sup> = <em>E</em>((0, 1])&#8459;<sub>OS</sub></strong> (oraz na &#8459;<sub>phys</sub> &cap; &#8459;<sub>eff</sub>).</li>
+    </ul>
+  </div>
+  <p>
+    <strong>Dowód Lematu I.B.3 (pełny wywód w 4 krokach):</strong>
+    <em>Uwaga:</em> Dodatniość odbicia sama nie zapewnia wszystkich warunków <strong>Q4</strong> (kontrakcja &parallel;<em>T</em><sub><em>a</em></sub>&parallel; &le; 1 wymaga normalizacji jądra przejścia <em>K</em> / &parallel;<em>K</em>&parallel;, tj. wyboru zera energii), a na czasowym torusie przesunięcie może wyprowadzać obserwable poza wybraną półkratę, dlatego kompozycję przejść (<em>n</em> &lt; <em>L</em><sub>4</sub>) uzasadnia się osobno (w modelu Wilsona realizuje to <strong>Twierdzenie 3.1 poniżej</strong>; fermiony wymagają osobnej analizy).
+  </p>
+  <ol>
+    <li><strong>Dobra określoność na klasach &#119967;<sub>0</sub> = <em>q</em>(&#8496;<sub>+,0</sub>):</strong> Definiujemy <em>T</em><sub>0</sub><em>qF</em> := <em>q</em>(<em>BF</em>). Z oszacowania kontrakcyjnego w <strong>Q4</strong> (<em>F</em> &minus; <em>G</em> &isin; &#119977; &rArr; &parallel;<em>q</em>(<em>B</em>(<em>F</em> &minus; <em>G</em>))&parallel;<sub>OS</sub><sup>2</sup> &le; &parallel;<em>q</em>(<em>F</em> &minus; <em>G</em>)&parallel;<sub>OS</sub><sup>2</sup> = 0) definicja nie zależy od reprezentanta i spełnia &parallel;<em>T</em><sub>0</sub>&psi;&parallel;<sub>OS</sub> &le; &parallel;&psi;&parallel;<sub>OS</sub>, &langle;&psi;, <em>T</em><sub>0</sub>&chi;&rangle;<sub>OS</sub> = &langle;<em>T</em><sub>0</sub>&psi;, &chi;&rangle;<sub>OS</sub> oraz &langle;&psi;, <em>T</em><sub>0</sub>&psi;&rangle;<sub>OS</sub> &ge; 0 na gęstej podprzestrzeni &#119967;<sub>0</sub>.</li>
+    <li><strong>Twierdzenie BLT — przedłużenie do samosprzężonej kontrakcji (<em>[Reed–Simon 1980, Twierdzenie I.7]</em>):</strong> Ponieważ &#119967;<sub>0</sub> jest gęsta w &#8459;<sub>OS</sub>, <em>twierdzenie BLT</em> przedłuża jednoznacznie <em>T</em><sub>0</sub> do operatora <em>T</em><sub><em>a</em></sub> na całej &#8459;<sub>OS</sub> o normie &le; 1. Przejście graniczne &psi;<sub><em>k</em></sub> &rarr; &psi; zachowuje symetrię i nieujemność, dając <strong>0 &le; <em>T</em><sub><em>a</em></sub> = <em>T</em><sub><em>a</em></sub><sup>*</sup> &le; <em>I</em></strong> oraz <strong><em>T</em><sub><em>na</em></sub> = <em>T</em><sub><em>a</em></sub><sup><em>n</em></sup></strong> dla <em>n</em> &lt; <em>L</em><sub>4</sub> (okresowość torusa nie implikuje <em>T</em><sub><em>a</em></sub><sup>2<em>L</em><sub>4</sub></sup> = <em>I</em>).</li>
+    <li><strong>Twierdzenie spektralne — logarytm operatora transferu (<em>[Reed–Simon 1980, Rozdz. VII–VIII]</em>):</strong> Z <em>twierdzenia spektralnego</em> <em>T</em><sub><em>a</em></sub> = &int;<sub>[0, 1]</sub> &lambda; &thinsp;<em>dE</em>(&lambda;). Przy <strong>ker <em>T</em><sub><em>a</em></sub> = {0}</strong> (<em>E</em>({0}) = 0) funkcja borelowska <em>h</em><sub><em>a</em></sub>(&lambda;) = &minus;<em>a</em><sup>&minus;1</sup> log &lambda; &ge; 0 (&lambda; &gt; 0) definiuje operator <em>H</em><sub><em>a</em></sub> = &int;<sub>(0, 1]</sub> <em>h</em><sub><em>a</em></sub>(&lambda;) &thinsp;<em>dE</em>(&lambda;) &ge; 0 na gęstej dziedzinie &#119967;(<em>H</em><sub><em>a</em></sub>) = {&psi; : &int;<sub>(0, 1]</sub> <em>h</em><sub><em>a</em></sub>(&lambda;)<sup>2</sup> <em>d</em>&mu;<sub>&psi;</sub>(&lambda;) &lt; &infin;} (gęstość wynika ze zbieżności projekcji <em>P</em><sub><em>m</em></sub> = <em>E</em>([<em>e</em><sup>&minus;<em>m</em></sup>, 1]) &rarr; <em>I</em>), spełniający exp(&minus;<em>aH</em><sub><em>a</em></sub>) = <em>T</em><sub><em>a</em></sub>. Przy <strong>ker <em>T</em><sub><em>a</em></sub> &ne; {0}</strong> nie wolno przypisywać +&infin; na całej przestrzeni (gdyż exp(&minus;<em>aH</em>) jest zawsze injektywny), więc przechodzimy do podprzestrzeni redukującej <strong>&#8459;<sub>eff</sub> = (ker <em>T</em><sub><em>a</em></sub>)<sup>&perp;</sup> = <em>E</em>((0, 1])&#8459;<sub>OS</sub></strong>. Silnie ciągła półgrupa exp(&minus;<em>tH</em><sub><em>a</em></sub>) (<em>t</em> &ge; 0, <em>twierdzenie Hillego–Yosidy</em>) stanowi interpolację spektralną i <strong>nie dowodzi granicy kontinuum <em>a</em> &rarr; 0</strong> ani utożsamienia <em>t</em> z Superczasem &tau;.</li>
+    <li><strong>Podprzestrzeń redukująca sektora fizycznego &#8459;<sub>phys</sub>:</strong> Z niezmienniczości <em>T</em><sub><em>a</em></sub>&#8459;<sub>phys</sub> &sube; &#8459;<sub>phys</sub> i samosprzężoności <em>T</em><sub><em>a</em></sub> = <em>T</em><sub><em>a</em></sub><sup>*</sup> wynika niezmienniczość dopełnienia &#8459;<sub>phys</sub><sup>&perp;</sup> (&langle;<em>T</em><sub><em>a</em></sub><em>x</em>, <em>y</em>&rangle;<sub>OS</sub> = &langle;<em>x</em>, <em>T</em><sub><em>a</em></sub><em>y</em>&rangle;<sub>OS</sub> = 0). Projekcja ortogonalna na &#8459;<sub>phys</sub> komutuje więc z miarą spektralną <em>E</em>(&lambda;) oraz rachunkiem funkcyjnym <em>H</em><sub>phys,<em>a</em></sub> = &minus;<em>a</em><sup>&minus;1</sup> log <em>T</em><sub>phys,<em>a</em></sub> &ge; 0 (na &#8459;<sub>phys</sub> &cap; &#8459;<sub>eff</sub>). <span class="qed">&#9632;</span></li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Teza I.B — warunkowa rekonstrukcja przy ustalonym <em>a</em> &gt; 0 (synteza Lematów I.B.1–I.B.3):</strong>
+    Przy <strong>Q1–Q4</strong> istnieją znormalizowana miara probabilistyczna &mu;, rzeczywista przestrzeń Hilberta &#8459;<sub>OS</sub>, jej domknięta podprzestrzeń fizyczna &#8459;<sub>phys</sub> o wymiarze <strong>dim&#8459;<sub>phys</sub> &ge; 2</strong> oraz samosprzężona kontrakcja <strong>0 &le; <em>T</em><sub><em>a</em></sub> = <em>T</em><sub><em>a</em></sub><sup>*</sup> &le; <em>I</em></strong>, redukowana przez sektor fizyczny, wraz z nieujemnym generatorem spektralnym <strong><em>H</em><sub><em>a</em></sub> &ge; 0</strong> na &#8459;<sub>eff</sub> = (ker&nbsp;<em>T</em><sub><em>a</em></sub>)<sup>&perp;</sup>.
+  </div>
+
+  <h4>3.1.6. Status matematyczny i interpretacja</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Wniosek</th>
+        <th>Przesłanka / argument</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><em>D</em> = 4</strong></td><td><strong>G1:</strong> zgodność stopni operatora Hodge&rsquo;a (&starf; : &Lambda;<sup>2</sup> &rarr; &Lambda;<sup>2</sup>).</td></tr>
+      <tr><td><strong>Sygnatura (4, 0)</strong></td><td>Dodatnia określoność metryki przyjęta w konwencjach 3.1.1.</td></tr>
+      <tr><td><strong>sec &equiv; <em>K</em></strong></td><td><strong>G2:</strong> maksymalny wymiar grupy izometrii dim&nbsp;Isom(<em>M</em>, <em>g</em>) = 10.</td></tr>
+      <tr><td><strong><em>K</em> = 0</strong></td><td>Stałość <em>K</em> oraz <strong>G3:</strong> globalna homotetia właściwa (&lambda; &gt; 0, &lambda; &ne; 1).</td></tr>
+      <tr><td><strong>(<em>M</em>, <em>g</em>) &cong; <em>E</em><sup>4</sup></strong></td><td>Płaskość oraz <strong>G4:</strong> geodezyjna zupełność i jednospójność.</td></tr>
+      <tr><td><strong>Klasyczna symetria Weyla</strong></td><td>Standardowe działanie Yanga–Millsa w <em>D</em> = 4 (niezależne od <em>K</em> = 0).</td></tr>
+      <tr><td><strong>Miara, stany i transfer</strong></td><td>Odrębne przesłanki kwantowo-kratowe <strong>Q1–Q4</strong> przy ustalonym <em>a</em> &gt; 0.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Bez <strong>G3</strong> stała krzywizna nie musi być zerowa: sfera <em>S</em><sup>4</sup>(<em>R</em>) i przestrzeń hiperboliczna <em>H</em><sup>4</sup>(<em>R</em>) pokazują, że maksymalna symetria oraz klasyczna niezmienniczość Weylowska działania nie wystarczają do wyprowadzenia płaskości. W ustalonej klasie geometrii Aksjomat I można zatem zastąpić przez twierdzenie klasyfikacyjne (Twierdzenie I.A.2). <strong>Nie wyprowadzono w tej podsekcji:</strong> uniwersalnego Superczasu &tau;, zasady stałej prędkości <em>c</em> wszystkich obiektów, oddziałującej teorii w kontinuum, luki masowej ani konieczności fundamentalnego odcięcia UV — wymagają one dodatkowych przesłanek (Podsekcje 3.3–3.6 oraz Dodatek A).
+  </p>
+
+  <h3>3.2. Konwencje operatorów, orientacji i regularyzacji na <em>E</em><sup>4</sup></h3>
+  <div class="note-box">
+    <strong>Ustalone konwencje rachunkowe na przestrzeni bazowej <em>E</em><sup>4</sup> (współrzędne <em>X</em><sup>&mu;</sup>, &mu; = 1, 2, 3, 4; metryka &delta;<sub>&mu;&nu;</sub> = diag(+1, +1, +1, +1)):</strong>
+    <ol style="margin: 0.45rem 0 0.25rem 1.4rem;">
+      <li><strong>Orientacja, operator Hodge&rsquo;a i pochodna zewnętrzna:</strong> element objętości wynosi <em>d</em><sup>4</sup><em>X</em> = <em>dX</em><sup>1</sup> &wedge; <em>dX</em><sup>2</sup> &wedge; <em>dX</em><sup>3</sup> &wedge; <em>dX</em><sup>4</sup> przy konwencji tensora Leviego-Civity &epsilon;<sub>1234</sub> = &epsilon;<sup>1234</sup> = +1, dzięki czemu operator dualności &starf; : &Lambda;<sup><em>p</em></sup>(<em>E</em><sup>4</sup>) &rarr; &Lambda;<sup>4&minus;<em>p</em></sup>(<em>E</em><sup>4</sup>) spełnia &starf;<sup>2</sup> = +1 dla <em>p</em> = 0, 2, 4; odpowiednikiem rotacji jest antysymetryczna 2-forma wirowości (<em>dV</em>)<sub>&mu;&nu;</sub> = &part;<sub>&mu;</sub><em>V</em><sub>&nu;</sub> &minus; &part;<sub>&nu;</sub><em>V</em><sub>&mu;</sub> (6 składowych).</li>
+      <li><strong>Hipersfera <em>S</em><sup>3</sup>(<em>R</em>) oraz propagator laplasjanu 4D:</strong> 3-objętość hipersfery o promieniu <em>R</em> wynosi <em>V</em><sub><em>S</em><sup>3</sup></sub>(<em>R</em>) = 2&pi;<sup>2</sup><em>R</em><sup>3</sup>, natomiast rozwiązanie fundamentalne operatora &minus;&Delta;<sub><em>E</em><sup>4</sup></sub> = &minus;&delta;<sup>&mu;&nu;</sup>&part;<sub>&mu;</sub>&part;<sub>&nu;</sub> ma postać <em>G</em><sub>4D</sub>(<em>X</em> &minus; <em>Y</em>) = 1 / (4&pi;<sup>2</sup>|<em>X</em> &minus; <em>Y</em>|<sup>2</sup>).</li>
+      <li><strong>Konwencja zmiennych linkowych na kracie &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup> (<em>a</em> &gt; 0):</strong> transport równoległy na zorientowanej krawędzi &langle;<em>x</em>, <em>y</em>&rangle; zapisujemy jako <em>U</em><sub>&langle;<em>x</em>,<em>y</em>&rangle;</sub> = P&thinsp;exp(&minus;<em>ig</em> &int;<sub><em>x</em></sub><sup><em>y</em></sup> <em>A</em><sub>&mu;</sub><em>dX</em><sup>&mu;</sup>) &isin; <em>G</em>, dzięki czemu rozwinięcie &phi;<sub><em>x</em></sub> &minus; <em>R</em>(<em>U</em><sub><em>xy</em></sub>)&phi;<sub><em>y</em></sub> w granicy <em>a</em> &rarr; 0 odtwarza dokładnie znak pochodnej kowariantnej <em>D</em><sub>&mu;</sub> = &part;<sub>&mu;</sub> + <em>igT</em><sup><em>a</em></sup><em>A</em><sub>&mu;</sub><sup><em>a</em></sup> z Podsekcji 3.4.</li>
+    </ol>
+  </div>
+
+  <h3>3.3. Własność Markowa i dodatniość odbicia Osterwaldera–Schradera (OS)</h3>
+  <p>
+    Aby teoria osadzona w euklidesowym <em>E</em><sup>4</sup> definiowała unitarną dynamikę bez stanów o ujemnej
+    normie — co stanowi treść <strong>Tezy I.B</strong> — musi spełniać aksjomat dodatniości odbicia Osterwaldera–Schradera względem hiperpłaszczyzny podziału &Sigma;<sub>stat</sub> = {<em>X</em><sup>4</sup> = 0} (zdefiniowanej ściśle w Twierdzeniu 3.1 poniżej). Dla czystej kratowej
+    teorii Yanga–Millsa ze zwartą grupą i działaniem Wilsona (oraz bozonowych multipletów skalarnych o działaniu
+    odbiciowo-zgodnym) dodatniość odbicia zachodzi wprost; natomiast dla ogólnych multipletów materii — w szczególności
+    fermionów Wilsona, fermionów <em>staggered</em>, pól chiralnych, członów Yukawy czy wyznacznika fermionowego —
+    wymaga ona odrębnej weryfikacji lokalności, rozmieszczenia pól względem &Sigma;<sub>stat</sub>, hermitowskości
+    operatora Diraca, dodatniości wyznacznika fermionowego oraz braku anomalii.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 3.1 (Własność Markowa i dodatniość odbicia OS dla nieabelowych pól cechowania z multipletami materii na regularyzowanej sieci w <em>E</em><sup>4</sup>) <em>[por. Osterwalder–Seiler 1978, Twierdzenie 2.1–2.2; Seiler 1982, Rozdz. 2–3; Glimm–Jaffe 1987, Rozdz. 6.1 i 7.1]</em>:</strong>
+    Niech <em>E</em><sup>4</sup> &cong; &#8477;<sup>3</sup><sub><strong>X</strong></sub> &times; &#8477;<sub><em>X</em><sup>4</sup></sub>
+    będzie czterowymiarową przestrzenią euklidesową, <em>G</em> — zwartą grupą Liego ze znormalizowaną,
+    obustronnie niezmienniczą miarą Haara <em>dU</em>, a <em>R</em> : <em>G</em> &rarr; U(<em>V</em>) —
+    skończenie wymiarową reprezentacją unitarną na przestrzeni wewnętrznej <em>V</em> wyposażoną w antyunitarną
+    inwolucję <em>J</em><sub><em>V</em></sub> : <em>V</em> &rarr; <em>V</em> (<em>J</em><sub><em>V</em></sub><sup>2</sup>
+    = id<sub><em>V</em></sub>, &langle;<em>J</em><sub><em>V</em></sub><em>u</em>, <em>J</em><sub><em>V</em></sub><em>v</em>&rangle;<sub><em>V</em></sub>
+    = &langle;<em>v</em>, <em>u</em>&rangle;<sub><em>V</em></sub>) zgodną z reprezentacją w konwencji
+    <em>J</em><sub><em>V</em></sub> <em>R</em>(<em>g</em>) <em>J</em><sub><em>V</em></sub><sup>&minus;1</sup> = <em>R</em>(<em>g</em>)
+    (dla ogólnej reprezentacji zespolonej bez struktury rzeczywistej obejmuje to multiplet sprzężony
+    <em>V</em> &oplus; <em>V</em><sup>*</sup>). Niech &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup>
+    będzie skończoną, hipersześcienną siecią o stałej sieci <em>a</em> = &kappa;<sup>&minus;1</sup> &gt; 0,
+    niezmienniczą względem odbicia geometrycznego &theta;(<strong>X</strong>, <em>X</em><sup>4</sup>) =
+    (<strong>X</strong>, &minus;<em>X</em><sup>4</sup>) względem hiperpłaszczyzny podziału
+    &Sigma;<sub>stat</sub> = {<em>X</em> = (<strong>X</strong>, <em>X</em><sup>4</sup>) &isin; &Lambda;<sub><em>a</em></sub> : <em>X</em><sup>4</sup> = 0}.
+    Rozważmy euklidesową miarę probabilistyczną na przestrzeni konfiguracji
+    &#119966;<sub>&Lambda;<sub><em>a</em></sub></sub> = <em>G</em><sup>&#119975;(&Lambda;<sub><em>a</em></sub>)</sup> &times; <em>V</em><sup>&Lambda;<sub><em>a</em></sub></sup>:
+    <span class="eq"><em>d</em>&mu;<sub><em>E</em></sub>(<em>U</em>, &phi;) = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">1</span><span style="display:block; padding:0 3px;"><em>Z</em><sub>&Lambda;<sub><em>a</em></sub></sub></span></span> exp<span style="font-size:1.25em;">(</span>&minus;<em>S</em><sub>YM</sub>(<em>U</em>) &minus; <em>S</em><sub>mat</sub>(<em>U</em>, &phi;)<span style="font-size:1.25em;">)</span> &prod;<sub><em>l</em>&isin;&#119975;(&Lambda;<sub><em>a</em></sub>)</sub> <em>dU</em><sub><em>l</em></sub> &prod;<sub><em>x</em>&isin;&Lambda;<sub><em>a</em></sub></sub> <em>d</em>&phi;<sub><em>x</em></sub></span>
+    gdzie <em>S</em><sub>YM</sub>(<em>U</em>) = (1 / <em>g</em><sub>0</sub><sup>2</sup>) &sum;<sub><em>p</em></sub> Re&nbsp;Tr(&#120128; &minus; <em>U</em><sub>&part;<em>p</em></sub>)
+    jest lokalnym działaniem plakietkowym, natomiast działanie materii ma postać
+    <em>S</em><sub>mat</sub>(<em>U</em>, &phi;) = <em>a</em><sup>2</sup> &sum;<sub>&langle;<em>x</em>,<em>y</em>&rangle;</sub> &parallel;&phi;<sub><em>x</em></sub> &minus; <em>R</em>(<em>U</em><sub><em>xy</em></sub>)&phi;<sub><em>y</em></sub>&parallel;<sub><em>V</em></sub><sup>2</sup> + <em>a</em><sup>4</sup> &sum;<sub><em>x</em></sub> <em>P</em>(&phi;<sub><em>x</em></sub>)
+    dla <em>G</em>-niezmienniczego wielomianu <em>P</em> : <em>V</em> &rarr; &#8477; ograniczonego z dołu i spełniającego
+    <em>P</em>(<em>J</em><sub><em>V</em></sub>&phi;) = <em>P</em>(&phi;). Wówczas 0 &lt; <em>Z</em><sub>&Lambda;<sub><em>a</em></sub></sub> &lt; &infin;,
+    miara <em>d</em>&mu;<sub><em>E</em></sub> jest niezmiennicza względem lokalnych transformacji cechowania oraz odbicia
+    (&theta;<em>U</em>)<sub><em>l</em></sub> = <em>U</em><sub>&theta;<em>l</em></sub>,
+    (&theta;&phi;)<sub><em>x</em></sub> = <em>J</em><sub><em>V</em></sub>&phi;<sub>&theta;<em>x</em></sub>, i spełnia:
+    <ol style="margin: 0.45rem 0 0.3rem 1.4rem;">
+      <li><strong>Warunkową faktoryzację (własność Markowa względem warstwy przekroju):</strong> Względem
+      konfiguracji &Phi;<sub>0</sub> na warstwie przekroju &Sigma;<sub><em>a</em></sub> = {<em>X</em> &isin; &Lambda;<sub><em>a</em></sub> : |<em>X</em><sup>4</sup>| &le; <em>a</em>}
+      zachodzi rozkład <em>d</em>&mu;<sub><em>E</em></sub>(<em>U</em>, &phi;) = <em>d</em>&nu;<sub>&Sigma;</sub>(&Phi;<sub>0</sub>) &thinsp;
+      <em>d</em>&mu;<sub>+</sub>(<em>U</em><sub>+</sub>, &phi;<sub>+</sub> &mid; &Phi;<sub>0</sub>) &thinsp;
+      <em>d</em>&mu;<sub>&minus;</sub>(<em>U</em><sub>&minus;</sub>, &phi;<sub>&minus;</sub> &mid; &Phi;<sub>0</sub>).</li>
+      <li><strong>Dodatniość odbicia Osterwaldera–Schradera (w spójnej konwencji rzeczywistej, biliniowej z Podsekcji 3.1):</strong> Dla liniowego operatora odbicia
+      (&Theta;<em>F</em>)(<em>U</em>, &phi;) := <em>F</em>(&theta;<em>U</em>, &theta;&phi;)
+      na rzeczywistych funkcjonałach <em>F</em> &isin; <em>L</em><sup>2</sup>(&#8497;<sub>+</sub>, <em>d</em>&mu;<sub><em>E</em></sub>)
+      zależnych wyłącznie od zmiennych na &Lambda;<sub><em>a</em>,+</sub> &cup; &Sigma;<sub>stat</sub> (przywracając jawny czynnik &hbar; przy przejściu z jednostek naturalnych &hbar; = 1 do jednostek SI) forma dwuliniowa spełnia
+      (<em>F</em>, <em>F</em>)<sub>OS</sub> = &int; (&Theta;<em>F</em>)<em>F</em> &thinsp;<em>d</em>&mu;<sub><em>E</em></sub> &ge; 0
+      (z analogiczną własnością seskwiliniową po kompleksyfikacji do obserwabli zespolonych)
+      (w szczególności dla obserwabli niezmienniczych względem cechowania: pętli Wilsona i linii Wilsona
+      zakończonych polami materii &langle;&phi;<sub><em>x</em></sub>, <em>R</em>(<em>U</em><sub>&gamma;<sub><em>xy</em></sub></sub>)&phi;<sub><em>y</em></sub>&rangle;<sub><em>V</em></sub>).</li>
+    </ol>
+  </div>  <p>
+    <strong>Dowód Twierdzenia 3.1 (w 4 krokach — weryfikacja przesłanek Q1–Q4 Tezy I.B dla modelu Wilsona):</strong>
+  </p>
+  <ol>
+    <li><strong>Podział działania z wydzieleniem składnika przecinającego przekrój odbicia:</strong>
+    Konfiguracja brzegowa &Phi;<sub>0</sub> obejmuje zmienne leżące na przekroju odbicia &Sigma;<sub>0</sub>
+    (wierzchołki i linki na <em>X</em><sup>4</sup> = 0 lub przecięte wiązania przy odbiciu względem środka
+    wiązań <em>X</em><sup>4</sup> = <em>a</em>/2). Ponieważ część krawędzi oraz plakiet przecina przekrój
+    odbicia, działanie rozkłada się na cztery składniki:
+      <span class="eq"><em>S</em><sub><em>a</em></sub>[&Phi;<sub>+</sub>, &Phi;<sub>0</sub>, &Phi;<sub>&minus;</sub>] = <em>S</em><sub>+</sub>[&Phi;<sub>+</sub>; &Phi;<sub>0</sub>] + <em>S</em><sub>&Sigma;</sub>[&Phi;<sub>0</sub>] + <em>S</em><sub>&minus;</sub>[&Phi;<sub>&minus;</sub>; &Phi;<sub>0</sub>] + <em>S</em><sub>cross</sub>[&Phi;<sub>+</sub>, &Phi;<sub>&minus;</sub>; &Phi;<sub>0</sub>]</span>
+    </li>
+    <li><strong>Dodatnio-odbiciowa faktoryzacja wagi Boltzmanna <em>e</em><sup>&minus;<em>S</em><sub>cross</sub>/&hbar;</sup>:</strong>
+    Lokalna waga Boltzmanna przecięcia rozkłada się na kombinację wyrazów odbiciowo symetrycznych o nieujemnych
+    współczynnikach <em>w</em><sub>&kappa;</sub> &ge; 0 (dla członu kinetycznego materii przez rozwinięcie
+    wykładnicze i niezmienniczość miary Haara, a dla wag plakietowych Wilsona na mocy Twierdzenia 2.1–2.2
+    Osterwaldera–Seilera 1978):
+      <span class="eq"><em>e</em><sup>&minus;<em>S</em><sub>cross</sub>[&Phi;<sub>+</sub>, &Phi;<sub>&minus;</sub>; &Phi;<sub>0</sub>] / &hbar;</sup> = &sum;<sub>&kappa;</sub> <em>w</em><sub>&kappa;</sub> &thinsp; (&Theta;<em>B</em><sub>&kappa;</sub>)[&Phi;<sub>&minus;</sub>, &Phi;<sub>0</sub>] &thinsp; <em>B</em><sub>&kappa;</sub>[&Phi;<sub>+</sub>, &Phi;<sub>0</sub>] &emsp; (<em>w</em><sub>&kappa;</sub> &ge; 0)</span>
+    </li>
+    <li><strong>Symetria działań połówkowych i faktoryzacja całek warunkowych (własność Markowa):</strong> Z antyunitarności
+    <em>J</em><sub><em>V</em></sub>, zgodności <em>J</em><sub><em>V</em></sub><em>R</em>(<em>g</em>) =
+    <em>R</em>(<em>g</em>)<em>J</em><sub><em>V</em></sub>, warunku <em>P</em>(<em>J</em><sub><em>V</em></sub>&phi;)
+    = <em>P</em>(&phi;) oraz obustronnej niezmienniczości miary Haara wynika
+    <em>S</em><sub>&minus;</sub>[&Phi;<sub>&minus;</sub>; &Phi;<sub>0</sub>] =
+    <em>S</em><sub>+</sub>[&theta;<sup>*</sup>&Phi;<sub>&minus;</sub>; <em>J</em><sub>&Sigma;</sub>&Phi;<sub>0</sub>]
+    oraz <em>S</em><sub>&Sigma;</sub>[<em>J</em><sub>&Sigma;</sub>&Phi;<sub>0</sub>] =
+    <em>S</em><sub>&Sigma;</sub>[&Phi;<sub>0</sub>], co faktoryzuje całki warunkowe po &Phi;<sub>+</sub> i &Phi;<sub>&minus;</sub> oraz potwierdza własność Markowa.</li>
+    <li><strong>Suma kwadratów modułów i jądrowa reprezentacja operatora transferu <em>T</em><sub><em>a</em></sub> &ge; 0:</strong>
+    Po scałkowaniu względem nieujemnej miary przekroju <em>d</em>&nu;<sub>&Sigma;,<em>a</em></sub>(&Phi;<sub>0</sub>) =
+    <em>d</em>&Phi;<sub>0</sub> <em>e</em><sup>&minus;<em>S</em><sub>&Sigma;</sub>[&Phi;<sub>0</sub>]/&hbar;</sup> &ge; 0
+    (i symetryzacji względem <em>J</em><sub>&Sigma;</sub>) otrzymujemy:
+      <span class="eq"><em>Q</em><sub><em>a</em></sub>(<em>F</em>) = (<em>F</em>, <em>F</em>)<sub>OS</sub> = &int; (&Theta;<em>F</em>)<em>F</em> &thinsp;<em>d</em>&mu;<sub><em>E</em></sub> = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">1</span><span style="display:block; padding:0 3px;"><em>Z</em><sub>&Lambda;<sub><em>a</em></sub></sub></span></span> &sum;<sub>&kappa;</sub> <em>w</em><sub>&kappa;</sub> &int; <em>d</em>&nu;<sub>&Sigma;,<em>a</em></sub>(&Phi;<sub>0</sub>) &thinsp; |<em>M</em><sub><em>F</em>,&kappa;</sub>[&Phi;<sub>0</sub>]|<sup>2</sup> &ge; 0 &emsp; (<em>w</em><sub>&kappa;</sub> &ge; 0)</span>
+    Potwierdza to niezależnie przesłankę dodatniości odbicia OS (<strong>Q3</strong>) oraz dostarcza jądra przejścia jednowarstwowego spełniającego przesłankę <strong>Q4</strong> Tezy I.B dla samosprzężonej kontrakcji <strong>0 &le; <em>T</em><sub><em>a</em></sub> &le; <em>I</em></strong>. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+  <h3>3.4. Lokalna symetria cechowania i kowariantne więzy redukcji obserwatora na (<em>E</em><sup>4</sup>, &tau;)</h3>
+  <p>
+    Aby w arenie (<em>E</em><sup>4</sup>, &tau;) (współrzędne <em>X</em><sup><em>A</em></sup> =
+    (<em>X</em><sup>0</sup>, <em>X</em><sup>&mu;</sup>) &equiv; (<em>c</em>&tau;, <em>X</em><sup>1</sup>,
+    <em>X</em><sup>2</sup>, <em>X</em><sup>3</sup>, <em>X</em><sup>4</sup>), metryka stożkowa przestrzeni
+    stycznej <em>G</em><sub><em>AB</em></sub> = diag(+1, &minus;1, &minus;1, &minus;1, &minus;1)) opisać
+    oddziaływania wewnętrzne zwartej grupy Liego <em>G</em> lub lokalne więzy ciągłości i wirowości
+    ośrodka <em>E</em><sup>4</sup> bez wprowadzania niefizycznych, piątych stopni swobody, wprowadzamy
+    5-wymiarową pochodną kowariantną:
+  </p>
+  <span class="eq"><em>D</em><sub><em>A</em></sub> = &part;<sub><em>A</em></sub> + <em>ig</em> <em>T</em><sup><em>a</em></sup> <em>A</em><sub><em>A</em></sub><sup><em>a</em></sup> &emsp;&rArr;&emsp; <em>D</em><sub>0</sub> = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">1</span><span style="display:block; padding:0 3px;"><em>c</em></span></span>&part;<sub>&tau;</sub> + <em>ig</em> <em>T</em><sup><em>a</em></sup> <em>A</em><sub>0</sub><sup><em>a</em></sup>, &emsp; <em>D</em><sub>&mu;</sub> = &part;<sub>&mu;</sub> + <em>ig</em> <em>T</em><sup><em>a</em></sup> <em>A</em><sub>&mu;</sub><sup><em>a</em></sup></span>
+  <p>
+    gdzie <em>A</em><sub><em>B</em></sub><sup><em>a</em></sup> = (<em>A</em><sub>0</sub><sup><em>a</em></sup>,
+    <em>A</em><sub>&mu;</sub><sup><em>a</em></sup>) (<em>A</em><sub>0</sub><sup><em>a</em></sup> &equiv;
+    <em>A</em><sub>&tau;</sub><sup><em>a</em></sup>) oznacza 5-wymiarowy potencjał cechowania o jednolitym
+    wymiarze, a antysymetryczny tensor natężenia pola wynosi
+    <em>F</em><sub><em>AB</em></sub><sup><em>a</em></sup> = &part;<sub><em>A</em></sub><em>A</em><sub><em>B</em></sub><sup><em>a</em></sup>
+    &minus; &part;<sub><em>B</em></sub><em>A</em><sub><em>A</em></sub><sup><em>a</em></sup> &minus;
+    <em>gf</em><sup><em>abc</em></sup><em>A</em><sub><em>A</em></sub><sup><em>b</em></sup><em>A</em><sub><em>B</em></sub><sup><em>c</em></sup>.
+  </p>
+  <ol>
+    <li><strong>Wektor zerowy linii świata i kowariantny więz redukcji:</strong> Dla dowolnego układu
+    odniesienia lub elementu ośrodka poruszającego się w <em>E</em><sup>4</sup> z prędkością
+    <em>u</em><sup>&mu;</sup> &equiv; <em>&#7818;</em><sup>&mu;</sup> spełniającą
+    &delta;<sub>&mu;&nu;</sub><em>u</em><sup>&mu;</sup><em>u</em><sup>&nu;</sup> = <em>c</em><sup>2</sup>,
+    wektor <em>n</em><sup><em>B</em></sup> = (1, &minus;<em>u</em><sup>&mu;</sup>/<em>c</em>) jest
+    wektorem zerowym w 5D (<em>G</em><sub><em>AB</em></sub><em>n</em><sup><em>A</em></sup><em>n</em><sup><em>B</em></sup> = 0).
+    Wykorzystanie swobody cechowania wzdłuż linii świata narzuca kowariantny warunek stożkowo-osiowy:
+      <span class="eq"><em>n</em><sup><em>B</em></sup> <em>A</em><sub><em>B</em></sub><sup><em>a</em></sup> = 0 &ensp;&hArr;&ensp; <em>u</em><sup>&mu;</sup> <em>A</em><sub>&mu;</sub><sup><em>a</em></sup> = <em>cA</em><sub>0</sub><sup><em>a</em></sup> &ensp;&longrightarrow;&ensp; <em>A</em><sub>0</sub><sup><em>a</em></sup> = <em>A</em><sub>4</sub><sup><em>a</em></sup> &thinsp;(<em>A</em><sub>&tau;</sub><sup><em>a</em></sup> = <em>A</em><sub>4</sub><sup><em>a</em></sup>)</span>
+    gdzie ostatnia równość zachodzi w układzie współporuszającym z kierunkiem <em>X</em><sup>4</sup>
+    (<em>u</em><sup>&mu;</sup> = (0, 0, 0, <em>c</em>)).</li>
+    <li><strong>Eliminacja nadmiarowego stopnia swobody i zachowanie dodatniości normy:</strong> Więz
+    <em>A</em><sub>0</sub><sup><em>a</em></sup> = <em>A</em><sub>4</sub><sup><em>a</em></sup> utożsamia
+    składową ewolucyjną potencjału z czwartą składową euklidesową w <em>E</em><sup>4</sup>, redukując
+    liczbę polaryzacji bezmasowego bozonu z 3 do 2 (oraz eliminując niefizyczne mody skalarne o ujemnej
+    normie w przestrzeni stanów &#8459;). W cechowaniu osiowym <em>n</em><sup><em>B</em></sup><em>A</em><sub><em>B</em></sub><sup><em>a</em></sup> = 0
+    operator Faddejewa–Popowa odsprzęga się lokalnie od pól cechowania.</li>
+  </ol>
+
+  <h3>3.5. Algebry Clifforda <em>Cl</em>(0, 4) i <em>Cl</em>(1, 4) oraz struktura spinorowa</h3>
+  <p>
+    Linearyzacja operatora falowego drugiego rzędu w arenie (<em>E</em><sup>4</sup>, &tau;) oraz opis
+    wzbudzeń spinorowych (fermionów materii, defektów wirowych ośrodka lub innych wzbudzeń spinorowych w <em>E</em><sup>4</sup>)
+    wymagają wprowadzenia pięciu macierzy 4 &times; 4 generujących algebrę Clifforda <em>Cl</em>(1, 4):
+  </p>
+  <span class="eq">{&Gamma;<sup>&tau;</sup>, &Gamma;<sup>&tau;</sup>} = +2<em>I</em><sub>4</sub>, &emsp; {&Gamma;<sup>&mu;</sup>, &Gamma;<sup>&nu;</sup>} = &minus;2&delta;<sup>&mu;&nu;</sup><em>I</em><sub>4</sub>, &emsp; {&Gamma;<sup>&tau;</sup>, &Gamma;<sup>&mu;</sup>} = 0 &thinsp;(&mu;, &nu; = 1, 2, 3, 4)</span>
+  <ol>
+    <li><strong>Podalgebra przestrzenna <em>Cl</em>(0, 4) i operator objętości &Gamma;<sup>&tau;</sup>:</strong>
+    Cztery antyhermitowskie macierze &Gamma;<sup>1</sup>, &Gamma;<sup>2</sup>, &Gamma;<sup>3</sup>, &Gamma;<sup>4</sup>
+    generują euklidesową algebrę <em>Cl</em>(0, 4), której komutatory &Sigma;<sup>&mu;&nu;</sup> =
+    &frac14;[&Gamma;<sup>&mu;</sup>, &Gamma;<sup>&nu;</sup>] rozpinają algebrę grupy obrotów spinorowych
+    Spin(4) &cong; SU(2)<sub><em>L</em></sub> &times; SU(2)<sub><em>R</em></sub>. Piąta macierz ewolucyjna
+    &Gamma;<sup>0</sup> &equiv; &Gamma;<sup>&tau;</sup> jest realizowana algebraicznie przez operator
+    objętości <em>E</em><sup>4</sup>:
+      <span class="eq">&Gamma;<sup>0</sup> &equiv; &Gamma;<sup>&tau;</sup> = &Gamma;<sup>1</sup>&Gamma;<sup>2</sup>&Gamma;<sup>3</sup>&Gamma;<sup>4</sup>, &emsp; (&Gamma;<sup>0</sup>)<sup>2</sup> = +<em>I</em><sub>4</sub></span>
+    dzięki czemu wierna reprezentacja <em>Cl</em>(1, 4) zachowuje wymiar 4 &times; 4 (czterokomponentowy spinor).</li>
+    <li><strong>Rzutowanie na przekrój obserwatora &Sigma;<sub>stat</sub> i uwolnienie operatora chiralności &gamma;<sup>5</sup>:</strong>
+    Na płaskiej hiperpłaszczyźnie stałej współrzędnej &Sigma;<sub>stat</sub> = {<em>X</em><sup>4</sup> = const} warunek kowariantnego transportu równoległego wzdłuż normalnej (<em>D</em><sub>4</sub>&psi; = 0)
+    usuwa człon &Gamma;<sup>4</sup><em>D</em><sub>4</sub>&psi;, wyłaniając standardowe 4-wymiarowe macierze
+    Diraca czasoprzestrzeni Minkowskiego (+, &minus;, &minus;, &minus;) oraz operator chiralności:
+      <span class="eq">&gamma;<sub>4D</sub><sup>0&#770;</sup> &equiv; &Gamma;<sup>0</sup>, &emsp; &gamma;<sub>4D</sub><sup><em>I&#770;</em></sup> &equiv; &Gamma;<sup><em>I</em></sup> &thinsp;(<em>I</em> = 1, 2, 3), &emsp; &gamma;<sup>5</sup> &equiv; <em>i</em>&Gamma;<sup>4</sup> &ensp;&rArr;&ensp; (&gamma;<sup>5</sup>)<sup>2</sup> = +<em>I</em><sub>4</sub>, &ensp; {&gamma;<sup>5</sup>, &gamma;<sub>4D</sub><sup><em>a&#770;</em></sup>} = 0</span>
+    Jednocześnie operator odbicia OS &Theta;<sub>&xi;</sub> definiuje hermitowskie sprzężenie dirakowskie
+    <em>&psi;&#772;</em> &equiv; &psi;<sup>&dagger;</sup>&Gamma;<sup>0</sup> oraz przeprowadza zwartą
+    grupę obrotów Spin(4) w lokalną grupę Lorentza Spin(1, 3).</li>
+  </ol>
+
+  <h3>3.6. Redukcja Aksjomatów II i III (Wyłonienie współrzędnej ewolucyjnej <em>X</em><sup>0</sup>, Superczasu &tau; i stałej <em>c</em>)</h3>
+  <div class="theorem-box">
+    <strong>Teza II (Redukcja Aksjomatu II — wyłonienie współrzędnej ewolucyjnej <em>X</em><sup>0</sup> i Superczasu &tau;):</strong>
+    Czysto 4-wymiarowa przestrzeń euklidesowa <em>E</em><sup>4</sup> opisuje wyłącznie układy statyczne (równania eliptyczne);
+    opis ewolucji krzywych regularnych, rozdzielenie kolejnych stanów hipersferycznych oraz reprezentacja półgrupowa
+    operatora propagacji motywują rozszerzenie areny do 5-wymiarowej rozmaitości ewolucyjnej &#8477;<sub>+</sub> &times; <em>E</em><sup>4</sup>
+    z dodatkową, ściśle monotoniczną współrzędną geometryczną <em>X</em><sup>0</sup> &isin; &#8477;<sub>+</sub> (<em>dX</em><sup>0</sup> &gt; 0),
+    która po przeskalowaniu stałą wymiarową <em>c</em> definiuje zewnętrzny Superczas &tau; (<em>X</em><sup>0</sup> &equiv; <em>c</em>&tau;).
+  </div>
+
+  <ol>
+    <li><strong>Argument z parametryzacji naturalnej krzywych regularnych w <em>E</em><sup>4</sup>:</strong> W statycznym
+      <em>E</em><sup>4</sup> dowolna krzywa regularna <em>X</em><sup>&mu;</sup>(<em>s</em>) (<em>dX</em><sup>&mu;</sup>/<em>ds</em> &ne; 0)
+      jest niezmiennicza względem dowolnej monotonicznej reparametryzacji <em>s</em> &rarr; <em>s&#771;</em>(<em>s</em>),
+      co w formalizmie kanonicznym prowadzi do tożsamościowego znikania hamiltonianu (<em>H</em> &equiv; 0, problem
+      zamrożonego czasu). Geometria euklidesowa wyróżnia jednak kanoniczną parametryzację naturalną — długość
+      łuku geometrycznego <em>X</em><sup>0</sup> &equiv; <em>L</em>, dla której euklidesowa norma wektora stycznego
+      jest unormowana do jedności (co odpowiada brakowi absolutnego spoczynku w <em>E</em><sup>4</sup>):
+      <span class="eq">&delta;<sub>&mu;&nu;</sub> (<em>dX</em><sup>&mu;</sup> / <em>dX</em><sup>0</sup>)(<em>dX</em><sup>&nu;</sup> / <em>dX</em><sup>0</sup>) = 1</span>
+      Wykres (<em>X</em><sup>0</sup>, <em>X</em><sup>&mu;</sup>(<em>X</em><sup>0</sup>)) zanurza krzywą w 5-wymiarową
+      arenę <em>X</em><sup><em>A</em></sup> = (<em>X</em><sup>0</sup>, <em>X</em><sup>1</sup>, <em>X</em><sup>2</sup>, <em>X</em><sup>3</sup>, <em>X</em><sup>4</sup>),
+      w której współrzędna <em>X</em><sup>0</sup> jednoznacznie porządkuje zdarzenia wzdłuż trajektorii.
+    </li>
+    <li><strong>Argument z reprezentacji Focka–Schwingera (półgrupa dyfuzyjna):</strong> W <em>E</em><sup>4</sup>
+      odwrotność dodatniego operatora eliptycznego (propagator euklidesowy) wyraża się poprzez całkę po ściśle
+      dodatnim parametrze właściwym <em>X</em><sup>0</sup> &isin; (0, +&infin;):
+      <span class="eq">(&minus;&nabla;<sub><em>E</em><sup>4</sup></sub><sup>2</sup> + &kappa;<sub>0</sub><sup>2</sup>)<sup>&minus;1</sup> = &int;<sub>0</sub><sup>+&infin;</sup> <em>dX</em><sup>0</sup> exp(&minus;<em>X</em><sup>0</sup>[&minus;&nabla;<sub><em>E</em><sup>4</sup></sub><sup>2</sup> + &kappa;<sub>0</sub><sup>2</sup>])</span>
+      Ponieważ całka zbiega wyłącznie na półosi <em>X</em><sup>0</sup> &gt; 0, operator ewolucji tworzy jednoparametrową
+      półgrupę kontrakcji, co uzasadnia ścisłą monotoniczność parametru porządkującego (<em>dX</em><sup>0</sup> &gt; 0)
+      oraz brak zamkniętych pętli ewolucyjnych.
+    </li>
+    <li><strong>Argument z separacji hipersfer <em>S</em><sup>3</sup> &sub; <em>E</em><sup>4</sup>:</strong> W pojedynczej
+      przestrzeni <em>E</em><sup>4</sup> rodzina koncentrycznych hipersfer <em>S</em><sup>3</sup>(<em>R</em>) o promieniu
+      <em>R</em> = <em>X</em><sup>0</sup> nakłada się na siebie. Ich jednoznaczne rozseparowanie jako kolejnych
+      przekrojów ewolucyjnych wymaga podniesienia ich wzdłuż ortogonalnej osi <em>X</em><sup>0</sup> do 5-wymiarowej
+      areny (<em>X</em><sup>0</sup>, <em>X</em><sup>&mu;</sup>), gdzie tworzą hiperstożek &delta;<sub>&mu;&nu;</sub><em>X</em><sup>&mu;</sup><em>X</em><sup>&nu;</sup> = (<em>X</em><sup>0</sup>)<sup>2</sup>. <span class="qed">&#9632;</span></li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Teza III (Redukcja Aksjomatu III — wyłonienie stałej <em>c</em> i stożka izotropowego):</strong>
+    Stała prędkość <em>c</em> w aksjomacie Nawrota &delta;<sub>&mu;&nu;</sub><em>&#7818;</em><sup>&mu;</sup><em>&#7818;</em><sup>&nu;</sup> = <em>c</em><sup>2</sup>
+    jest stałą konwersji jednostek pomiędzy geometryczną długością łuku <em>X</em><sup>0</sup> w <em>E</em><sup>4</sup>
+    a laboratoryjnym parametrem Superczasu &tau; (<em>X</em><sup>0</sup> &equiv; <em>c</em>&tau;), przy czym warunek
+    parametryzacji łukowej z Tezy II przyjmuje w przestrzeni stycznej <em>T</em><sub><em>p</em></sub>(&#8477;<sub>+</sub> &times; <em>E</em><sup>4</sup>)
+    kowariantną postać warunku wektora zerowego na stożku izotropowym metryki <em>G</em><sub><em>AB</em></sub>.
+  </div>
+
+  <ol>
+    <li><strong>Stożek izotropowy w przestrzeni stycznej <em>T</em><sub><em>p</em></sub>(&#8477;<sub>+</sub> &times; <em>E</em><sup>4</sup>) i rola kąta 45&deg;:</strong>
+      Wprowadzając w przestrzeni stycznej 5-wymiarową metrykę stożkową <em>G</em><sub><em>AB</em></sub> = diag(+1, &minus;1, &minus;1, &minus;1, &minus;1)
+      dla indeksów <em>A</em>, <em>B</em> &isin; {0, 1, 2, 3, 4}, warunek parametryzacji łukowej &delta;<sub>&mu;&nu;</sub>(<em>dX</em><sup>&mu;</sup>/<em>dX</em><sup>0</sup>)(<em>dX</em><sup>&nu;</sup>/<em>dX</em><sup>0</sup>) = 1
+      przyjmuje kowariantną postać zerowego interwału 5D:
+      <span class="eq"><em>ds</em><sub>5D</sub><sup>2</sup> = <em>G</em><sub><em>AB</em></sub> <em>dX</em><sup><em>A</em></sup> <em>dX</em><sup><em>B</em></sup> = (<em>dX</em><sup>0</sup>)<sup>2</sup> &minus; &delta;<sub>&mu;&nu;</sub> <em>dX</em><sup>&mu;</sup> <em>dX</em><sup>&nu;</sup> = 0</span>
+      Geometrycznie oznacza to, że wektor styczny <em>v</em><sup><em>A</em></sup> = (<em>dX</em><sup>0</sup>/<em>d</em>&tau;, <em>dX</em><sup>&mu;</sup>/<em>d</em>&tau;)
+      leży na <strong>stożku izotropowym (zerowym)</strong> grupy SO(1, 4) (<em>G</em><sub><em>AB</em></sub><em>v</em><sup><em>A</em></sup><em>v</em><sup><em>B</em></sup> = 0).
+      Należy przy tym odróżnić strukturę niezmienniczą od współrzędnościowej: sama metryka lorentzowska <em>G</em><sub><em>AB</em></sub>
+      nie definiuje kątów euklidesowych, natomiast w <strong>pomocniczej metryce euklidesowej</strong>
+      &delta;<sub><em>AB</em></sub> = diag(+1, +1, +1, +1, +1) wyznaczonej przez współrzędne (<em>X</em><sup>0</sup> = <em>c</em>&tau;, <em>X</em><sup>&mu;</sup>)
+      równanie &parallel;<em>d</em><strong>X</strong>&parallel;<sub><em>E</em><sup>4</sup></sub> / <em>dX</em><sup>0</sup> = 1 odpowiada
+      tworzącej stożka nachylonej pod kątem &theta; = arctan(1) = 45&deg; względem osi <em>X</em><sup>0</sup>.
+    </li>
+    <li><strong>Definicja Superczasu &tau; i redukcja do Aksjomatu III Nawrota:</strong> Wprowadzając parametr
+      Superczasu &tau; przeskalowany stałą wymiarową <em>c</em> (<em>X</em><sup>0</sup> &equiv; <em>c</em>&tau;, czyli
+      <em>dX</em><sup>0</sup> = <em>c</em>&thinsp;<em>d</em>&tau;, &part;<sub>0</sub> &equiv; (1/<em>c</em>)&part;<sub>&tau;</sub>),
+      podstawiamy tę relację do warunku zerowego interwału <em>ds</em><sub>5D</sub><sup>2</sup> = 0 i dzielimy przez <em>d</em>&tau;<sup>2</sup>:
+      <span class="eq">&delta;<sub>&mu;&nu;</sub> (<em>dX</em><sup>&mu;</sup> / <em>d</em>&tau;)(<em>dX</em><sup>&nu;</sup> / <em>d</em>&tau;) = <em>c</em><sup>2</sup></span>
+      W ten sposób Aksjomat III Witolda Nawrota staje się bezpośrednim rzutowaniem warunku propagacji po lokalnych
+      stożkach izotropowych z areny (<em>E</em><sup>4</sup>, &tau;) na bazową przestrzeń euklidesową <em>E</em><sup>4</sup>.
+    </li>
+    <li><strong>Wyłonienie ruchomej powierzchni detekcji &Sigma;<sub>0</sub>(&tau;) = <em>S</em><sup>3</sup>(<em>c</em>&tau;) i współrzędnej normalnej &xi;:</strong>
+      Po połączeniu ewolucji w Superczasie &tau; z aparatem Podsekcji 3.3–3.5, dla obserwatora poruszającego się wzdłuż czwartej osi z prędkością <em>c</em> (<em>X</em><sup>4</sup> = <em>c</em>&tau;),
+      statyczna hiperpłaszczyzna przekroju przechodzi w ruchomą hipersferę detekcji (grzbiet fali obserwatora)
+      <strong>&Sigma;<sub>0</sub>(&tau;) = {&xi; &equiv; <em>X</em><sup>4</sup> &minus; <em>c</em>&tau; = 0} = <em>S</em><sup>3</sup>(<em>c</em>&tau;)</strong>,
+      wzdłuż której normalnej &xi; realizuje się rzutowanie stanów i odbicie Osterwaldera–Schradera. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+
+
+  <h2>4. Podsumowanie i spektrum teorii opartych na minimalnym fundamencie euklidesowym (<em>E</em><sup>4</sup>, &tau;)</h2>
+  <p>
+    Sprowadzenie trzech wyjściowych postulatów Witolda Nawrota do rangi twierdzeń (Twierdzenia I.A.2, I.B, II oraz III) oraz
+    zbudowanie w Podsekcjach 3.2–3.5 jednolitego aparatu form różniczkowych, odbicia Osterwaldera–Schradera,
+    cechowania stożkowo-osiowego i algebry Clifforda <em>Cl</em>(1, 4) oznacza, że żadna teoria fizyczna
+    oparta na minimalnym fundamencie euklidesowym nie wymaga arbitralnych założeń geometrycznych <em>a priori</em>.
+    Zamiast zakładać z góry czasoprzestrzeń Minkowskiego, formalizm wyłania arenę (<em>E</em><sup>4</sup>, &tau;) warunkowo — w klasie modeli spełniających przyjęte przesłanki symetrii, bezskalowości homotetycznej, lokalności, <strong>unitarności</strong> (dodatniości odbicia OS w przestrzeni Hilberta &#8459;) oraz <strong>zasady najmniejszego działania</strong> (&delta;<em>S</em> = 0).
+  </p>
+  <p>
+    Tak ugruntowany fundament aksjomatyczno-matematyczny ma charakter otwarty i może służyć jako punkt wyjścia
+    dla wielu różnych klas teorii konstruowanych na bazie modelu <em>E</em><sup>4</sup> Witolda Nawrota, w tym:
+  </p>
+  <ul>
+    <li><strong>Kwantowych teorii oddziaływań fundamentalnych i grawitacji (np. kwantowych modeli cechowania i grawitacji oraz modeli unifikacyjnych GUT):</strong>
+      Wykorzystujących aparat Podsekcji 3.1–3.6 dla zwartych grup cechowania <em>G</em> (w szczególności
+      <em>G</em><sub>SM</sub> = SU(3)<sub><em>C</em></sub> &times; SU(2)<sub><em>L</em></sub> &times; U(1)<sub><em>Y</em></sub>
+      lub wyższych grup unifikacji) oraz lokalnej grupy obrotów spinorowych Spin(4) &rarr; Spin(1, 3),
+      prowadzących poprzez więzy redukcji (<em>u</em><sup>&mu;</sup><em>A</em><sub>&mu;</sub> = <em>cA</em><sub>&tau;</sub>),
+      lokalizację na ścianie domenowej &Sigma;<sub>0</sub> = <em>S</em><sup>3</sup>(<em>c</em>&tau;) i odbicie
+      &Theta;<sub>&xi;</sub> do pełnej fizyki cząstek i grawitacji z torsją.</li>
+    <li><strong>Teorii ciągłego ośrodka euklidesowego <em>E</em><sup>4</sup> (hydrodynamiki i elektrodynamiki ośrodka):</strong>
+      Wykorzystujących rachunek form różniczkowych Podsekcji 3.2, więzy kinematyczne Podsekcji 3.4 oraz
+      strukturę wirowo-spinorową Podsekcji 3.5 do opisu <em>E</em><sup>4</sup> jako jednorodnego ośrodka
+      sprężysto-falowego, w którym cząstki i pola odpowiadają trwałym wzbudzeniom falowym, defektom
+      wirowym oraz naprężeniom propagującym się z prędkością <em>c</em> względem Superczasu &tau;.</li>
+    <li><strong>Uogólnionych teorii skalarno-tensorowych, kosmologicznych i topologicznych na (<em>E</em><sup>4</sup>, &tau;):</strong>
+      Badających globalną dynamikę ekspandujących podrozmaitości (w tym hipersfer <em>S</em><sup>3</sup>(<em>c</em>&tau;)
+      oraz płaskich ilorazów <em>E</em><sup>4</sup>/&Gamma;), defekty topologiczne i kolektywne mody fazowe
+      bez postulowania pierwotnej metryki lorentzowskiej.</li>
+    <li><strong>Dyskretnych, sieciowych i emergentnych modeli czasoprzestrzeni (np. Lattice <em>E</em><sup>4</sup>):</strong>
+      Opierających się bezpośrednio na regularyzacji kratowej &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup>
+      i Twierdzeniu 3.1 (Osterwaldera–Seilera), w których makroskopowa fizyka relatywistyczna wyłania się
+      jako efektywna granica niskich energii z mikroskopijnej dynamiki euklidesowej.</li>
+  </ul>
+
+  <h2>Dodatek A: Bezpośrednia realizacja fundamentów w projekcie sieciowym Lattice <em>E</em><sup>4</sup></h2>
+  <div class="theorem-box">
+    <strong>Wniosek (Konieczność niezerowej skali ziarnistości <em>a</em> &gt; 0 w wymiarze <em>D</em> = 4):</strong>
+    Chociaż sama klasyczna geometria ciągłej przestrzeni <em>E</em><sup>4</sup> &cong; &#8477;<sup>4</sup>
+    (wyłoniona w Etapach 0–C Twierdzenia I.A.2) jest bezskalowa i dopuszcza dowolnie małe odległości, połączenie
+    wymiaru <strong><em>D</em> = 4</strong> (narzuconego przez dualność Hodge&rsquo;a i niezmienniczość Weyla)
+    z przesłanką <strong>Q2</strong> (istnienie nietrywialnej, oddziałującej miary probabilistycznej &mu;) (żądającym istnienia dobrze
+    zdefiniowanej, nietrywialnej i oddziałującej miary probabilistycznej <em>d</em>&mu;<sub><em>E</em></sub>)
+    wymusza zachowanie <strong>skończonej minimalnej skali regularyzacji <em>a</em> &gt; 0</strong>.
+    Zgodnie z twierdzeniami o trywialności kwantowej modelu &phi;<sup>4</sup> w <em>D</em> = 4 (Aizenman 1981;
+    Fröhlich 1982; Aizenman–Duminil-Copin 2021) przejście <em>a</em> &rarr; 0 redukuje bowiem miarę
+    oddziałującą do trywialnej miary swobodnej (gaussowskiej). Tym samym <em>a</em> &gt; 0 nie jest jedynie
+    dowolnym parametrem numerycznym, lecz naturalną skalą odcięcia UV zanurzoną w <em>E</em><sup>4</sup>,
+    przy której Twierdzenie 3.1 gwarantuje ścisłą dodatniość odbicia OS.
+  </div>
+  <p>
+    Z punktu widzenia konstrukcji dyskretnych oraz numerycznych symulacji nieperturbacyjnych (projektu
+    <strong>Lattice <em>E</em><sup>4</sup></strong>) wyprowadzony w niniejszej pracy fundament aksjomatyczno-matematyczny
+    jest jeszcze bardziej naturalny i niemal gotowy „prosto z pudełka” niż w przypadku teorii ciągłej.
+    Wynika to z faktu, że wszystkie kluczowe twierdzenia analityczne Podsekcji 3.1–3.6 zostały sformułowane
+    dla skończonego kroku regularyzacji <em>a</em> &gt; 0:
+  </p>
+  <ol>
+    <li><strong>Bezwarunkowa ścisłość rekonstrukcji kwantowej przy <em>a</em> &gt; 0 (brak problemu granicy kontinuum):</strong>
+      W ciągłej czterowymiarowej kwantowej teorii pola przejście <em>a</em> &rarr; 0 stanowi otwarty problem
+      analityczny. Natomiast w ujęciu sieciowym, w którym hipersześcienna krata
+      &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup> (<em>a</em> &gt; 0) jest traktowana
+      jako pierwotna, ziarnista struktura areny lub bezpośredni układ obliczeniowy Monte Carlo,
+      <strong>Twierdzenie 3.1 (Osterwaldera–Seilera)</strong> zachodzi <strong>bezwarunkowo i ściśle</strong>.
+      Gwarantuje ono nieujemność macierzy transferu <em>T</em><sub><em>a</em></sub> = exp(&minus;<em>aH&#770;</em>/&hbar;)
+      &ge; 0, dodatnią określoność przestrzeni Hilberta &#8459; oraz całkowity brak stanów o ujemnej normie
+      (duchów) bez jakichkolwiek dodatkowych założeń asymptotycznych.</li>
+    <li><strong>Gotowe operatory dyskretne areny (&Lambda;<sub><em>a</em></sub>, &tau;<sub><em>n</em></sub>):</strong>
+      Każdy element aparatu zbudowanego w Sekcji 3 przekłada się bezpośrednio na konkretny obiekt algorytmiczny
+      w Lattice <em>E</em><sup>4</sup>:
+      <ul style="margin: 0.4rem 0 0.4rem 1.3rem;">
+        <li>operator różnicowy drugiego rzędu (&Delta;<sub><em>a</em></sub><em>f</em>)(<em>x</em>) =
+        <em>a</em><sup>&minus;2</sup>&sum;<sub>&mu;=1</sub><sup>4</sup>[<em>f</em>(<em>x</em> + <em>ae</em><sub>&mu;</sub>)
+        + <em>f</em>(<em>x</em> &minus; <em>ae</em><sub>&mu;</sub>) &minus; 2<em>f</em>(<em>x</em>)]
+        z Podsekcji 3.2;</li>
+        <li>zmienne linkowe <em>U</em><sub>&langle;<em>x</em>,<em>y</em>&rangle;</sub> &isin; <em>G</em> oraz
+        dyskretny więz redukcji wzdłuż wektora zerowego (<em>U</em><sub>0</sub> = <em>U</em><sub>4</sub>
+        w układzie współporuszającym z grzbietem fali) z Podsekcji 3.3–3.4;</li>
+        <li>fermiony kratowe w bazie <em>Cl</em>(1, 4) (Podsekcja 3.5), które po uzupełnieniu o profil ściany domenowej Kaplana <em>M</em>(<em>n</em><sub>4</sub><em>a</em>) = <em>M</em><sub>0</sub> tanh(<em>n</em><sub>4</sub><em>a</em> / &delta;<sub>&perp;</sub>) (wprowadzany w dalszych częściach cyklu dla sektorów chiralnych) naturalnie izolują mody chiralne na przekroju detekcji bez problemu podwojenia Nielsena–Ninomiya;</li>
+        <li>skwantowany krok Superczasu &tau;<sub><em>n</em></sub> = <em>n</em> &middot; (<em>a</em> / <em>c</em>)
+        odpowiadający propagacji po przekątnej sieci 5D (&Delta;<em>X</em><sup>0</sup> = <em>c</em>&Delta;&tau; = <em>a</em>,
+        Podsekcja 3.6).</li>
+      </ul>
+    </li>
+    <li><strong>Emergentna izotropia <em>SO</em>(4) w granicy długofalowej (&lambda; &gg; <em>a</em>):</strong>
+      Choć krata &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup> posiada dyskretną grupę
+      symetrii hiperkubowej <em>W</em><sub>4</sub> &sub; <em>O</em>(4) (rzędu 384), dla wzbudzeń o długości
+      fali znacznie przekraczającej krok sieci (&lambda; &gg; <em>a</em>) dyskretny laplasjan &Delta;<sub><em>a</em></sub>
+      odtwarza pełną ciągłą niezmienniczość obrotową <em>SO</em>(4) przestrzeni <em>E</em><sup>4</sup> oraz
+      izotropowy stożek propagacji <em>ds</em><sub>5D</sub><sup>2</sup> = 0.</li>
+  </ol>
+
+
+  <h2>Dodatek B: Grupowo-algebraiczna i analityczna redukcja przesłanek G1–G4 oraz Q1–Q4</h2>
+  <p>
+    W Podsekcji 3.1 wyprowadzono warunkowo płaską arenę <em>E</em><sup>4</sup> z przesłanek <strong>G1–G4</strong> oraz zrekonstruowano przestrzeń stanów &#8459;<sub>OS</sub> z przesłanek <strong>Q1–Q4</strong>. Poniższe twierdzenia osadzają te przesłanki w klasycznych rezultatach teorii grup Liego i analizy funkcjonalnej (przy czym konforemna symetria działania z Twierdzenia B.2 pozostaje własnością samego funkcjonału <em>S</em><sub>YM</sub> i nie zastępuje niezależnej przesłanki homotetii metryki tła <strong>G3</strong>).
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.1 (Grupowo-algebraiczna równoważność rzeczywistej samodualności 2-form):</strong>
+    Niech (<em>V</em>, <em>g</em>) będzie <em>D</em>-wymiarową zorientowaną przestrzenią pseudoeuklidesową
+    o sygnaturze (<em>p</em>, <em>q</em>) (<em>p</em> + <em>q</em> = <em>D</em> &ge; 3). Przestrzeń 2-form
+    &Lambda;<sup>2</sup>(<em>V</em><sup>*</sup>) (utożsamiona z reprezentacją dołączoną algebry Liego
+    &#120112;&#120108;(<em>p</em>, <em>q</em>)) rozkłada się na sumę prostą dwóch nietrywialnych, rzeczywistych
+    podprzestrzeni niezmienniczych względem SO<sub>0</sub>(<em>p</em>, <em>q</em>) wtedy i tylko wtedy, gdy
+    <strong><em>D</em> = 4 oraz <em>q</em> &equiv; 0 (mod 2)</strong>. Jedyną sygnaturą, dla której oba czynniki
+    są <strong>zwartymi</strong> algebrami Liego (dodatnio określona metryka Riemanna), jest sygnatura euklidesowa
+    <strong>(<em>p</em>, <em>q</em>) = (4, 0)</strong>, dla której zachodzi wyjątkowy izomorfizm:
+    <span class="eq">&#120112;&#120108;(4) &cong; &#120112;&#120114;(2)<sub><em>L</em></sub> &oplus; &#120112;&#120114;(2)<sub><em>R</em></sub> &emsp; (na poziomie grup: &ensp; Spin(4) &cong; SU(2)<sub><em>L</em></sub> &times; SU(2)<sub><em>R</em></sub>)</span>
+  </div>
+
+  <p><strong>Dowód (z jawnym wskazaniem twierdzeń bazowych na każdym etapie):</strong></p>
+  <ol>
+    <li><strong>Nieredukowalność reprezentacji biwektorowej dla <em>D</em> &ne; 4 — <em>twierdzenie klasyfikacyjne Cartana o rzeczywistych prostych algebrach Liego (Cartan 1914; Helgason 1978, Rozdz. X; Knapp 2002, Rozdz. VI)</em>:</strong>
+      Wymiar przestrzeni 2-form wynosi dim&nbsp;&Lambda;<sup>2</sup> = <em>D</em>(<em>D</em> &minus; 1)/2,
+      co pokrywa się z wymiarem algebry Liego &#120112;&#120108;(<em>p</em>, <em>q</em>). Na mocy klasyfikacji
+      Cartana rzeczywistych prostych algebr Liego dla <em>D</em> = 3 (&#120112;&#120108;(3) &cong; &#120112;&#120114;(2),
+      &#120112;&#120108;(2, 1) &cong; &#120112;&#120109;(2, &#8477;)) oraz dla wszystkich wymiarów <em>D</em> &ge; 5
+      (serie <em>B</em><sub><em>n</em></sub> oraz <em>D</em><sub><em>n</em></sub> dla <em>n</em> &ge; 3) algebra
+      &#120112;&#120108;(<em>p</em>, <em>q</em>) jest <strong>prosta nad &#8477;</strong> — nie posiada żadnego
+      nietrywialnego ideału. Tym samym reprezentacja dołączona &Lambda;<sup>2</sup> jest nieredukowalna nad &#8477;
+      i nie istnieje żaden SO<sub>0</sub>(<em>p</em>, <em>q</em>)-niezmienniczy operator splatający dzielący
+      pole krzywizny <em>F</em> na dwa niezależne sektory.
+    </li>
+    <li><strong>Wyjątkowy rozkład typu <em>D</em><sub>2</sub> &cong; <em>A</em><sub>1</sub> &sqcup; <em>A</em><sub>1</sub> w <em>D</em> = 4 oraz selekcja sygnatury — <em>klasyfikacja Cartana (1914) i kryterium zwartości Killinga–Weyla (Weyl 1925; Knapp 2002, Rozdz. IV)</em>:</strong>
+      Jedynym wyjątkiem wśród wymiarów <em>D</em> &ge; 3 w klasyfikacji Cartana jest <em>D</em> = 4 (typ <em>D</em><sub>2</sub>,
+      diagram Dynkina <em>A</em><sub>1</sub> &sqcup; <em>A</em><sub>1</sub>), gdzie 6-wymiarowa reprezentacja &Lambda;<sup>2</sup>
+      zachowuje się następująco w zależności od sygnatury:
+      <ul style="margin: 0.4rem 0 0.4rem 1.3rem;">
+        <li><strong>sygnatura lorentzowska (3, 1):</strong> &#120112;&#120108;(3, 1) &cong; &#120112;&#120109;(2, &#8450;)
+        jest 6-wymiarową algebrą <em>prostą</em> nad &#8477;; jej rozkład na dwie podalgebry
+        &#120112;&#120109;(2, &#8450;)<sub><em>L</em></sub> &oplus; &#120112;&#120109;(2, &#8450;)<sub><em>R</em></sub>
+        zachodzi dopiero po kompleksyfikacji (stąd &starf;<sup>2</sup> = &minus;1 i brak rzeczywistego rozkładu <em>F</em> = &plusmn;&starf;<em>F</em>);</li>
+        <li><strong>sygnatura split (2, 2):</strong> &#120112;&#120108;(2, 2) &cong; &#120112;&#120109;(2, &#8477;)<sub><em>L</em></sub> &oplus; &#120112;&#120109;(2, &#8477;)<sub><em>R</em></sub>
+        rozkłada się nad &#8477;, lecz na mocy <em>twierdzenia Weyla o grupach zwartych</em> forma Killinga
+        algebry &#120112;&#120109;(2, &#8477;) jest nieokreślona (niezwarte czynniki odpowiadające nieokreślonej metryce, wykluczonej przez założenie dodatniej określoności z Podsekcji 3.1.1);</li>
+        <li><strong>sygnatura euklidesowa (4, 0) (oraz (0, 4) po redefinicji znaku metryki):</strong>
+        &#120112;&#120108;(4) &cong; &#120112;&#120114;(2)<sub><em>L</em></sub> &oplus; &#120112;&#120114;(2)<sub><em>R</em></sub>
+        rozkłada się na sumę prostą dwóch <strong>zwartych, rzeczywistych</strong> 3-wymiarowych algebr prostych
+        (o ujemnie określonej formie Killinga zgodnie z kryterium Killinga–Weyla).</li>
+      </ul>
+    </li>
+    <li><strong>Operator Hodge&rsquo;a &starf; jako operator splatający (3, 1) &oplus; (1, 3) — <em>twierdzenie Atiyaha–Hitchina–Singera o rozkładzie samodualnym w 4 wymiarach (Atiyah–Hitchin–Singer 1978; Donaldson–Kronheimer 1990, Rozdz. 1.1)</em>:</strong>
+      Na mocy twierdzenia Atiyaha–Hitchina–Singera o geometrii samodualnej na zorientowanych czterowymiarowych
+      rozmaitościach Riemanna, względem podwójnego nakrycia Spin(4) &cong; SU(2)<sub><em>L</em></sub> &times; SU(2)<sub><em>R</em></sub>
+      przestrzeń 2-form rozkłada się kanonicznie na sumę dwóch 3-wymiarowych reprezentacji nieredukowalnych:
+      <span class="eq">&Lambda;<sup>2</sup>(&#8477;<sup>4</sup>) = &Lambda;<sub>+</sub><sup>2</sup> &oplus; &Lambda;<sub>&minus;</sub><sup>2</sup> &cong; (<strong>3</strong>, <strong>1</strong>) &oplus; (<strong>1</strong>, <strong>3</strong>)</span>
+      Operator Hodge&rsquo;a &starf; : &Lambda;<sup>2</sup> &rarr; &Lambda;<sup>2</sup> (&starf;<sup>2</sup> = +1)
+      jest dokładnie SO(4)-niezmienniczym operatorem splatającym (proporcjonalnym do różnicy operatorów Casimira
+      <em>C</em><sub>2</sub><sup><em>L</em></sup> &minus; <em>C</em><sub>2</sub><sup><em>R</em></sup>), a rzutniki
+      <em>P</em><sub>&plusmn;</sub> = &frac12;(1 &plusmn; &starf;) wydzielają rzeczywiste sektory samodualne i
+      antysamodualne <em>F</em><sub>&plusmn;</sub> = <em>P</em><sub>&plusmn;</sub><em>F</em>. Ten sam rozkład
+      Spin(4) &cong; SU(2)<sub><em>L</em></sub> &times; SU(2)<sub><em>R</em></sub> rozszczepia 4-komponentowy spinor
+      Diraca na sektory chiralne &Psi; = &psi;<sub><em>L</em></sub> &oplus; &psi;<sub><em>R</em></sub> &cong; (<strong>2</strong>, <strong>1</strong>) &oplus; (<strong>1</strong>, <strong>2</strong>) w Podsekcji 3.5. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+
+  <p>
+    Również klasyczna <strong>niezmienniczość Weylowska działania</strong> z Podsekcji 3.1.4 (w powiązaniu z bezskalowością homotetyczną <strong>G3</strong>) posiada ścisłe sformułowanie grupowe:
+    odpowiada żądaniu rozszerzenia euklidesowej grupy izometrii ISO(<em>D</em>) do pełnej grupy konforemnej
+    Conf(&#8477;<sup><em>D</em></sup>) &cong; SO<sub>0</sub>(<em>D</em> + 1, 1) przy zachowaniu geometrycznej wagi
+    skalowania 1-formy koneksji.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.2 (Grupowo-algebraiczne ugruntowanie niezmienniczości Weylowskiej z Podsekcji 3.1.4 i wymiaru <em>D</em> = 4 z grupy konforemnej SO<sub>0</sub>(<em>D</em> + 1, 1)):</strong>
+    Niech (&#8477;<sup><em>D</em></sup>, &delta;<sub>&mu;&nu;</sub>) (<em>D</em> &ge; 3) będzie płaską przestrzenią
+    euklidesową, a 1-forma koneksji <em>A</em> = <em>A</em><sub>&mu;</sub><em>dx</em><sup>&mu;</sup> (o wartościach
+    w algebrze Liego &#120100;) przekształca się kowariantnie jako 1-forma geometryczna (waga Weyla zero, wymiar
+    skalowania &Delta;<sub><em>A</em></sub> = 1). Bezmasowe działanie Yanga–Millsa <em>S</em><sub>YM</sub>[<em>A</em>]
+    jest klasycznie niezmiennicze względem pełnej grupy konforemnej SO<sub>0</sub>(<em>D</em> + 1, 1) wtedy i tylko wtedy,
+    gdy <strong><em>D</em> = 4</strong> (wówczas grupą symetrii działania jest SO<sub>0</sub>(5, 1) &cong; Spin(5, 1)/&#8484;<sub>2</sub>),
+    przy czym połączenie generatora dylatacji <em>D</em><sub>dil</sub> z zasadą braku niezerowego niezmiennika wymiarowego metryki tła wyklucza stałą krzywiznę <em>K</em><sub>sec</sub> &ne; 0 ([<em>K</em><sub>sec</sub>] = <em>L</em><sup>&minus;2</sup>).
+  </div>
+
+  <p><strong>Dowód (z jawnym wskazaniem twierdzeń bazowych na każdym etapie):</strong></p>
+  <ol>
+    <li><strong>Rozszerzenie grupy izometrii ISO(<em>D</em>) do grupy konforemnej SO<sub>0</sub>(<em>D</em> + 1, 1) — <em>twierdzenie Liouville&rsquo;a o przekształceniach konforemnych (Liouville 1850; Schottenloher 2008, Rozdz. 2)</em>:</strong>
+      Na mocy twierdzenia Liouville&rsquo;a dla <em>D</em> &ge; 3 grupa lokalnych przekształceń konforemnych
+      przestrzeni euklidesowej &#8477;<sup><em>D</em></sup> jest skończenie wymiarowa i (po uzwarceniu
+      <em>S</em><sup><em>D</em></sup> = &#8477;<sup><em>D</em></sup> &cup; {&infin;}) izomorficzna z prostą grupą
+      Liego SO<sub>0</sub>(<em>D</em> + 1, 1) o wymiarze &frac12;(<em>D</em> + 1)(<em>D</em> + 2). Jej algebra Liego
+      &#120112;&#120108;(<em>D</em> + 1, 1) rozszerza algebrę izometrii &#120102;&#120112;&#120108;(<em>D</em>) =
+      span{<em>J</em><sub>&mu;&nu;</sub>, <em>P</em><sub>&mu;</sub>} o generator dylatacji <em>D</em><sub>dil</sub>
+      (<em>x</em><sup>&mu;</sup> &map; &lambda;<em>x</em><sup>&mu;</sup>) oraz <em>D</em> generatorów specjalnych
+      transformacji konforemnych <em>K</em><sub>&mu;</sub>, spełniając relacje komutacyjne [<em>D</em><sub>dil</sub>, <em>P</em><sub>&mu;</sub>] = <em>iP</em><sub>&mu;</sub>
+      oraz [<em>D</em><sub>dil</sub>, <em>K</em><sub>&mu;</sub>] = &minus;<em>iK</em><sub>&mu;</sub>. Bezpośrednią
+      konsekwencją niezmienniczości stanu próżni względem dylatacji <em>D</em><sub>dil</sub> jest zakaz występowania
+      jakiegokolwiek wymiarowego parametru skali krzywizny (co narzuca <em>K</em><sub>sec</sub> = 0 w Etapie 0 Twierdzenia I.A.2).
+    </li>
+    <li><strong>Geometryczny wymiar skalowania koneksji (&Delta;<sub><em>A</em></sub> = 1, &Delta;<sub><em>F</em></sub> = 2) — <em>kowariantność pochodnej zewnętrznej i połączenia (Weyl 1918; Mack–Salam 1969)</em>:</strong>
+      Aby operator pochodnej kowariantnej <em>D</em><sub>&mu;</sub> = &part;<sub>&mu;</sub> + <em>A</em><sub>&mu;</sub> (w konwencji geometrycznej, w której <em>A</em><sub>&mu;</sub> &equiv; <em>ig</em> <em>T</em><sup><em>a</em></sup> <em>A</em><sub>&mu;</sub><sup><em>a</em></sup> &isin; &#120100; z Podsekcji 3.4)
+      zachowywał jednorodność względem dylatacji <em>x</em><sup>&mu;</sup> &map; &lambda;<em>x</em><sup>&mu;</sup>
+      (&part;<sub>&mu;</sub> &map; &lambda;<sup>&minus;1</sup>&part;<sub>&mu;</sub>), 1-forma <em>A</em> =
+      <em>A</em><sub>&mu;</sub><em>dx</em><sup>&mu;</sup> musi mieć zerową wagę Weyla (<em>A</em> &map; <em>A</em>),
+      co wymusza wymiar skalowania składowych &Delta;<sub><em>A</em></sub> = 1 (<em>A</em><sub>&mu;</sub>(&lambda;<em>x</em>)
+      = &lambda;<sup>&minus;1</sup><em>A</em><sub>&mu;</sub>(<em>x</em>)). W konsekwencji 2-forma krzywizny
+      <em>F</em> = <em>dA</em> + <em>A</em> &wedge; <em>A</em> ma wymiar skalowania &Delta;<sub><em>F</em></sub> = 2
+      (<em>F</em><sub>&mu;&nu;</sub>(&lambda;<em>x</em>) = &lambda;<sup>&minus;2</sup><em>F</em><sub>&mu;&nu;</sub>(<em>x</em>)).
+    </li>
+    <li><strong>Selekcja wymiaru <em>D</em> = 4 z niezmienniczości działania <em>S</em><sub>YM</sub>[<em>A</em>] — <em>twierdzenie Batemana–Cunninghama–Weyla (Bateman 1910; Cunningham 1910; Weyl 1918; Jackiw 1978)</em>:</strong>
+      Pod wpływem dylatacji <em>x</em><sup>&mu;</sup> &map; &lambda;<em>x</em><sup>&mu;</sup> miara objętości
+      przekształca się jako <em>d</em><sup><em>D</em></sup><em>x</em> &map; &lambda;<sup><em>D</em></sup><em>d</em><sup><em>D</em></sup><em>x</em>,
+      natomiast niezmiennik kwadratowy krzywizny skaluje się jako &langle;<em>F</em><sub>&mu;&nu;</sub>, <em>F</em><sup>&mu;&nu;</sup>&rangle;<sub>&#120100;</sub>
+      &map; &lambda;<sup>&minus;4</sup>&langle;<em>F</em><sub>&mu;&nu;</sub>, <em>F</em><sup>&mu;&nu;</sup>&rangle;<sub>&#120100;</sub>.
+      Stąd bezmasowe działanie Yanga–Millsa przekształca się według prawa <em>S</em><sub>YM</sub>[<em>A</em>] &map;
+      &lambda;<sup><em>D</em>&minus;4</sup><em>S</em><sub>YM</sub>[<em>A</em>] i jest niezmiennicze względem
+      <em>D</em><sub>dil</sub> oraz całej grupy SO<sub>0</sub>(<em>D</em> + 1, 1) (na mocy twierdzenia
+      Batemana–Cunninghama dla pola abelowego oraz jego uogólnienia przez Weyla i Jackiwa dla nieabelowych pól
+      cechowania) wyłącznie dla <strong><em>D</em> = 4</strong> (na poziomie kwantowym symetria dylatacyjna
+      ulega jednak zwykle złamaniu przez anomalię śladu i bieg stałej sprzężenia &beta;(<em>g</em>) &ne; 0). <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+
+    <p>
+    Również <strong>dodatnia określoność metryki</strong> z Podsekcji 3.1.1, <strong>przesłanka G2</strong> (maksymalna symetria tła) oraz <strong>przesłanka Q1</strong> (kompaktowość grupy <em>G</em>) wynikają bezpośrednio z teorii grup Liego i ich reprezentacji — każde jako odrębne twierdzenie strukturalne:
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.3a (Ugruntowanie dodatniej określoności metryki z Podsekcji 3.1.1 z unitarności grupy obrotów):</strong>
+    Niech (<em>M</em><sup><em>D</em></sup>, <em>g</em>) będzie gładką rozmaitością z lokalną grupą obrotów
+    przestrzeni stycznej <em>K</em> &sube; GL(<em>D</em>, &#8477;). Żądanie, aby grupa <em>K</em> posiadała
+    wierne, skończenie wymiarowe reprezentacje unitarne (zachowujące dodatnio określony iloczyn skalarny)
+    oraz ujemnie określoną formę Killinga, wymusza zwartość <em>K</em> = SO(<em>D</em>), a tym samym dodatnio
+    określoną metrykę Riemanna <em>g</em> o sygnaturze (<em>D</em>, 0).
+  </div>
+  <p>
+    <strong>Dowód Twierdzenia B.3a — <em>twierdzenie Weyla o unitarności grup zwartych (Weyl 1925; Knapp 2002, Rozdz. IV) oraz twierdzenie Howe&rsquo;a–Moore&rsquo;a (Howe–Moore 1979)</em>:</strong>
+    Na mocy twierdzenia Weyla każda skończenie wymiarowa reprezentacja zwartej grupy Liego jest unitarna.
+    Natomiast dla niezwartej grupy obrotów SO<sub>0</sub>(<em>p</em>, <em>q</em>) (<em>p</em>, <em>q</em> &ge; 1)
+    twierdzenie Howe&rsquo;a–Moore&rsquo;a (oraz klasyfikacja reprezentacji prostych grup niezwartych) orzeka,
+    że nie posiada ona żadnej nietrywialnej, skończenie wymiarowej reprezentacji unitarnej. Wymóg skończenie
+    wymiarowej, unitarnej struktury tensorowo-spinorowej w przestrzeni stycznej wymusza zatem zwartość
+    <em>K</em> = SO(<em>D</em>) (i Spin(<em>D</em>)), czyli sygnaturę euklidesową (<em>D</em>, 0). <span class="qed">&#9632;</span>
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.3b (Ugruntowanie przesłanki G2 — maksymalna symetria tła i stała krzywizna):</strong>
+    Dla <em>D</em>-wymiarowej rozmaitości Riemanna (<em>M</em><sup><em>D</em></sup>, <em>g</em>) warunek
+    maksymalnej symetrii stanu podstawowego (jednorodności i izotropii próżni <em>F</em> = 0) jest równoważny
+    tranzytywnemu działaniu grupy izometrii Iso(<em>M</em>) na wiązce baz ortonormalnych O(<em>M</em>), czyli
+    osiągnięciu maksymalnego wymiaru dim&nbsp;Iso(<em>M</em>) = &frac12;<em>D</em>(<em>D</em> + 1), co narzuca
+    stałą krzywiznę sekcyjną <em>K</em><sub>sec</sub> = const.
+  </div>
+  <p>
+    <strong>Dowód Twierdzenia B.3b — <em>twierdzenie klasyfikacyjne Killinga–Hopfa o przestrzeniach maksymalnie symetrycznych (Killing 1891; Hopf 1926; Wolf 1967, Rozdz. 2)</em>:</strong>
+    Zgodnie z twierdzeniem Killinga–Hopfa wymiar grupy izometrii Iso(<em>M</em>) dowolnej <em>D</em>-wymiarowej
+    rozmaitości Riemanna spełnia ograniczenie dim&nbsp;Iso(<em>M</em>) &le; &frac12;<em>D</em>(<em>D</em> + 1),
+    a równość zachodzi wtedy i tylko wtedy, gdy Iso(<em>M</em>) działa tranzytywnie na wiązce ortonormalnej O(<em>M</em>).
+    Tensor krzywizny Riemanna przyjmuje wówczas postać <em>R</em><sub>&mu;&nu;&rho;&sigma;</sub> = <em>K</em>(<em>g</em><sub>&mu;&rho;</sub><em>g</em><sub>&nu;&sigma;</sub> &minus; <em>g</em><sub>&mu;&sigma;</sub><em>g</em><sub>&nu;&rho;</sub>)
+    ze stałą krzywizną sekcyjną <em>K</em><sub>sec</sub> = const (co po połączeniu z Twierdzeniem B.2 daje <em>K</em><sub>sec</sub> = 0). <span class="qed">&#9632;</span>
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.3c (Ugruntowanie przesłanki Q1 — kompaktowość grupy cechowania <em>G</em>):</strong>
+    Dla półprostej (lub reduktywnej) grupy strukturalnej <em>G</em> o algebrze Liego &#120100; istnienie
+    ad-inwariantnego, dodatnio określonego iloczynu skalarnego &langle;&middot;, &middot;&rangle;<sub>&#120100;</sub>
+    (wymaganego do dodatniości energii pola Yanga–Millsa bez duchów) oraz istnienie niezmienniczej miary
+    probabilistycznej na <em>G</em> jest równoważne zwartości grupy <em>G</em>.
+  </div>
+  <p>
+    <strong>Dowód Twierdzenia B.3c — <em>kryterium zwartości Killinga–Weyla (Weyl 1925; Helgason 1978, Rozdz. II) oraz twierdzenie Haara (Haar 1933)</em>:</strong>
+    Dla półprostej algebry Liego &#120100; forma Killinga <em>B</em>(<em>X</em>, <em>Y</em>) = Tr(ad<sub><em>X</em></sub> ad<sub><em>Y</em></sub>)
+    jest niezdegenerowana. Na mocy kryterium Killinga–Weyla ujemna określoność formy Killinga (równoważna
+    istnieniu ad-inwariantnego, dodatnio określonego iloczynu &langle;&middot;, &middot;&rangle;<sub>&#120100;</sub> = &minus;<em>c</em><sub>0</sub><em>B</em>(&middot;, &middot;))
+    zachodzi wtedy i tylko wtedy, gdy spójna grupa Liego <em>G</em> jest zwarta; twierdzenie Haara gwarantuje
+    wówczas istnienie unikalnej, obustronnie niezmienniczej miary probabilistycznej &int;<sub><em>G</em></sub> <em>dU</em> = 1. <span class="qed">&#9632;</span>
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.4 (Ugruntowanie wagi boltzmannowskiej <em>e</em><sup>&minus;<em>S</em><sub><em>E</em></sub>/&hbar;</sup> w przesłankach Q2–Q3 z symetrii ISO(4) &times; <em>G</em>, addytywności i twierdzenia Camerona–Martina):</strong>
+    Niech waga konfiguracyjna &rho;[&Phi;] będzie niezmiennicza względem grupy euklidesowej ISO(4) oraz grupy
+    cechowania <em>G</em>, faktoryzująca się multiplikatywnie dla rozłącznych podukładów o addytywnym działaniu
+    <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub> &cup; &Phi;<sub>2</sub>] = <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub>] + <em>S</em><sub><em>E</em></sub>[&Phi;<sub>2</sub>]
+    oraz zgodna z warunkiem rzeczywistości odbicia Osterwaldera–Schradera. Wymóg, aby w granicy swobodnej
+    (gaussowskiej) &rho;[&Phi;] 𝒟&Phi; definiowała ściśle &sigma;-addytywną miarę o skończonej wariacji całkowitej
+    w nieskończenie wymiarowej przestrzeni dystrybucji &#119982;&prime;(&#8477;<sup>4</sup>), wyklucza oscylacyjną
+    wagę Feynmana <em>e</em><sup><em>iS</em><sub><em>E</em></sub>/&hbar;</sup> i wyznacza jednoznacznie tłumiącą
+    wagę boltzmannowską <strong>&rho;[&Phi;] = exp(&minus;<em>S</em><sub><em>E</em></sub>[&Phi;] / &hbar;)</strong>.
+  </div>
+
+  <p><strong>Dowód Twierdzenia B.4 (z jawnym wskazaniem twierdzeń bazowych na każdym etapie):</strong></p>
+  <ol>
+    <li><strong>Wykładnicza postać wagi — <em>niezmienniczość grupowa ISO(4) &times; <em>G</em> oraz równanie funkcyjne Cauchy&rsquo;ego (Cauchy 1821; Glimm–Jaffe 1987, Rozdz. 6.1)</em>:</strong>
+      Z niezmienniczości względem grupy ISO(4) &times; <em>G</em> waga zależy od niezmienniczego funkcjonału
+      działania <em>S</em><sub><em>E</em></sub>[&Phi;] &ge; 0. Dla dwóch niezależnych, rozłącznych podukładów
+      addytywność działania <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub> &cup; &Phi;<sub>2</sub>] = <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub>] + <em>S</em><sub><em>E</em></sub>[&Phi;<sub>2</sub>]
+      wraz z niezależnością statystyczną &rho;[&Phi;<sub>1</sub> &cup; &Phi;<sub>2</sub>] = &rho;[&Phi;<sub>1</sub>] &rho;[&Phi;<sub>2</sub>]
+      prowadzi do wykładniczego równania funkcyjnego Cauchy&rsquo;ego <em>f</em>(<em>x</em> + <em>y</em>) = <em>f</em>(<em>x</em>)<em>f</em>(<em>y</em>),
+      którego jedynym mierzalnym, nietrywialnym rozwiązaniem jest &rho;[&Phi;] = exp(&minus;&alpha; <em>S</em><sub><em>E</em></sub>[&Phi;])
+      dla pewnej stałej &alpha; &isin; &#8450;.
+    </li>
+    <li><strong>Wykluczenie wagi oscylacyjnej (Re&nbsp;&alpha; &gt; 0) — <em>twierdzenie Camerona–Martina (Cameron–Martin 1944) oraz twierdzenie Minłosa–Bochnera (Minłos 1959; Bogaczow 1998, Rozdz. 2)</em>:</strong>
+      Na mocy twierdzenia Minłosa–Bochnera o miarach cylindrycznych w przestrzeni dystrybucji &#119982;&prime;(&#8477;<sup>4</sup>)
+      oraz twierdzenia Camerona–Martina o quasi-niezmienniczości i skończoności wariacji miar gaussowskich
+      w nieskończenie wielu wymiarach, wykładnik &minus;&alpha; <em>S</em><sub><em>E</em></sub>[&Phi;] generuje
+      &sigma;-addytywną miarę o skończonej wariacji całkowitej wtedy i tylko wtedy, gdy <strong>Re&nbsp;&alpha; &gt; 0</strong>.
+      Dla czysto urojonego &alpha; = &minus;<em>i</em>/&hbar; (oscylacyjna waga Feynmana <em>e</em><sup><em>iS</em><sub><em>E</em></sub>/&hbar;</sup>)
+      wariacja całkowita jest nieskończona i nie istnieje &sigma;-addytywna miara na przestrzeni konfiguracji.
+    </li>
+    <li><strong>Rzeczywistość wykładnika (&alpha; = 1/&hbar; &gt; 0) — <em>warunek odbicia Osterwaldera–Schradera (Osterwalder–Schrader 1973, Aksjomat OS2)</em>:</strong>
+      Zgodność miary z inwolucją odbicia &Theta; (w konwencji rzeczywistej, biliniowej z Podsekcji 3.1, rozszerzonej przez sprzężenie zespolone na wagi zespolone przy dopuszczeniu &alpha; &isin; &#8450;) wymaga, aby dla &theta;-niezmienniczego działania rzeczywistego
+      zachodziło (exp(&minus;&alpha; <em>S</em><sub><em>E</em></sub>[&theta;&Phi;]))<sup>*</sup> = exp(&minus;&alpha; <em>S</em><sub><em>E</em></sub>[&Phi;]),
+      co narzuca &alpha;<sup>*</sup> = &alpha;, czyli &alpha; &isin; &#8477;. W połączeniu z warunkiem Re&nbsp;&alpha; &gt; 0
+      otrzymujemy jednoznacznie &alpha; = 1/&hbar; &gt; 0 (w jednostkach SI, tj. &alpha; = 1 w jednostkach naturalnych &hbar; = 1 z Podsekcji 3.1), podczas gdy pozostałe warunki — <strong>lokalność (brak wyższych pochodnych)</strong>, <strong>koercywność <em>P</em>(&phi;) (przesłanka Q2)</strong> oraz <strong>nietrywialność korelacji (dim&#8459;<sub>phys</sub> &ge; 2, przesłanka Q3)</strong> — mają charakter analityczno-dynamiczny i są analizowane w Twierdzeniach B.5–B.7 poniżej. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.5 (Niecyrkularne ugruntowanie lokalności działania z Podsekcji 3.1.4 — eliminacja wyższych pochodnych z Twierdzenia B.2 przy niezależnym postulacie lokalności):</strong>
+    Niech działanie pola cechowania w <em>D</em> = 4 spełnia <strong>zasadę lokalności punktowej</strong> (brak
+    nielokalnych operatorów całkowych, tzn. operator Eulera–Lagrange&rsquo;a jest operatorem lokalnym niepowiększającym
+    nośnika pól) oraz niezmienniczość względem lokalnej grupy cechowania &#119970; = <em>C</em><sup>&infin;</sup>(<em>M</em>, <em>G</em>)
+    i grupy konforemnej SO<sub>0</sub>(5, 1) z Twierdzenia B.2 (&Delta;<sub><em>A</em></sub> = 1, &Delta;<sub><em>F</em></sub> = 2).
+    Wówczas zasada lokalności punktowej pozostaje niezależnym postulatem wstępnym (niezależnym od Tezy I.B,
+    co wyklucza błędne koło w dowodzie własności Markowa), natomiast <strong>zakaz występowania lokalnych członów
+    z wyższymi pochodnymi</strong> (rzędu &ge; 4 w polu <em>A</em>) wynika już bezpośrednio z symetrii konforemnej
+    Twierdzenia B.2, ograniczając gęstość lagranżjanu jednoznacznie do członu <em>F</em><sup>2</sup>.
+  </div>
+
+  <p><strong>Dowód Twierdzenia B.5 (z jawnym wskazaniem twierdzeń bazowych):</strong></p>
+  <ol>
+    <li><strong>Charakteryzacja lokalności różniczkowej — <em>twierdzenie Peetre&rsquo;a o operatorach lokalnych (Peetre 1959) oraz punktowa struktura grupy cechowania &#119970; = C<sup>&infin;</sup>(M, G) (Yang–Mills 1954)</em>:</strong>
+      Na mocy twierdzenia Peetre&rsquo;a każdy liniowy (a w rozwinięciu perturbacyjnym wieloliniowy) operator
+      niepowiększający nośnika funkcji (supp(&#119978;&Phi;) &sube; supp(&Phi;)) jest lokalnym operatorem różniczkowym
+      skończonego rzędu. Wyklucza to z działania nielokalne jądra całkowe typu &iint; <em>F</em>(<em>x</em>)<em>K</em>(<em>x</em> &minus; <em>y</em>)<em>F</em>(<em>y</em>)
+      i gwarantuje punktową niezmienniczość względem lokalnych transformacji cechowania <em>g</em>(<em>x</em>) &isin; <em>C</em><sup>&infin;</sup>(<em>M</em>, <em>G</em>).
+      Postulat ten ma charakter pierwotny i nie korzysta z Tezy I.B (dzięki czemu może bez cyrkularności służyć
+      jako przesłanka własności Markowa w Tezie I.B).
+    </li>
+    <li><strong>Eliminacja lokalnych wyższych pochodnych z analizy wymiarowej pod grupą SO<sub>0</sub>(5, 1) — <em>Twierdzenie B.2 (Weyl 1918; Mack–Salam 1969; Jackiw 1980)</em>:</strong>
+      Zgodnie z Twierdzeniem B.2 niezmienniczość względem generatora dylatacji <em>D</em><sub>dil</sub> &isin; &#120112;&#120108;(5, 1)
+      wymusza, aby lokalna gęstość lagranżjanu &Lscr;(<em>x</em>) miała wymiar skalowania &Delta;<sub>&Lscr;</sub> = 4.
+      Każdy lokalny, niezmienniczy względem cechowania operator wielomianowy zbudowany z <em>n</em> tensorów krzywizny
+      <em>F</em><sub>&mu;&nu;</sub> (&Delta;<sub><em>F</em></sub> = 2) oraz <em>k</em> pochodnych kowariantnych
+      <em>D</em><sub>&mu;</sub> (&Delta;<sub><em>D</em></sub> = 1) posiada wymiar skalowania &Delta;<sub>&#119978;</sub> = 2<em>n</em> + <em>k</em>
+      (<em>n</em> &ge; 1, <em>k</em> &ge; 0). Równanie 2<em>n</em> + <em>k</em> = 4 dopuszcza dla grup półprostych
+      (dla których Tr(<em>F</em><sub>&mu;&nu;</sub>) = 0, więc <em>n</em> &ge; 2) wyłącznie jedno rozwiązanie:
+      <strong><em>n</em> = 2, <em>k</em> = 0</strong>. Wszystkie lokalne człony z wyższymi pochodnymi (takie jak
+      Tr(<em>F</em><sub>&mu;&nu;</sub><em>D</em><sup>2</sup><em>F</em><sup>&mu;&nu;</sup>), gdzie 2<em>n</em> + <em>k</em> = 6,
+      czy Tr(<em>F</em><sup>4</sup>), gdzie 2<em>n</em> + <em>k</em> = 8) mają wymiar skalowania &ge; 6 i są
+      wykluczone przez symetrię konforemną bez odwoływania się do Tezy I.B. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+
+
+  
+  <div class="theorem-box">
+    <strong>Twierdzenie B.6 (Ugruntowanie przesłanki Q2 — stopień potencjału &deg;&nbsp;<em>P</em> &le; 4 oraz znak &lambda; &gt; 0):</strong>
+    Niech lokalny, <em>G</em>-niezmienniczy wielomian potencjału materii <em>P</em> : <em>V</em> &rarr; &#8477;
+    (na skończenie wymiarowej przestrzeni reprezentacji unitarnej <em>V</em> zwartej grupy <em>G</em>) będzie
+    zgodny z klasyczną niezmienniczością konforemną SO<sub>0</sub>(5, 1) (do miękkiego członu masowego),
+    dopuszczał istnienie globalnego stanu podstawowego (próżni) oraz generował całkowalną wagę Boltzmanna
+    exp(&minus;<em>a</em><sup>4</sup><em>P</em>(&phi;) / &hbar;) względem miary Lebesgue&rsquo;a na niezwartej przestrzeni <em>V</em>.
+    Wówczas potencjał przyjmuje postać <em>P</em>(&phi;) = &minus;&mu;<sup>2</sup>&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>2</sup> + &lambda;&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>4</sup>
+    z <strong>&lambda; &gt; 0</strong>, co implikuje koercywność <em>P</em>(&phi;) &ge; <em>c</em><sub>1</sub>&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>2</sup> &minus; <em>c</em><sub>2</sub> (<em>c</em><sub>1</sub> &gt; 0) oraz ograniczoność z dołu.
+  </div>
+
+  <p><strong>Dowód Twierdzenia B.6 (z jawnym wskazaniem twierdzeń bazowych):</strong></p>
+  <ol>
+    <li><strong>Postać <em>G</em>-niezmiennicza i ograniczenie stopnia &deg;&nbsp;<em>P</em> &le; 4 — <em>Twierdzenia B.2, B.3c oraz B.5 (Weyl 1939; Mack–Salam 1969)</em>:</strong>
+      Z unitarności reprezentacji zwartej grupy <em>G</em> (Twierdzenie B.3c) oraz lokalności (Twierdzenie B.5)
+      niezmienniczy wielomian <em>P</em>(&phi;) zależy od kwadratu normy &parallel;&phi;&parallel;<sub><em>V</em></sub><sup>2</sup>.
+      W <em>D</em> = 4 kanoniczny wymiar skalowania pola skalarnego (z jednorodności członu kinetycznego
+      &int; <em>d</em><sup>4</sup><em>x</em> &parallel;&part;<sub>&mu;</sub>&phi;&parallel;<sup>2</sup>) wynosi
+      &Delta;<sub>&phi;</sub> = (<em>D</em> &minus; 2)/2 = 1. Wymóg niezmienniczości konforemnej pod grupą
+      SO<sub>0</sub>(5, 1) z Twierdzenia B.2 (&Delta;<sub><em>P</em></sub> = 4) ogranicza stopień wielomianu
+      do &deg;&nbsp;<em>P</em> &le; 4 (wykluczając człony &parallel;&phi;&parallel;<sup>2<em>n</em></sup> dla <em>n</em> &ge; 3)
+      i prowadzi do ogólnej postaci <em>P</em>(&phi;) = &minus;&mu;<sup>2</sup>&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>2</sup> + &lambda;&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>4</sup>.
+    </li>
+    <li><strong>Konieczność znaku &lambda; &gt; 0 — <em>twierdzenie Weierstrassa o kresach (Weierstrass 1861) oraz kryterium całkowalności Lebesgue&rsquo;a–Tonellego (Lebesgue 1902; Tonelli 1909)</em>:</strong>
+      Gdyby &lambda; &lt; 0, to lim<sub>&parallel;&phi;&parallel;&rarr;&infin;</sub> <em>P</em>(&phi;) = &minus;&infin;,
+      więc potencjał nie byłby ograniczony z dołu i na mocy twierdzenia Weierstrassa nie osiągałby globalnego
+      minimum (brak stabilnego stanu podstawowego). Równocześnie, ponieważ przestrzeń wartości
+      pola <em>V</em> &cong; &#8477;<sup>dim<sub>&#8477;</sub><em>V</em></sup> jest niezwartą przestrzenią
+      euklidesową z nieskończoną miarą Lebesgue&rsquo;a <em>d</em>&phi;, zgodnie z kryterium całkowalności
+      Lebesgue&rsquo;a i twierdzeniem Tonellego–Fubiniego całka &int;<sub><em>V</em></sub> <em>d</em>&phi; exp(&minus;<em>a</em><sup>4</sup><em>P</em>(&phi;)/&hbar;)
+      jest skończona dla oddziałującego potencjału wtedy i tylko wtedy, gdy dominujący współczynnik spełnia
+      <strong>&lambda; &gt; 0</strong>. Stąd natychmiast wynika oszacowanie koercywności
+      <em>P</em>(&phi;) &ge; <em>c</em><sub>1</sub>&parallel;&phi;&parallel;<sub><em>V</em></sub><sup>2</sup> &minus; <em>c</em><sub>2</sub>
+      (<em>c</em><sub>1</sub> &gt; 0). <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+  
+  <div class="theorem-box">
+    <strong>Twierdzenie B.7 (Ugruntowanie przesłanki Q3 — nietrywialność widma dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub> &ge; 2 z niezerowego sprzężenia między przekrojami):</strong>
+    Niech w regularyzacji kratowej na &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup> (<em>a</em> &gt; 0)
+    z nietrywialną zwartą grupą <em>G</em> &ne; {<em>e</em>} obowiązuje <strong>postulat niezerowego sprzężenia
+    między sąsiednimi przekrojami</strong>: stała sprzężenia plakietkowego spełnia 0 &lt; <em>g</em><sub>0</sub> &lt; &infin;
+    (oraz współczynnik członu skokowego materii &kappa;<sub>hop</sub> &gt; 0), co wyklucza granicę ultralokalną
+    (<em>g</em><sub>0</sub> &rarr; &infin;, &kappa;<sub>hop</sub> = 0). Wówczas macierz transferu <em>T</em><sub><em>a</em></sub>
+    posiada nietrywialne wzbudzenia ponad stanem próżni (wartości własne 0 &lt; &lambda;<sub>1</sub> &lt; 1),
+    istnieje pętla Wilsona <em>W</em><sub><em>C</em></sub> &isin; &#8496;<sub>+</sub> o ściśle dodatniej wariancji
+    odbiciowej, a przestrzeń Hilberta stanów fizycznych ma wymiar <strong>dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub> &ge; 2</strong>.
+  </div>
+
+  <p><strong>Dowód Twierdzenia B.7 (z jawnym wskazaniem twierdzeń bazowych):</strong></p>
+  <ol>
+    <li><strong>Brak degeneracji macierzy transferu — <em>twierdzenie Perrona–Frobeniusa dla operatorów dodatnich (Perron 1907; Frobenius 1912; Glimm–Jaffe 1987, Rozdz. 6.1)</em>:</strong>
+      Dla skończonej objętości przestrzennej oraz 0 &lt; <em>g</em><sub>0</sub> &lt; &infin; jądro przejścia
+      <em>K</em><sub><em>a</em></sub>(&Phi;<sub>1</sub>, &Phi;<sub>2</sub>) = exp(&minus;<em>S</em><sub>cross</sub>[&Phi;<sub>1</sub>, &Phi;<sub>2</sub>]/&hbar;)
+      między sąsiednimi warstwami <em>X</em><sup>4</sup> = 0 i <em>X</em><sup>4</sup> = <em>a</em> jest ściśle
+      dodatnie i niesprowadzalne do iloczynu funkcji jednej zmiennej (nie faktoryzuje się jak w granicy
+      ultralokalnej <em>g</em><sub>0</sub> &rarr; &infin;). Na mocy twierdzenia Perrona–Frobeniusa operator
+      transferu <em>T</em><sub><em>a</em></sub> posiada unikalny, ściśle dodatni stan próżni &Omega; (o wartości własnej
+      &lambda;<sub>0</sub> = 1) oraz niezerowe widmo stanów wzbudzonych w przedziale (0, 1), dzięki czemu
+      <em>T</em><sub><em>a</em></sub> nie jest rzutnikiem jednowymiarowym |&Omega;&rangle;&langle;&Omega;|.
+    </li>
+    <li><strong>Dodatnia wariancja pętli Wilsona — <em>twierdzenie o zbieżności rozwinięcia silnego sprzężenia (Osterwalder–Seiler 1978, Twierdzenie 3.1; Seiler 1982, Rozdz. 3)</em>:</strong>
+      Rozważmy prostokątną pętlę Wilsona <em>W</em><sub><em>C</em></sub>(<em>U</em>) = Re&thinsp;Tr(<em>U</em><sub>&part;<em>C</em></sub>)
+      położoną w dodatniej półprzestrzeni <em>X</em><sup>4</sup> &ge; <em>a</em>, utworzoną z dwóch odcinków
+      przestrzennych odległych o <em>R</em> i dwóch odcinków wzdłuż <em>X</em><sup>4</sup> o długości <em>T</em> = <em>na</em>.
+      Zgodnie z twierdzeniem Osterwaldera–Seilera o rozwinięciu silnego sprzężenia dla 0 &lt; <em>g</em><sub>0</sub> &lt; &infin;
+      (w dostatecznie silnym sprzężeniu lub na mocy analityczności korelacji względem &beta; = 1/<em>g</em><sub>0</sub><sup>2</sup>)
+      połączona funkcja korelacji spełnia (<em>W</em><sub><em>C</em></sub> &minus; &langle;<em>W</em><sub><em>C</em></sub>&rangle;<sub>&mu;</sub>,
+      <em>W</em><sub><em>C</em></sub> &minus; &langle;<em>W</em><sub><em>C</em></sub>&rangle;<sub>&mu;</sub>)<sub>OS</sub>
+      = &langle;&Theta;<em>W</em><sub><em>C</em></sub> &cdot; <em>W</em><sub><em>C</em></sub>&rangle;<sub>&mu;</sub> &minus; |&langle;<em>W</em><sub><em>C</em></sub>&rangle;<sub>&mu;</sub>|<sup>2</sup> &gt; 0.
+      Wektor [<em>W</em><sub><em>C</em></sub> &minus; &langle;<em>W</em><sub><em>C</em></sub>&rangle;<sub>&mu;</sub>] &isin; &#8459;<sub>OS</sub>
+      jest zatem niezerowy i ortogonalny do stanu próżni &Omega;, co dowodzi <strong>dim&#8459;<sub>OS</sub> &ge; dim&#8459;<sub>phys</sub> &ge; 2</strong>. <span class="qed">&#9632;</span>
+    </li>
+  </ol>
+
+  <div class="note-box">
+    <strong>Nota pomostowa („od dołu” vs. „od góry”): głęboka geneza lokalności i sprzężenia w strukturze <em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub>:</strong>
+    W niniejszej pracy bazowej („od dołu”) <strong>zasada lokalności punktowej</strong> z Twierdzenia B.5
+    oraz <strong>postulat niezerowego sprzężenia między sąsiednimi przekrojami</strong> z Twierdzenia B.7
+    (0 &lt; <em>g</em><sub>0</sub> &lt; &infin;, &kappa;<sub>hop</sub> &gt; 0) pozostają dwoma niezależnymi
+    postulatami wstępnymi (scharakteryzowanymi przez twierdzenie Peetre&rsquo;a oraz twierdzenie Perrona–Frobeniusa),
+    dzięki czemu aparatura areny (<em>E</em><sup>4</sup>, &tau;) nie zależy od wyboru konkretnego modelu unifikacyjnego.
+    W szerokim spektrum modeli unifikacyjnych „od góry” (obejmującym dowolne teorie fizyczne bazujące na arenie
+    (<em>E</em><sup>4</sup>, &tau;) — od kwantowych teorii cechowania, grawitacji i wielkich unifikacji GUT, aż po
+    teorie ciągłego ośrodka <em>E</em><sup>4</sup> — które zanurzają się w półprostym iloczynie algebry Kaca–Moody&rsquo;ego
+    <strong><em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub></strong>) oba te postulaty uzyskują głębsze,
+    czysto algebraiczne wyjaśnienie: w nieliniowej realizacji Cartana–Westa na przestrzeni ilorazowej
+    (<em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub>) / <em>K</em>(<em>E</em><sub>11</sub>)
+    <em>[West 2001, 2003; Kleinschmidt–Nicolai 2004]</em> reprezentacja współrzędnych <em>l</em><sub>1</sub>
+    definiuje abelowe generatory translacji <em>P</em><sub><em>A</em></sub> ([<em>P</em><sub><em>A</em></sub>, <em>P</em><sub><em>B</em></sub>] = 0),
+    natomiast cała dynamika pól budowana jest z <strong>1-formy Cartana–Maurera</strong>
+    &Omega; = <em>g</em><sup>&minus;1</sup>(<em>X</em>)<em>dg</em>(<em>X</em>) = <em>dX</em><sup><em>A</em></sup>(<em>P</em><sub><em>A</em></sub> + &part;<sub><em>A</em></sub>&Phi;<sup>&alpha;</sup>(<em>X</em>)<em>R</em><sub>&alpha;</sub> + &hellip;).
+    Ponieważ forma Cartana–Maurera operuje wyłącznie punktowymi pochodnymi pierwszego rzędu &part;<sub><em>A</em></sub>
+    oraz komutatorami algebraicznymi w tym samym punkcie <em>X</em>, struktura <em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub>
+    automatycznie wymusza lokalność różniczkową i wyklucza nielokalne jądra całkowe bez osobnego aksjomatu.
+    Jednocześnie wierność oraz SO(4)-kowariantność modułu translacji <em>l</em><sub>1</sub> w półprostym iloczynie
+    <em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub> ([&#120102;<sub>11</sub>, <em>l</em><sub>1</sub>] &ne; 0)
+    wymuszają niezerowe sprzężenie pochodnych kierunkowych wzdłuż wszystkich osi <em>P</em><sub><em>A</em></sub> &isin; <em>l</em><sub>1</sub>,
+    wykluczając granicę ultralokalną i wyprowadzając „od góry” również przesłankę Twierdzenia B.7.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Przesłanka (G1–G4, Q1–Q4)</th>
+        <th>Natura warunku</th>
+        <th>Podstawa teoretyczna / twierdzenie źródłowe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>G1: Zachowanie 2-form &starf;</strong></td>
+        <td>Grupowo-algebraiczna</td>
+        <td>Równość stopni &Lambda;<sup><em>D</em>&minus;2</sup> = &Lambda;<sup>2</sup> (&rArr; <em>D</em> = 4), izomorfizm &#120112;&#120108;(4) &cong; &#120112;&#120114;(2)<sub><em>L</em></sub> &oplus; &#120112;&#120114;(2)<sub><em>R</em></sub> oraz twierdzenie Atiyaha–Hitchina–Singera (Tw. B.1).</td>
+      </tr>
+      <tr>
+        <td><strong>G2: Maksymalna symetria tła</strong></td>
+        <td>Grupowo-geometryczna</td>
+        <td>Osiągnięcie dim&nbsp;Isom(<em>M</em>, <em>g</em>) = 10 = 6 + 4, tranzytywność SO(4) na 2-płaszczyznach oraz twierdzenie Killinga–Hopfa (Tw. B.3b).</td>
+      </tr>
+      <tr>
+        <td><strong>G3: Globalna homotetia właściwa</strong></td>
+        <td>Niezależna hipoteza tła</td>
+        <td>Pullback <em>f</em><sup>*</sup><em>g</em> = &lambda;<sup>2</sup><em>g</em> (&lambda; &gt; 0, &lambda; &ne; 1) dający <em>K</em> = &lambda;<sup>&minus;2</sup><em>K</em> &rArr; <em>K</em> = 0 (niezależna od symetrii Weyla działania z Tw. B.2).</td>
+      </tr>
+      <tr>
+        <td><strong>G4: Zupełność i jednospójność</strong></td>
+        <td>Globalno-topologiczna</td>
+        <td>Twierdzenie Cartana–Hadamarda oraz równanie Jacobiego dla <em>R</em> &equiv; 0 wykluczające ilorazy &#8477;<sup>4</sup>/&Gamma; (Twierdzenie I.A.2).</td>
+      </tr>
+      <tr>
+        <td><strong>Q1: Zwartość <em>G</em> i miara &nu;</strong></td>
+        <td>Grupowo-topologiczna</td>
+        <td>Kryterium zwartości Killinga–Weyla, twierdzenie Haara oraz twierdzenie o mierze produktowej (Tw. B.3c; Lemat I.B.1).</td>
+      </tr>
+      <tr>
+        <td><strong>Q2: Całkowalność i koercywność</strong></td>
+        <td>Grupowo-analityczna</td>
+        <td>Równanie Cauchy&rsquo;ego, twierdzenie Camerona–Martina (Tw. B.4), twierdzenie Tonellego–Fubiniego oraz kryterium Lebesgue&rsquo;a (Tw. B.6; Lemat I.B.1).</td>
+      </tr>
+      <tr>
+        <td><strong>Q3: Odbicie OS i dim&#8459;<sub>phys</sub> &ge; 2</strong></td>
+        <td>Analityczno-dynamiczna</td>
+        <td>Nierówność Cauchy&rsquo;ego–Schwarza, uzupełnienie Hilberta oraz twierdzenie Perrona–Frobeniusa i rozwinięcie Osterwaldera–Seilera (Tw. B.7; Lemat I.B.2).</td>
+      </tr>
+      <tr>
+        <td><strong>Q4: Realizacja przejścia <em>B</em></strong></td>
+        <td>Operatorowo-spektralna</td>
+        <td>Twierdzenie BLT o przedłużaniu operatorów ograniczonych, twierdzenie spektralne oraz twierdzenie Hillego–Yosidy (Lemat I.B.3; Teza I.B).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Synteza końcowa Dodatku B: Warunkowe przeformułowanie Twierdzeń I.A.1–I.A.2 oraz Tezy I.B</h3>
+  <div class="theorem-box">
+    <strong>Twierdzenie B.8A (Synteza klasyfikacji geometrii tła — Twierdzenia I.A.1 i I.A.2):</strong>
+    Dla spójnej, zorientowanej rozmaitości riemannowskiej (<em>M</em><sup><em>D</em></sup>, <em>g</em>) (<em>D</em> &ge; 3) z wiązką główną <em>P</em> &rarr; <em>M</em> o zwartej grupie <em>G</em> spełniającej <strong>G1–G4</strong>: (i) klasa modeli jest niepusta (realizowana przez (&#8477;<sup>4</sup>, &delta;) z <em>A</em> = 0), oraz (ii) każda taka rozmaitość ma wymiar <em>D</em> = 4, zerową krzywiznę (<em>K</em> = 0) i jest globalnie izometryczna z <em>E</em><sup>4</sup> (odtwarzając warunkowo <strong>Aksjomat I Witolda Nawrota</strong>, bez przesądzania o konieczności tych przesłanek dla każdej teorii fizycznej). <span class="qed">&#9632;</span>
+  </div>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie B.8B (Synteza warunkowej rekonstrukcji kratowej przy ustalonym <em>a</em> &gt; 0 — Teza I.B):</strong>
+    Na wyłonionej w Twierdzeniu B.8A arenie <em>E</em><sup>4</sup> (w regularyzacji sieciowej &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup>, <em>a</em> &gt; 0), przy spełnieniu przesłanek <strong>Q1–Q4</strong>, istnieją (na mocy <strong>Lematów I.B.1–I.B.3</strong>): (1) znormalizowana, gauge-niezmiennicza miara probabilistyczna &mu; (0 &lt; <em>Z</em> &lt; &infin;); (2) rzeczywista przestrzeń Hilberta &#8459;<sub>OS</sub> oraz jej domknięta podprzestrzeń fizyczna o wymiarze dim&#8459;<sub>phys</sub> &ge; 2; oraz (3) samosprzężona kontrakcja 0 &le; <em>T</em><sub><em>a</em></sub> = <em>T</em><sub><em>a</em></sub><sup>*</sup> &le; <em>I</em> redukowana przez &#8459;<sub>phys</sub> wraz z nieujemnym generatorem spektralnym <em>H</em><sub><em>a</em></sub> &ge; 0 na &#8459;<sub>eff</sub> = (ker&nbsp;<em>T</em><sub><em>a</em></sub>)<sup>&perp;</sup> (przy czym interpolowana półgrupa exp(&minus;<em>tH</em><sub><em>a</em></sub>) nie dowodzi granicy kontinuum <em>a</em> &rarr; 0). <span class="qed">&#9632;</span>
+  </div>
+
+  <h2>Dodatek C: Zestawienie wyprowadzonych stałych strukturalnych, wykładników skalowania i relacji ścisłych</h2>
+  <p>
+    Chociaż niniejsza praca bazowa celowo nie specyfikuje konkretnej zwartej grupy cechowania <em>G</em> ani
+    szczegółowego profilu ściany domenowej &Sigma;<sub>0</sub> (pozostawiając je dalszym opracowaniom cyklu),
+    sam układ założeń oraz twierdzeń <strong>Tez I.A–III</strong> i <strong>Dodatków A–B</strong> wyznacza
+    jednoznacznie szereg <strong>stałych dyskretnych, wykładników skalowania oraz ścisłych relacji
+    geometryczno-kinematycznych</strong>. Poniższa tabela przedstawia ich zestawienie wraz z dokładną ścieżką
+    derywacji.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Wielkość / stała / relacja</th>
+        <th>Wyprowadzona wartość / postać</th>
+        <th>Dokładna ścieżka wyliczenia i podstawa formalna</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Wymiar przestrzeni bazowej <em>E</em><sup>4</sup></strong></td>
+        <td><em>D</em> = 4</td>
+        <td>(1) Wymóg endomorfizmu Hodge&rsquo;a &starf; : &Lambda;<sup>2</sup> &rarr; &Lambda;<sup><em>D</em>&minus;2</sup> &rArr; <em>D</em> &minus; 2 = 2 &rArr; <em>D</em> = 4;<br>
+            (2) jedyny wymiar <em>D</em> &ge; 3 o rozkładalnej algebrze &#120112;&#120108;(4) &cong; &#120112;&#120114;(2)<sub><em>L</em></sub> &oplus; &#120112;&#120114;(2)<sub><em>R</em></sub> (Tw. B.1);<br>
+            (3) warunek konforemności SO<sub>0</sub>(<em>D</em> + 1, 1): <em>S</em><sub>YM</sub> &map; &lambda;<sup><em>D</em>&minus;4</sup><em>S</em><sub>YM</sub> &rArr; <em>D</em> = 4 (Tw. B.2).</td>
+      </tr>
+      <tr>
+        <td><strong>Sygnatury metryk <em>g</em><sup>(0)</sup> oraz <em>G</em><sub><em>AB</em></sub></strong></td>
+        <td>sign(<em>g</em><sup>(0)</sup>) = (4, 0)<br>sign(<em>G</em><sub><em>AB</em></sub>) = (1, 4)</td>
+        <td>W <em>D</em> = 4 zachodzi &starf;<sup>2</sup> = (&minus;1)<sup><em>q</em></sup> = +1 &rArr; <em>q</em> &isin; {0, 2, 4}; zwartość lokalnej grupy obrotów SO(<em>D</em>) (Tw. B.3a) wyklucza split <em>q</em> = 2, a redefinicja <em>g&#771;</em> = &minus;<em>g</em> sprowadza <em>q</em> = 4 do <em>q</em> = 0. Rozszerzenie o współrzędną łuku <em>X</em><sup>0</sup> = <em>c</em>&tau; ze stożkowym warunkiem <em>ds</em><sub>5D</sub><sup>2</sup> = 0 daje <em>G</em><sub><em>AB</em></sub> = diag(+1, &minus;1, &minus;1, &minus;1, &minus;1) (Teza III).</td>
+      </tr>
+      <tr>
+        <td><strong>Krzywizna sekcyjna tła</strong></td>
+        <td><em>K</em><sub>sec</sub> = 0<br>(<em>R</em><sub>&mu;&nu;&rho;&sigma;</sub> = 0)</td>
+        <td>Maksymalna symetria próżni (dim&nbsp;Iso(<em>M</em>) = &frac12;<em>D</em>(<em>D</em> + 1) = 10, Tw. B.3b) narzuca <em>K</em><sub>sec</sub> = const, a wykluczenie geometrycznych i globalnych skal promienia krzywizny (<em>S</em><sup>4</sup> o <em>K</em><sub>sec</sub> &gt; 0, <em>H</em><sup>4</sup> o <em>K</em><sub>sec</sub> &lt; 0) ustala <em>K</em><sub>sec</sub> = 0 i globalną izometrię &Phi; = exp<sub><em>p</em></sub><sup>&minus;1</sup> : <em>M</em> &rarr; &#8477;<sup>4</sup> (Teza I.A).</td>
+      </tr>
+      <tr>
+        <td><strong>Wymiar 2-form i sektorów samodualnych</strong></td>
+        <td>dim&nbsp;&Lambda;<sup>2</sup> = 6<br>dim&nbsp;&Lambda;<sub>+</sub><sup>2</sup> = dim&nbsp;&Lambda;<sub>&minus;</sub><sup>2</sup> = 3</td>
+        <td>Liczba niezależnych składowych tensora antysymetrycznego w <em>D</em> = 4 wynosi <em>D</em>(<em>D</em> &minus; 1)/2 = 4 &cdot; 3 / 2 = 6. Rzutniki <em>P</em><sub>&plusmn;</sub> = &frac12;(1 &plusmn; &starf;) dzielą &Lambda;<sup>2</sup>(&#8477;<sup>4</sup>) na dwa 3-wymiarowe sektory nieredukowalne (<strong>3</strong>, <strong>1</strong>) &oplus; (<strong>1</strong>, <strong>3</strong>) względem Spin(4) &cong; SU(2)<sub><em>L</em></sub> &times; SU(2)<sub><em>R</em></sub> (Tw. B.1).</td>
+      </tr>
+      <tr>
+        <td><strong>Wymiar spinora i algebry <em>Cl</em>(1, 4)</strong></td>
+        <td>dim<sub>&#8450;</sub>&Psi; = 4<br>(2 + 2 składowe chiralne)</td>
+        <td>Minimalna wierna reprezentacja macierzowa algebry euklidesowej <em>Cl</em>(0, 4) ma wymiar 2<sup><em>D</em>/2</sup> = 2<sup>2</sup> = 4. Piąty generator &Gamma;<sup>0</sup> &equiv; &Gamma;<sup>&tau;</sup> = &Gamma;<sup>1</sup>&Gamma;<sup>2</sup>&Gamma;<sup>3</sup>&Gamma;<sup>4</sup> spełnia (&Gamma;<sup>0</sup>)<sup>2</sup> = +<em>I</em><sub>4</sub> oraz {&Gamma;<sup>0</sup>, &Gamma;<sup>&mu;</sup>} = 0, domykając <em>Cl</em>(1, 4) bez powiększania wymiaru spinora (Podsekcja 3.5).</td>
+      </tr>
+      <tr>
+        <td><strong>Fizyczne polaryzacje bezmasowego bozonu</strong></td>
+        <td><em>N</em><sub>pol</sub> = 2</td>
+        <td>5-wymiarowy potencjał <em>A</em><sub><em>B</em></sub><sup><em>a</em></sup> (5 składowych) po nałożeniu kowariantnego więzu stożkowo-osiowego <em>n</em><sup><em>B</em></sup><em>A</em><sub><em>B</em></sub><sup><em>a</em></sup> = 0 (<em>A</em><sub>0</sub><sup><em>a</em></sup> = <em>A</em><sub>4</sub><sup><em>a</em></sup>) oraz resztkowej swobody cechowania redukuje się z 3 polaryzacji wektora 4D do 2 poprzecznych polaryzacji fizycznych (Podsekcja 3.4).</td>
+      </tr>
+      <tr>
+        <td><strong>Rząd grupy symetrii sieci &Lambda;<sub><em>a</em></sub></strong></td>
+        <td>|<em>W</em><sub>4</sub>| = 384</td>
+        <td>Grupa hiperkubowa <em>W</em><sub>4</sub> = (&#8484;<sub>2</sub>)<sup>4</sup> &ltimes; <em>S</em><sub>4</sub> &sub; O(4) składa się z 2<sup>4</sup> = 16 odbić osiowych oraz 4! = 24 permutacji współrzędnych: 16 &times; 24 = 384 (Dodatek A, pkt 3).</td>
+      </tr>
+      <tr>
+        <td><strong>Wymiary skalowania i stała sprzężenia</strong></td>
+        <td>&Delta;<sub><em>A</em></sub> = 1, &Delta;<sub><em>F</em></sub> = 2, &Delta;<sub>&phi;</sub> = 1<br>[<em>g</em>] = 0, &deg;&nbsp;<em>P</em>(&phi;) &le; 4, &lambda; &gt; 0</td>
+        <td>W <em>D</em> = 4: [<em>A</em>] = (<em>D</em> &minus; 2)/2 = 1, [<em>F</em>] = <em>D</em>/2 = 2, [<em>g</em>] = (4 &minus; <em>D</em>)/2 = 0. Warunek konforemności SO<sub>0</sub>(5, 1) daje 2<em>n</em> + <em>k</em> = 4 &rArr; <em>n</em> = 2, <em>k</em> = 0 (tylko <em>F</em><sup>2</sup>, Tw. B.5) oraz &deg;&nbsp;<em>P</em> &le; 4, zaś twierdzenie Weierstrassa i kryterium Lebesgue&rsquo;a–Tonellego wymuszają &lambda; &gt; 0 (Tw. B.6).</td>
+      </tr>
+      <tr>
+        <td><strong>Relacja Superczasu &tau; i prędkości <em>c</em></strong></td>
+        <td><em>X</em><sup>0</sup> = <em>c</em>&tau;<br>&delta;<sub>&mu;&nu;</sub><em>&#7818;</em><sup>&mu;</sup><em>&#7818;</em><sup>&nu;</sup> = <em>c</em><sup>2</sup></td>
+        <td>Parametryzacja łukowa <em>X</em><sup>0</sup> = <em>L</em> daje &delta;<sub>&mu;&nu;</sub>(<em>dX</em><sup>&mu;</sup>/<em>dX</em><sup>0</sup>)(<em>dX</em><sup>&nu;</sup>/<em>dX</em><sup>0</sup>) = 1; podstawienie <em>X</em><sup>0</sup> &equiv; <em>c</em>&tau; do stożkowego warunku <em>ds</em><sub>5D</sub><sup>2</sup> = (<em>dX</em><sup>0</sup>)<sup>2</sup> &minus; &delta;<sub>&mu;&nu;</sub><em>dX</em><sup>&mu;</sup><em>dX</em><sup>&nu;</sup> = 0 i podzielenie przez <em>d</em>&tau;<sup>2</sup> daje Aksjomat III Nawrota (Tezy II i III).</td>
+      </tr>
+      <tr>
+        <td><strong>Kwantyzacja kroku Superczasu</strong></td>
+        <td>&Delta;&tau; = <em>a</em> / <em>c</em><br>&tau;<sub><em>n</em></sub> = <em>n</em> &middot; (<em>a</em> / <em>c</em>)</td>
+        <td>W regularyzacji sieciowej &Lambda;<sub><em>a</em></sub> &sub; <em>a</em>&#8484;<sup>4</sup> (<em>a</em> &gt; 0 wymuszone w <em>D</em> = 4 przez trywialność kwantową &phi;<sup>4</sup>, Dodatek A) propagacja po przekątnej stożka 5D (&Delta;<em>X</em><sup>0</sup> = <em>c</em>&Delta;&tau; = <em>a</em>) kwantuje przyrost Superczasu do &Delta;&tau; = <em>a</em>/<em>c</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Objętość hipersfery <em>S</em><sup>3</sup>(<em>R</em>) i propagator 4D</strong></td>
+        <td><em>V</em><sub><em>S</em><sup>3</sup></sub>(<em>R</em>) = 2&pi;<sup>2</sup><em>R</em><sup>3</sup> = 2&pi;<sup>2</sup><em>c</em><sup>3</sup>&tau;<sup>3</sup><br><em>G</em><sub>4D</sub>(<em>X</em> &minus; <em>Y</em>) = 1 / (4&pi;<sup>2</sup>|<em>X</em> &minus; <em>Y</em>|<sup>2</sup>)</td>
+        <td>Z całki Gaussa w &#8477;<sup>4</sup>: &pi;<sup>2</sup> = &int;<sub>&#8477;<sup>4</sup></sub> <em>e</em><sup>&minus;|<em>X</em>|<sup>2</sup></sup> <em>d</em><sup>4</sup><em>X</em> = &Omega;<sub>3</sub> &int;<sub>0</sub><sup>&infin;</sup> <em>r</em><sup>3</sup><em>e</em><sup>&minus;<em>r</em><sup>2</sup></sup> <em>dr</em> = &frac12;&Omega;<sub>3</sub> &rArr; &Omega;<sub>3</sub> = 2&pi;<sup>2</sup>, skąd <em>V</em><sub><em>S</em><sup>3</sup></sub>(<em>R</em>) = 2&pi;<sup>2</sup><em>R</em><sup>3</sup> dla <em>R</em> = <em>c</em>&tau; oraz rozwiązanie fundamentalne &minus;&Delta;<sub><em>E</em><sup>4</sup></sub><em>G</em><sub>4D</sub> = &delta;<sup>(4)</sup>: <em>G</em><sub>4D</sub> = 1/(&Omega;<sub>3</sub>(<em>D</em> &minus; 2)|<em>X</em>|<sup>2</sup>) = 1/(4&pi;<sup>2</sup>|<em>X</em>|<sup>2</sup>).</td>
+      </tr>
+      <tr>
+        <td><strong>Nierówność samodualna (ograniczenie BPS)</strong></td>
+        <td><em>S</em><sub>YM</sub>[<em>A</em>] &ge; (1 / 2<em>g</em><sup>2</sup>) |&int;<sub><em>M</em></sub> &langle;<em>F</em> &wedge; <em>F</em>&rangle;<sub>&#120100;</sub>|</td>
+        <td>Z ortogonalnego rozkładu <em>F</em> = <em>F</em><sub>+</sub> + <em>F</em><sub>&minus;</sub> (&starf;<em>F</em><sub>&plusmn;</sub> = &plusmn;<em>F</em><sub>&plusmn;</sub>): &int;&langle;<em>F</em> &wedge; &starf;<em>F</em>&rangle; = &parallel;<em>F</em><sub>+</sub>&parallel;<sup>2</sup> + &parallel;<em>F</em><sub>&minus;</sub>&parallel;<sup>2</sup> &ge; |&parallel;<em>F</em><sub>+</sub>&parallel;<sup>2</sup> &minus; &parallel;<em>F</em><sub>&minus;</sub>&parallel;<sup>2</sup>| = |&int;&langle;<em>F</em> &wedge; <em>F</em>&rangle;| (Podsekcja 3.1.3, Twierdzenie I.A.2).</td>
+      </tr>
+      <tr>
+        <td><strong>Widmo transferu i efektywny hamiltonian</strong></td>
+        <td>0 &le; <em>T</em><sub><em>a</em></sub> &le; <em>I</em>, &ensp; <em>T</em><sub><em>na</em></sub> = <em>T</em><sub><em>a</em></sub><sup><em>n</em></sup><br><em>H</em><sub><em>a</em></sub> = &minus;(1/<em>a</em>) ln <em>T</em><sub><em>a</em></sub> &ge; 0</td>
+        <td>Z relacji sprzężenia odbicia z translacją &Theta;&tau;<sub><em>a</em></sub>&Theta; = &tau;<sub>&minus;<em>a</em></sub>, dodatniości odbicia OS i <em>k</em>-krotnej iteracji nierówności Cauchy&rsquo;ego–Schwarza wynika symetria oraz &parallel;<em>T</em><sub><em>a</em></sub>&parallel; &le; 1; twierdzenie spektralne dla samosprzężonej kontrakcji 0 &le; <em>T</em><sub><em>a</em></sub> &le; <em>I</em> definiuje nieujemny operator <em>H</em><sub><em>a</em></sub> &ge; 0 na (ker&nbsp;<em>T</em><sub><em>a</em></sub>)<sup>&perp;</sup> (Podsekcja 3.1.5, Teza I.B; Tw. 3.1, Krok 4; Tw. B.8B).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Uwaga o granicy predykcyjności pracy bazowej:</strong> Wszystkie powyższe stałe i relacje są
+    <strong>uniwersalne dla całej klasy teorii osadzonych w arenie (<em>E</em><sup>4</sup>, &tau;)</strong>.
+    Konkretne wartości liczbowe parametrów zależnych od wyboru grupy cechowania <em>G</em> (takich jak kąt
+    Weinberga sin<sup>2</sup>&theta;<sub><em>W</em></sub> = 3/8 w unifikacji Spin(10)/Spin(14)) oraz
+    stosunki mas i kąty mieszania fermionów (macierze CKM i PMNS z nakładania się profili lokalizacji wzdłuż współrzędnej normalnej &xi;) nie wchodzą do aksjomatyki ogólnej, lecz stanowią przedmiot szczegółowych realizacji modelowych budowanych na tym fundamencie.
+  </div>
+
+  <h2>Wybrana bibliografia źródłowa</h2>
+  <ol>
+    <li>Nawrot, W., <em>Model E4 — hipoteza czterowymiarowej przestrzeni euklidesowej z zewnętrznym parametrem Superczasu &tau;</em>, opracowania autorskie i publikacje poświęcone kinematyce stałej prędkości <em>c</em> w <em>E</em><sup>4</sup>.</li>
+    <li>Osterwalder, K., Schrader, R., <em>Axioms for Euclidean Green's Functions</em>, Communications in Mathematical Physics 31 (1973), 83–112; oraz 42 (1975), 281–305.</li>
+    <li>Schwinger, J., <em>On Gauge Invariance and Vacuum Polarization</em>, Physical Review 82 (1951), 664–679 (reprezentacja całkowa propagatorów i półgrupa ewolucyjna).</li>
+    <li>Fock, V., <em>Die Eigenzeit in der klassischen und in der Quantenmechanik</em>, Physikalische Zeitschrift der Sowjetunion 12 (1937), 404–425.</li>
+    <li>Osterwalder, K., Seiler, E., <em>Gauge Field Theories on a Lattice</em>, Annals of Physics 110 (1978), 440–471 (Twierdzenie 2.1–2.2: dodatniość odbicia OS dla nieabelowych pól cechowania i materii na kracie).</li>
+    <li>Seiler, E., <em>Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics</em>, Lecture Notes in Physics 159, Springer, Berlin–Heidelberg (1982), Rozdz. 2–3.</li>
+    <li>Glimm, J., Jaffe, A., <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, New York (1987), Rozdz. 6.1 i 7.1 (aksjomaty Osterwaldera–Schradera i własność Markowa pól skalarnych).</li>
+    <li>Belavin, A. A., Polyakov, A. M., Schwartz, A. S., Tyupkin, Yu. S., <em>Pseudoparticle Solutions of the Yang-Mills Equations</em>, Physics Letters B 59 (1975), 85–87 (równania samodualności i ograniczenie topologiczne w <em>D</em> = 4).</li>
+    <li>Nakahara, M., <em>Geometry, Topology and Physics</em>, 2nd ed., Institute of Physics Publishing, Bristol (2003), Rozdz. 7.9 (dualność Hodge&rsquo;a i sygnatura metryki).</li>
+    <li>Wolf, J. A., <em>Spaces of Constant Curvature</em>, McGraw-Hill, New York (1967), Rozdz. 2–3; oraz Bieberbach, L., <em>Über die Bewegungsgruppen der Euklidischen Räume</em>, Mathematische Annalen 70 (1911), 297–336 (klasyfikacja zupełnych płaskich rozmaitości Riemanna i zwartych ilorazów &#8477;<sup><em>D</em></sup>/&Gamma;).</li>
+    <li>Symanzik, K., <em>Euclidean Quantum Field Theory</em>, w: <em>Local Quantum Theory</em>, red. R. Jost, Academic Press, New York (1969), 152–226 (pierwotne euklidesowe sformułowanie kwantowej teorii pola z tłumiącą wagą exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;)).</li>
+    <li>Gibbons, G. W., Hawking, S. W., Perry, M. J., <em>Path Integrals and the Indefiniteness of the Gravitational Action</em>, Nuclear Physics B 138 (1978), 141–150 (dodatniość euklidesowego działania materii i pól cechowania w sygnaturze (4, 0)).</li>
+    <li>Montvay, I., Münster, G., <em>Quantum Fields on a Lattice</em>, Cambridge University Press, Cambridge (1994) (nieperturbacyjna konstrukcja Modelu Standardowego na 4-wymiarowej kracie euklidesowej <em>a</em>&#8484;<sup>4</sup>).</li>
+    <li>Wetterich, C., <em>Spinors in Euclidean field theory, complex structures and discrete symmetries</em>, Nuclear Physics B 852 (2011), 174–234 (wyłonienie sygnatury lorentzowskiej (1, 3) i spinorów Diraca z pierwotnego formalizmu euklidesowego <em>E</em><sup>4</sup>).</li>
+      <li>Hadamard, J., <em>Les surfaces à courbures opposées et leurs lignes géodésiques</em>, J. Math. Pures Appl. 4 (1898), 27–73; Cartan, É., <em>Leçons sur la géométrie des espaces de Riemann</em>, Paris (1928); oraz Myers, S. B., Steenrod, N. E., <em>The Group of Isometries of a Riemannian Manifold</em>, Annals of Mathematics 40 (1939), 400–416.</li>
+    <li>Cartan, É., <em>Les groupes réels simples, finis et continus</em>, Annales Scientifiques de l&rsquo;École Normale Supérieure 31 (1914), 263–355 (klasyfikacja rzeczywistych prostych algebr Liego i wyjątkowy rozkład <em>D</em><sub>2</sub> &cong; <em>A</em><sub>1</sub> &sqcup; <em>A</em><sub>1</sub> w <em>D</em> = 4).</li>
+    <li>Weyl, H., <em>Theorie der Darstellung kontinuierlicher halb-einfacher Gruppen durch lineare Transformationen. I</em>, Mathematische Zeitschrift 23 (1925), 271–309; zob. też Knapp, A. W., <em>Lie Groups Beyond an Introduction</em>, 2nd ed., Birkhäuser, Boston (2002), Rozdz. IV i VI (kryterium zwartości grup Liego i forma Killinga).</li>
+    <li>Atiyah, M. F., Hitchin, N. J., Singer, I. M., <em>Self-duality in four-dimensional Riemannian geometry</em>, Proceedings of the Royal Society of London A 362 (1978), 425–461; oraz Donaldson, S. K., Kronheimer, P. B., <em>The Geometry of Four-Manifolds</em>, Oxford University Press, Oxford (1990), Rozdz. 1.1 (rozkład samodualny &Lambda;<sup>2</sup> = &Lambda;<sub>+</sub><sup>2</sup> &oplus; &Lambda;<sub>&minus;</sub><sup>2</sup> dla Spin(4)).</li>
+    <li>Helgason, S., <em>Differential Geometry, Lie Groups, and Symmetric Spaces</em>, Academic Press, New York (1978), Rozdz. X (klasyfikacja przestrzeni symetrycznych i prostych algebr Liego).</li>
+    <li>Liouville, J., <em>Extension au cas des trois dimensions de la question du tracé géographique</em>, w: G. Monge, <em>Application de l&rsquo;analyse à la géométrie</em>, Bachelier, Paris (1850), Note VI, 609–616; zob. też Schottenloher, M., <em>A Mathematical Introduction to Conformal Field Theory</em>, 2nd ed., Springer, Berlin–Heidelberg (2008), Rozdz. 2 (twierdzenie Liouville&rsquo;a i grupa konforemna SO<sub>0</sub>(<em>D</em> + 1, 1)).</li>
+    <li>Bateman, H., <em>The Transformation of the Electrodynamical Equations</em>, Proceedings of the London Mathematical Society s2-8 (1910), 223–264; Cunningham, E., <em>The Principle of Relativity in Electrodynamics and an Extension Thereof</em>, Proc. London Math. Soc. s2-8 (1910), 77–98; oraz Weyl, H., <em>Gravitation und Elektrizität</em>, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin (1918), 465–480 (konforemna niezmienniczość elektrodynamiki i pól cechowania w <em>D</em> = 4).</li>
+    <li>Mack, G., Salam, A., <em>Finite-component field representations of the conformal group</em>, Annals of Physics 53 (1969), 174–202; oraz Jackiw, R., <em>Invariance, Symmetry and Periodicity in Gauge Theories</em>, Acta Physica Austriaca Suppl. 22 (1980), 383–438 (wymiar skalowania koneksji &Delta;<sub><em>A</em></sub> = 1 i konforemność nieabelowych pól Yanga–Millsa w <em>D</em> = 4).</li>
+    <li>Killing, W., <em>Die Zusammensetzung der stetigen endlichen Transformationsgruppen. I–IV</em>, Mathematische Annalen 31 (1888), 252–290; 33 (1889), 1–48; oraz Hopf, H., <em>Zum Clifford–Kleinschen Raumproblem</em>, Mathematische Annalen 95 (1926), 313–339 (forma Killinga i klasyfikacja przestrzeni maksymalnie symetrycznych Killinga–Hopfa).</li>
+    <li>Haar, A., <em>Der Massbegriff in der Theorie der kontinuierlichen Gruppen</em>, Annals of Mathematics 34 (1933), 147–169 (istnienie niezmienniczej miary na zwartych grupach topologicznych).</li>
+    <li>Howe, R. E., Moore, C. C., <em>Asymptotic properties of unitary representations</em>, Journal of Functional Analysis 32 (1979), 72–96 (brak nietrywialnych skończenie wymiarowych reprezentacji unitarnych prostych grup niezwartych).</li>
+    <li>Cameron, R. H., Martin, W. T., <em>Transformations of Wiener Integrals under Translations</em>, Annals of Mathematics 45 (1944), 386–396 (twierdzenie Camerona–Martina o istnieniu i quasi-niezmienniczości miar gaussowskich w przestrzeniach nieskończenie wymiarowych).</li>
+    <li>Minłos, R. A., <em>Generalized random processes and their extension to a measure</em>, Trudy Moskov. Mat. Obshch. 8 (1959), 497–518; zob. też Bogaczow, W. I., <em>Gaussian Measures</em>, American Mathematical Society, Providence (1998), Rozdz. 2 (twierdzenie Minłosa–Bochnera o miarach cylindrycznych na &#119982;&prime;(&#8477;<sup>4</sup>)).</li>
+    <li>Cauchy, A.-L., <em>Cours d&rsquo;Analyse de l&rsquo;École Royale Polytechnique</em>, Debure, Paris (1821), Rozdz. 5 (wykładnicze równanie funkcyjne Cauchy&rsquo;ego i multiplikatywność miar niezależnych).</li>
+    <li>Peetre, J., <em>Une caractérisation abstraite des opérateurs différentiels</em>, Mathematica Scandinavica 7 (1959), 211–218; oraz 8 (1960), 116–120 (twierdzenie Peetre&rsquo;a o lokalności operatorów niepowiększających nośnika).</li>
+    <li>Yang, C. N., Mills, R. L., <em>Conservation of Isotopic Spin and Isotopic Gauge Invariance</em>, Physical Review 96 (1954), 191–195 (lokalna niezmienniczość cechowania i punktowa struktura połączenia).</li>
+    <li>West, P., <em>E<sub>11</sub> and M theory</em>, Classical and Quantum Gravity 18 (2001), 4443–4460; oraz <em>E<sub>11</sub>, SL(32) and central charges</em>, Physics Letters B 575 (2003), 333–342 (nieliniowa realizacja <em>E</em><sub>11</sub> &ltimes; <em>l</em><sub>1</sub> i reprezentacja współrzędnych <em>l</em><sub>1</sub>).</li>
+    <li>Kleinschmidt, A., Nicolai, H., <em>E<sub>10</sub> and SO(9,9) invariant supergravity</em>, Journal of High Energy Physics 07 (2004), 041 (struktura algebraiczna i formy Cartana–Maurera w nieskończenie wymiarowych algebrach dualności).</li>
+    <li>Weyl, H., <em>The Classical Groups: Their Invariants and Representations</em>, Princeton University Press, Princeton (1939), Rozdz. II (niezmienniki wielomianowe grup unitarnych i ortogonalnych).</li>
+    <li>Lebesgue, H., <em>Intégrale, longueur, aire</em>, Annali di Matematica Pura ed Applicata 7 (1902), 231–359; oraz Tonelli, L., <em>Sull&rsquo;integrazione per parti</em>, Atti della Accademia Nazionale dei Lincei 18 (1909), 246–253 (całkowalność na przestrzeniach niezwartych i twierdzenie Tonellego–Fubiniego).</li>
+    <li>Perron, O., <em>Zur Theorie der Matrices</em>, Mathematische Annalen 64 (1907), 248–263; oraz Frobenius, G., <em>Über Matrizen aus nicht negativen Elementen</em>, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin (1912), 456–477 (twierdzenie Perrona–Frobeniusa o jednoznaczności stanu podstawowego i istnieniu widma wzbudzeń macierzy transferu).</li>
+    <li>Aizenman, M., <em>Proof of the Triviality of &phi;<sup>4</sup><sub>d</sub> Field Theory and Some Mean-Field Features of Ising Models for d &gt; 4</em>, Physical Review Letters 47 (1981), 1–4; Fröhlich, J., <em>On the triviality of &lambda;&phi;<sup>4</sup><sub>d</sub> theories and the approach to the critical point in d &ge; 4 dimensions</em>, Nuclear Physics B 200 (1982), 281–296; oraz Aizenman, M., Duminil-Copin, H., <em>Marginal triviality of the scaling limits of critical 4D Ising and &phi;<sup>4</sup><sub>4</sub> models</em>, Annals of Mathematics 194 (2021), 163–235 (twierdzenie o trywialności kwantowej w <em>D</em> = 4 i konieczność skali UV <em>a</em> &gt; 0).</li>
+      <li>Wilson, K. G., <em>Confinement of quarks</em>, Physical Review D 10 (1974), 2445–2459 (sformułowanie sieciowej teorii cechowania ze zwartą grupą Liego na kracie euklidesowej bez konieczności ustalania cechowania).</li>
+    <li>Fubini, G., <em>Sugli integrali multipli</em>, Atti della Accademia Nazionale dei Lincei, Rendiconti 16 (1907), 608–614 (twierdzenie Fubiniego–Tonellego o zamianie kolejności całkowania dla miar produktowych).</li>
+    <li>Radon, J., <em>Theorie und Anwendungen der absolut additiven Mengenfunktionen</em>, Sitzungsberichte der Akademie der Wissenschaften in Wien 122 (1913), 1295–1438; oraz Nikodym, O., <em>Sur une généralisation des intégrales de M. J. Radon</em>, Fundamenta Mathematicae 15 (1930), 131–179 (twierdzenie Radona–Nikodyma i definiowanie miar probabilistycznych poprzez gęstości).</li>
+      <li>Reed, M., Simon, B., <em>Methods of Modern Mathematical Physics. Vol. I: Functional Analysis</em>, Revised and Enlarged Edition, Academic Press, New York (1980), Rozdz. I–II oraz VII–VIII (twierdzenie BLT, uzupełnianie przestrzeni prehilbertowskich, nierówność Cauchy&rsquo;ego–Schwarza, ortogonalizacja Grama–Schmidta oraz twierdzenie spektralne i borelowski rachunek funkcyjny).</li>
+    <li>Hausdorff, F., <em>Grundzüge der Mengenlehre</em>, Veit &amp; Comp., Leipzig (1914), Rozdz. VII (twierdzenie o uzupełnianiu przestrzeni metrycznych i unormowanych).</li>
+      <li>Hille, E., <em>Functional Analysis and Semi-Groups</em>, American Mathematical Society Colloquium Publications 31, New York (1948); oraz Yosida, K., <em>On the differentiability and the representation of one-parameter semi-group of linear operators</em>, Journal of the Mathematical Society of Japan 1 (1948), 15–21 (twierdzenie Hillego–Yosidy o generowaniu samosprzężonych półgrup kontrakcji).</li>
+  </ol>
+
+  <footer>
+    Opracowanie formalne: Jarosław Biesiadziński &bull; Praca bazowa o fundamentach aksjomatycznych i aparacie matematycznym areny (<em>E</em><sup>4</sup>, &tau;) Witolda Nawrota dla klas teorii euklidesowych.
+  </footer>
+</article>
+</body>
+</html>
