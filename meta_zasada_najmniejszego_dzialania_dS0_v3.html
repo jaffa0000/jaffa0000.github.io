@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zasada najmniejszego działania (δS = 0) jako meta-zasada wariacyjna — Jarosław Biesiadziński</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --accent: #1e3a8a;
+    --accent-light: #eff6ff;
+    --border: #cbd5e1;
+    --theorem-bg: #f8fafc;
+    --theorem-border: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.72;
+    color: var(--text);
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .paper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--bg);
+    padding: 3.8rem 4rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+  }
+  header {
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  .series-tag {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  h1 { font-size: 1.82rem; line-height: 1.3; color: #0f172a; margin: 0.4rem 0 1rem 0; }
+  .author { font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+  .affiliation { font-size: 0.92rem; color: var(--muted); font-style: italic; }
+  .abstract {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 1.8rem 0 2.2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .abstract-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .abstract p { margin: 0; font-size: 0.97rem; text-align: justify; }
+  .keywords { margin-top: 0.75rem; font-size: 0.88rem; color: var(--muted); }
+  h2 { font-size: 1.38rem; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; margin-top: 2.3rem; margin-bottom: 1rem; }
+  h3 { font-size: 1.12rem; color: var(--accent); margin-top: 1.6rem; margin-bottom: 0.6rem; }
+  p { margin: 0 0 1rem 0; text-align: justify; }
+  ul, ol { margin: 0.75rem 0 1.4rem 1.6rem; padding: 0; }
+  li { margin-bottom: 0.85rem; text-align: left; }
+  .axiom-box, .theorem-box, .note-box {
+    background: var(--theorem-bg);
+    border: 1px solid #dbeafe;
+    border-left: 4px solid var(--theorem-border);
+    padding: 1rem 1.35rem;
+    margin: 1.2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .note-box { border-left-color: #64748b; }
+  .eq {
+    display: block;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.08rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  .qed { float: right; font-weight: bold; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  .sm-link { font-family: system-ui, -apple-system, sans-serif; font-size: 0.85em; color: var(--accent); text-decoration: none; font-weight: 600; }
+  .sm-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<article class="paper">
+  <header>
+    <div class="series-tag">Fundamenty Fizyki Matematycznej i Rachunku Wariacyjnego &bull; Praca Samodzielna (Wersja v1.0)</div>
+    <h1>Zasada najmniejszego działania (&delta;<em>S</em> = 0) jako meta-zasada wariacyjna: wyprowadzenie wymiaru, sygnatury, lokalności oraz struktur cechowania i grawitacji z warunków wykonalności ekstremum</h1>
+    <div class="author">Jarosław Biesiadziński</div>
+    <div class="affiliation">Odwrotny problem wariacyjny w fizyce teoretycznej: sztywność strukturalna przestrzeni, pól i symetrii</div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Streszczenie</div>
+    <p>
+      W standardowym sformułowaniu fizyki teoretycznej strukturę geometryczną i przyczynową czasoprzestrzeni przyjmuje się <em>a priori</em>, a zasadę najmniejszego działania (<strong>&delta;<em>S</em> = 0</strong>) stosuje wyłącznie jako narzędzie do wyprowadzenia równań ruchu. W niniejszej pracy odwracamy ten porządek dedukcyjny i podnosimy warunek <strong>&delta;<em>S</em> = 0</strong> do rangi <strong>meta-zasady wariacyjnej</strong>, stawiając pytanie: <em>jakie minimalne warunki matematyczne muszą spełniać rozmaitość bazowa, metryka, grupy symetrii oraz funkcjonał działania, aby ekstremum &delta;<em>S</em> = 0 w ogóle istniało, było lokalne, stabilne globalnie, dobrze postawione w sensie Hadamarda oraz niezmiennicze na poziomie kwantowym?</em> Po jawnym określeniu dziedziny wariacji wykazujemy w pięciu kolejnych krokach (łączących twierdzenia Ehrenfesta, Bertranda, Peetre&rsquo;a, Weyla, Schoena–Yaua, Wittena, Hadamarda, Bochnera–Minłosa, Osterwaldera–Schradera, Georgiego–Glashowa oraz Lovelocka), że sama wykonalność zasady &delta;<em>S</em> = 0 wymusza: (1) wymiar <strong><em>D</em> = 4</strong> i bezwymiarowość sprzężenia cechowania ([<em>e</em>] = 0); (2) płaską, jednospójną bazę próżni (Riem(<em>g</em><sub>0</sub>) &equiv; 0, &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}); (3) rozwidlenie na sygnaturę lorentzowską (1, 3) (dobra postawialność hiperboliczna) oraz euklidesową (4, 0) (wykonalność miary kwantowej exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;)); (4) brak wyższych pochodnych (niestabilności Ostrogradskiego), zwartość grupy cechowania <em>G</em> oraz kwartyczny potencjał skalarny (deg&nbsp;<em>P</em> &le; 4, &lambda; &gt; 0); oraz (5) kasowanie anomalii chiralnych (<em>d</em><sup><em>abc</em></sup> = 0) i równania Einsteina–Cartana z torsją.
+    </p>
+    <div class="keywords">
+      <strong>Słowa kluczowe:</strong> zasada najmniejszego działania, meta-zasada wariacyjna, sztywność strukturalna, wymiar czasoprzestrzeni, sygnatura metryki, twierdzenie Peetre&rsquo;a, twierdzenie Lovelocka.
+    </div>
+  </section>
+
+  <nav class="note-box" style="margin-bottom: 2rem;">
+    <strong>Spis treści:</strong>
+    <ol style="margin: 0.45rem 0 0.2rem 1.4rem; columns: 2; column-gap: 2rem;">
+      <li><a href="#sec-1" class="sm-link">Problem odwrotny i jawna dziedzina wariacji</a></li>
+      <li><a href="#sec-2" class="sm-link">Poziomy 1&ndash;2: Wymiar D = 4 i płaska próżnia</a></li>
+      <li><a href="#sec-3" class="sm-link">Poziom 3: Dobra postawialność i sygnatura (1, 3)</a></li>
+      <li><a href="#sec-4" class="sm-link">Poziom 4: Lokalność, zwartość i brak duchów</a></li>
+      <li><a href="#sec-5" class="sm-link">Poziom 5: Niezmienniczość kwantowa i grawitacja</a></li>
+      <li><a href="#sec-6" class="sm-link">Synteza: Lagranżjan jako rozwiązanie &delta;S = 0</a></li>
+    </ol>
+  </nav>
+  <h2 id="sec-1">1. Problem odwrotny rachunku wariacyjnego i jawna dziedzina wariacji</h2>
+  <p>
+    W klasycznej i kwantowej teorii pola zasada najmniejszego działania Hamiltona (&delta;<em>S</em> = 0) pełni rolę procedury operacyjnej: na z góry ustalonej rozmaitości czterowymiarowej (<em>M</em><sup>4</sup>, <em>g</em>) o zadanej sygnaturze oraz dla ustalonej postaci lagranżjanu &Lscr; warunek zerowania się pierwszej wariacji funkcjonału <em>S</em>[&Phi;] = &int;<sub><em>M</em></sub> &Lscr;(&Phi;, &part;&Phi;)&thinsp;<em>dV</em><sub><em>g</em></sub> generuje równania Eulera–Lagrange&rsquo;a. Niniejsze opracowanie stawia zagadnienie odwrotne: traktujemy warunek <strong>&delta;<em>S</em> = 0 jako pierwotną meta-zasadę wariacyjną</strong> i wyprowadzamy z samej jej matematycznej wykonalności architekturę geometryczną, grupową i analityczną teorii fizycznej.
+  </p>
+
+  <div class="note-box">
+    <strong>Nota o statusie oryginalności i cytowaniu literatury:</strong>
+    Poszczególne twierdzenia klasyfikacyjne wykorzystane w poniższych dowodach (m.in. twierdzenia Ehrenfesta, Bertranda, Tangherliniego, Schoena–Yaua, Wittena, Bieberbacha, Hadamarda, Peetre&rsquo;a, Weyla, Howe&rsquo;a–Moore&rsquo;a, Bochnera–Minłosa, Osterwaldera–Schradera, Fujikawy, Georgiego–Glashowa oraz Lovelocka) stanowią klasyczny dorobek matematyki i fizyki teoretycznej i są każdorazowo jawnie przywoływane. Oryginalnym rezultatem niniejszej pracy jest ich zintegrowanie w jednolitą kaskadę dedukcyjną, w której wszystkie kluczowe struktury fizyki wynikają jako warunki konieczne istnienia, stabilności i kwantowej niezmienniczości ekstremum &delta;<em>S</em> = 0.
+  </div>
+
+  <div class="axiom-box">
+    <strong>Definicja 1.1 (Jawna dziedzina wariacji &mdash; jedyne założenia wejściowe konstrukcji):</strong>
+    Aby wykluczyć ukryte przesłanki, ustalamy z góry klasę obiektów geometrycznych i algebraicznych, na których określony jest funkcjonał działania <em>S</em>:
+    <ol style="margin: 0.4rem 0 0.25rem 1.4rem;">
+      <li><strong>Rozmaitość bazowa:</strong> gładka, spójna, niezwartą i geodezyjnie zupełna rozmaitość riemannowska lub pseudoriemannowska (<em>M</em><sup><em>D</em></sup>, <em>g</em>) bez brzegu wymiaru <em>D</em> &ge; 3 (bez zakładania <em>a priori</em> konkretnej wartości <em>D</em>, sygnatury (<em>p</em>, <em>q</em>), krzywizny ani trywialności &pi;<sub>1</sub>(<em>M</em>));</li>
+            <li><strong>Sektor oddziaływań wewnętrznych i materii:</strong> wiązka główna <em>P</em>(<em>M</em><sup><em>D</em></sup>, <em>G</em>) z nietrywialną, spójną grupą Liego <em>G</em> &ne; {<em>e</em>} oraz gładką 1-formą koneksji <em>A</em> (bez zakładania <em>a priori</em> postaci kwadratowej działania ani niezmienniczości Weylowskiej), stowarzyszone pola skalarne &Phi; o wartościach w skończenie wymiarowej reprezentacji <em>V</em> oraz moduły spinorowe nakrycia uniwersalnego Spin(<em>p</em>, <em>q</em>);</li>
+      <li><strong>Sektor grawitacyjny (wariacja samej geometrii):</strong> wariacja po metryce tła <em>g</em><sub>&mu;&nu;</sub>, a w pełnej dynamice grawitacyjnej &mdash; po lokalnej koneksji grupy izometrii spinorowej ISpin(<em>p</em>, <em>q</em>) = &#8477;<sup><em>D</em></sup> &rtimes; Spin(<em>p</em>, <em>q</em>) (niezdegenerowanej tetradzie <em>e</em><sup><em>a</em></sup><sub>&mu;</sub> z det&nbsp;<em>e</em> &ne; 0 oraz połączeniu spinowym &omega;<sup><em>ab</em></sup><sub>&mu;</sub>) z wymiarową stałą sprzężenia <em>G</em><sub><em>N</em></sub>.</li>
+    </ol>
+  </div>
+
+  <div class="theorem-box">
+    <strong>Meta-Zasada Wariacyjna (Postulat Wykonalności Ekstremum &delta;<em>S</em> = 0):</strong>
+    Funkcjonał działania <em>S</em> określony na dziedzinie z Definicji 1.1 realizuje fizycznie wykonalną zasadę najmniejszego działania wtedy i tylko wtedy, gdy spełnia pięć warunków spójności ekstremum: <strong>(M1)</strong> istnienie stabilnych, zlokalizowanych ekstremów stacjonarnych (stanów związanych) równania &delta;<em>S</em> = 0; <strong>(M2)</strong> istnienie absolutnego minimum globalnego stanu próżni (<em>S</em>[<em>g</em><sub>0</sub>] = min&nbsp;<em>S</em> = 0); <strong>(M3)</strong> dobrą postawialność zagadnienia Cauchy&rsquo;ego dla równań Eulera–Lagrange&rsquo;a &Escr;(&Phi;) = &delta;<em>S</em>/&delta;&Phi; = 0 w sensie Hadamarda; <strong>(M4)</strong> punktową różniczkowalność i ograniczoność energii z dołu dla wariacji pól (&delta;<sub>&Phi;</sub><em>S</em> = 0); oraz <strong>(M5)</strong> koncentrację i niezmienniczość ekstremum pod transformacjami cechowania po kwantyzacji (&delta;<sub>gauge</sub>&Gamma;<sub>eff</sub> = 0).
+  </div>
+<section>
+  <h2>Co jest znane w literaturze (nurty pokrewne i cegiełki)</h2>
+  <ul>
+    <li>
+      <strong>Formalna dwoistość euklidesowo-lorentzowska (Osterwalder–Schrader 1973; Hawking):</strong> W standardowej Kwantowej Teorii Pola sygnaturę (4, 0) traktuje się wyłącznie jako narzędzie obliczeniowe (urojony czas <var>t</var> &mapsto; &minus;<var>ix</var><sup>4</sup><sub>E</sub>), a nie jako realną przestrzeń fizyczną współistniejącą z ewolucją hiperboliczną.
+    </li>
+    <li>
+      <strong>Wyłanianie sygnatury Lorentza z teorii euklidesowej (Wetterich 2011):</strong> Christof Wetterich pokazał, że efektywna metryka (1, 3) może wyłonić się z pierwotnego pola w czystym <var>E</var><sup>4</sup> poprzez kondensat pola skalarnego/spinorowego, lecz przyjmuje wyjściową przestrzeń euklidesową jako założenie.
+    </li>
+    <li>
+      <strong>Teorie 5-wymiarowe i dwuczasowe (Wesson; Bars):</strong> W teorii Space-Time-Matter Paula Wessona (sygnatura (1, 4)) oraz Two-Time Physics Itzhaka Barsa (sygnatura (2, 4)) bada się wyższe wymiary z rzutowaniem na 4D, ale wymiar i sygnatura są tam przyjmowane <em>a priori</em> jako założenia geometryczne, a nie wyprowadzane z warunków wykonalności &delta;<var>S</var> = 0.
+    </li>
+    <li>
+      <strong>Eliminacja wymiarów i sygnatur (Ehrenfest 1917; Tegmark 1997; Lovelock 1971):</strong> Badano stabilność równań falowych i atomów w (<var>p</var>, <var>q</var>), lecz bez powiązania tego z istnieniem &sigma;-addytywnej miary kwantowej.
+    </li>
+  </ul>
+</section>
+
+  <h2 id="sec-2">2. Poziomy 1 i 2: Wyłonienie wymiaru <em>D</em><sub><em>s</em></sub> = 3 oraz płaskiej bazy próżni z wariacji ekstremów</h2>
+  <p>
+    Pierwsze dwa poziomy meta-zasady wariacyjnej odnoszą się bezpośrednio do geometrii samej rozmaitości bazowej (<em>M</em><sup><em>D</em></sup>, <em>g</em>) z Definicji 1.1. Pokazujemy, że żądanie stabilności zlokalizowanych ekstremów stacjonarnych (stanów związanych) oraz istnienia absolutnego minimum globalnego o zerowym działaniu jednoznacznie wycinają 3-wymiarową podprzestrzeń przestrzenną (<em>D</em><sub><em>s</em></sub> = 3) oraz płaską, jednospójną bazę próżni.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 2.1 (Poziom 1 &mdash; Stabilność ekstremów stacjonarnych: istnienie stanów związanych &delta;<em>S</em> = 0 &rArr; <em>D</em><sub><em>s</em></sub> = 3) <em>[por. Ehrenfest 1917; Bertrand 1873; Tangherlini 1963]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech (<em>M</em><sup><em>D</em></sup>, <em>g</em>) (<em>D</em> &ge; 3) będzie rozmaitością bez brzegu posiadającą <em>D</em><sub><em>s</em></sub>-wymiarowe przekroje stałego parametru ewolucji (<em>D</em><sub><em>s</em></sub> &ge; 1, dla konfiguracji statycznych), na której statyczne równanie Eulera–Lagrange&rsquo;a &delta;<em>S</em>/&delta;&Phi; = 0 dla zlokalizowanego źródła punktowego sprowadza się w granicy słabego pola do równania Poissona &Delta;<sub><em>D</em><sub><em>s</em></sub></sub><em>V</em>(<em>r</em>) = &kappa;&thinsp;&delta;<sup>(<em>D</em><sub><em>s</em></sub>)</sup>(<strong>x</strong>). Wymóg <strong>(M1)</strong> istnienia w reżimie eikonalnym (półklasycznym, dla wzbudzeń zlokalizowanych o zachowanym momencie pędu <em>L</em> &ne; 0) i kwantowym stabilnych stanów związanych o swobodzie asymptotycznej (lim<sub><em>r</em>&rarr;&infin;</sub><em>V</em>(<em>r</em>) = 0) wymusza:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Selekcja wymiaru przestrzeni (<em>D</em><sub><em>s</em></sub> = 3):</strong> Swoboda asymptotyczna przy <em>r</em> &rarr; &infin; wyklucza <em>D</em><sub><em>s</em></sub> = 1 (potencjał liniowy) i <em>D</em><sub><em>s</em></sub> = 2 (rozbieżność logarytmiczną), wymuszając <em>D</em><sub><em>s</em></sub> &gt; 2; z kolei stabilność minimum efektywnej energii potencjalnej (<em>d</em><sup>2</sup><em>V</em><sub>eff</sub>/<em>dr</em><sup>2</sup> &gt; 0) oraz ograniczoność z dołu widma kwantowego wymuszają <em>D</em><sub><em>s</em></sub> &lt; 4; jedyną liczbą całkowitą spełniającą 2 &lt; <em>D</em><sub><em>s</em></sub> &lt; 4 jest <strong><em>D</em><sub><em>s</em></sub> = 3</strong>.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Prawo odwrotności kwadratów:</strong> W wyłonionej przestrzeni <em>D</em><sub><em>s</em></sub> = 3 statyczny potencjał ekstremum ma jednoznacznie postać kulombowsko-newtonowską <strong><em>V</em>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em></strong>, zaś natężenie pola zanika jak 1/<em>r</em><sup>2</sup>.</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 2.1 (pełne rachunki elementarne krok po kroku):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A (rdzeń dedukcyjny &mdash; analiza ekstremum potencjału efektywnego i widma):</strong>
+      Całkowanie statycznego równania Eulera–Lagrange&rsquo;a &Delta;<sub><em>D</em><sub><em>s</em></sub></sub><em>V</em>(<em>r</em>) = &kappa;&thinsp;&delta;<sup>(<em>D</em><sub><em>s</em></sub>)</sup>(<strong>x</strong>) po <em>D</em><sub><em>s</em></sub>-wymiarowej kuli <em>B</em><sup><em>D</em><sub><em>s</em></sub></sup>(<em>r</em>) z twierdzeniem Gaussa daje natężenie pola <em>dV</em>/<em>dr</em> &prop; <em>r</em><sup>&minus;(<em>D</em><sub><em>s</em></sub>&minus;1)</sup>, skąd potencjał przyciągający (&kappa;&#771; &gt; 0) przyjmuje postać <em>V</em>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em><sup><em>D</em><sub><em>s</em></sub>&minus;2</sup> dla <em>D</em><sub><em>s</em></sub> &ge; 3, natomiast w przypadkach brzegowych rośnie nieograniczenie: <em>V</em>(<em>r</em>) = &kappa;&#771;&thinsp;<em>r</em> dla <em>D</em><sub><em>s</em></sub> = 1 oraz <em>V</em>(<em>r</em>) = &kappa;&#771;&thinsp;ln&nbsp;<em>r</em> dla <em>D</em><sub><em>s</em></sub> = 2 (co przy <em>D</em> &ge; 3 z Definicji 1.1 odpowiada dwóm wymiarom przestrzennym). Warunek swobody asymptotycznej (lim<sub><em>r</em>&rarr;&infin;</sub><em>V</em>(<em>r</em>) = 0, aby zlokalizowane konfiguracje mogły się rozdzielać bez nieskończonej energii wiązania) wyklucza zatem <em>D</em><sub><em>s</em></sub> = 1 oraz <em>D</em><sub><em>s</em></sub> = 2, narzucając <strong><em>D</em><sub><em>s</em></sub> &gt; 2</strong>. W granicy eikonalnej (półklasycznej, dla zlokalizowanego pakietu falowego o zachowanym momencie pędu <em>L</em> &ne; 0) wariacja funkcjonału energii efektywnej <em>V</em><sub>eff</sub>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em><sup><em>D</em><sub><em>s</em></sub>&minus;2</sup> + <em>L</em><sup>2</sup>/(2<em>mr</em><sup>2</sup>) wyznacza punkt stacjonarny <em>r</em><sub>0</sub>:
+      <span class="eq"><span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>dV</em><sub>eff</sub></span><span style="display:block; padding:0 3px;"><em>dr</em></span></span> <span style="font-size:0.95em;">|<sub><em>r</em><sub>0</sub></sub></span> = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">(<em>D</em><sub><em>s</em></sub> &minus; 2)&kappa;&#771;</span><span style="display:block; padding:0 3px;"><em>r</em><sub>0</sub><sup><em>D</em><sub><em>s</em></sub>&minus;1</sup></span></span> &minus; <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>L</em><sup>2</sup></span><span style="display:block; padding:0 3px;"><em>mr</em><sub>0</sub><sup>3</sup></span></span> = 0 &emsp;&rArr;&emsp; (<em>D</em><sub><em>s</em></sub> &minus; 2)&kappa;&#771;&thinsp;<em>r</em><sub>0</sub><sup>&minus;(<em>D</em><sub><em>s</em></sub>&minus;2)</sup> = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>L</em><sup>2</sup></span><span style="display:block; padding:0 3px;"><em>mr</em><sub>0</sub><sup>2</sup></span></span></span>
+      Obliczamy drugą pochodną w punkcie <em>r</em><sub>0</sub> i podstawiamy powyższą tożsamość:
+      <span class="eq"><span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>d</em><sup>2</sup><em>V</em><sub>eff</sub></span><span style="display:block; padding:0 3px;"><em>dr</em><sup>2</sup></span></span> <span style="font-size:0.95em;">|<sub><em>r</em><sub>0</sub></sub></span> = &minus;<span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">(<em>D</em><sub><em>s</em></sub> &minus; 1)(<em>D</em><sub><em>s</em></sub> &minus; 2)&kappa;&#771;</span><span style="display:block; padding:0 3px;"><em>r</em><sub>0</sub><sup><em>D</em><sub><em>s</em></sub></sup></span></span> + <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">3<em>L</em><sup>2</sup></span><span style="display:block; padding:0 3px;"><em>mr</em><sub>0</sub><sup>4</sup></span></span> = (4 &minus; <em>D</em><sub><em>s</em></sub>) <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>L</em><sup>2</sup></span><span style="display:block; padding:0 3px;"><em>mr</em><sub>0</sub><sup>4</sup></span></span></span>
+      Warunek stabilnego minimum lokalnego (<em>d</em><sup>2</sup><em>V</em><sub>eff</sub>/<em>dr</em><sup>2</sup>|<sub><em>r</em><sub>0</sub></sub> &gt; 0) wymusza ostro <strong><em>D</em><sub><em>s</em></sub> &lt; 4</strong> (dla <em>D</em><sub><em>s</em></sub> &ge; 4 punkt stacjonarny jest niestabilnym maksimum, a na poziomie widmowym dla operatora &minus;&Delta;<sub><em>D</em><sub><em>s</em></sub></sub> &minus; &kappa;&#771;/<em>r</em><sup><em>D</em><sub><em>s</em></sub>&minus;2</sup> w <em>L</em><sup>2</sup>(&#8477;<sup><em>D</em><sub><em>s</em></sub></sup>) na mocy <em>twierdzenia Ehrenfesta–Tangherliniego (1917, 1963)</em> hamiltonian traci ograniczoność z dołu przy <em>D</em><sub><em>s</em></sub> &ge; 4, powodując zapadanie się funkcji falowej do centrum). Jedyną liczbą całkowitą w przedziale 2 &lt; <em>D</em><sub><em>s</em></sub> &lt; 4 jest <strong><em>D</em><sub><em>s</em></sub> = 3</strong>.</li>
+    <li><strong>Dowód Części B (wnioski towarzyszące &mdash; potencjał 1/<em>r</em> w <em>D</em><sub><em>s</em></sub> = 3):</strong>
+      Podstawienie <em>D</em><sub><em>s</em></sub> = 3 do <em>V</em>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em><sup><em>D</em><sub><em>s</em></sub>&minus;2</sup> daje <em>V</em>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em> (prawo odwrotności kwadratów dla siły &minus;<em>dV</em>/<em>dr</em> = &minus;&kappa;&#771;/<em>r</em><sup>2</sup>; <em>twierdzenie Bertranda 1873</em>). &#9632;</li>
+  </ol>
+  <div class="theorem-box">
+    <strong>Twierdzenie 2.2 (Poziom 2 &mdash; Globalne minimum działania tła: <em>S</em>[<em>g</em><sub>0</sub>] = min&nbsp;<em>S</em> = 0 &rArr; Riem(<em>g</em><sub>0</sub>) &equiv; 0 i &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}) <em>[por. Schoen–Yau 1979; Witten 1981; Myers–Steenrod 1939; Killing–Hopf; Bieberbach 1911; Wolf 1967]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech (<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) (<em>D</em> &ge; 3, Definicja 1.1) będzie gładką, spójną, geodezyjnie zupełną i niezwartą rozmaitością próżni o maksymalnie symetrycznej konfiguracji podstawowej (dim&nbsp;Isom(<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) = &frac12;<em>D</em>(<em>D</em> + 1)) oraz zanikającej krzywiźnie w nieskończoności (lim&thinsp;inf<sub><em>x</em>&rarr;&infin;</sub>|Riem(<em>g</em><sub>0</sub>)(<em>x</em>)|<sub><em>g</em><sub>0</sub></sub> = 0), realizującą na mocy warunku <strong>(M2)</strong> absolutne minimum globalne nieujemnego działania tła (<em>S</em>[<em>g</em><sub>0</sub>] = min&nbsp;<em>S</em> = 0, &delta;<sub><em>g</em></sub><em>S</em>|<sub><em>g</em><sub>0</sub></sub> = 0).</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Lokalna płaskość próżni:</strong> Tensor krzywizny Riemanna zeruje się tożsamościowo w każdym punkcie rozmaitości (<strong>Riem(<em>g</em><sub>0</sub>) &equiv; 0</strong>).</li>
+      <li><strong>(A2) Globalna jednospójność i izometria z &#8477;<sup><em>D</em></sup>:</strong> Grupa podstawowa rozmaitości jest trywialna (<strong>&pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}</strong>), a baza próżni (<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) jest globalnie izometryczna z płaską przestrzenią <em>D</em>-wymiarową <strong>(&#8477;<sup><em>D</em></sup>, <em>g</em><sub>flat</sub>)</strong>.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Globalna orientowalność i brak energii próżni Casimira:</strong> Trywialność &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>} wyklucza nieorientowalne ilorazy płaskie oraz nieściągalne pętle holonomii i topologiczną energię Casimira stanu podstawowego.</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 2.2 (pełne rachunki elementarne krok po kroku):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A &mdash; Krok 1 (Stacjonarność ekstremum &delta;<sub><em>g</em></sub><em>S</em> = 0 i lokalna płaskość Riem(<em>g</em><sub>0</sub>) &equiv; 0 w (A1)):</strong>
+      W dowolnym wymiarze <em>D</em> &ge; 3 na mocy <em>twierdzenia Myersa–Steenroda (1939)</em> grupa izometrii <em>H</em> = Isom(<em>M</em>, <em>g</em><sub>0</sub>) jest grupą Liego o wymiarze ograniczonym przez sumę wymiaru orbity i stabilizatora: dim&nbsp;<em>H</em> = dim(<em>H</em> &middot; <em>p</em>) + dim&nbsp;<em>H</em><sub><em>p</em></sub> &le; <em>D</em> + &frac12;<em>D</em>(<em>D</em> &minus; 1) = &frac12;<em>D</em>(<em>D</em> + 1). Osiągnięcie maksimum dim&nbsp;Isom(<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) = &frac12;<em>D</em>(<em>D</em> + 1) (najwyższa symetria stanu próżni realizującego minimum <em>S</em>[<em>g</em><sub>0</sub>] = 0) wymusza tranzytywne działanie <em>H</em> na <em>M</em> oraz pełną izotropię obrotową w każdym punkcie, skąd na mocy <em>twierdzenia Killinga–Hopfa</em> krzywizna sekcyjna jest stała: sec<sub><em>g</em><sub>0</sub></sub> &equiv; <em>K</em><sub>0</sub> = const. W bazie ortonormalnej tensor krzywizny ma postać <em>R</em><sub><em>ijkl</em></sub> = <em>K</em><sub>0</sub>(&delta;<sub><em>ik</em></sub>&delta;<sub><em>jl</em></sub> &minus; &delta;<sub><em>il</em></sub>&delta;<sub><em>jk</em></sub>), więc jego kwadrat normy wynosi:
+      <span class="eq">|Riem(<em>g</em><sub>0</sub>)|<sub><em>g</em><sub>0</sub></sub><sup>2</sup> = <em>R</em><sub><em>ijkl</em></sub><em>R</em><sup><em>ijkl</em></sup> = <em>K</em><sub>0</sub><sup>2</sup>(&delta;<sub><em>ik</em></sub>&delta;<sub><em>jl</em></sub> &minus; &delta;<sub><em>il</em></sub>&delta;<sub><em>jk</em></sub>)<sup>2</sup> = 2<em>D</em>(<em>D</em> &minus; 1)<em>K</em><sub>0</sub><sup>2</sup> = const</span>
+      Ponieważ 2<em>D</em>(<em>D</em> &minus; 1) &ge; 12 &gt; 0 dla <em>D</em> &ge; 3, warunek asymptotycznego zaniku krzywizny na niezwartym końcu (lim&thinsp;inf<sub><em>x</em>&rarr;&infin;</sub>|Riem(<em>g</em><sub>0</sub>)(<em>x</em>)| = 0; co jest również zgodne z <em>twierdzeniem o dodatnim działaniu Schoena–Yaua 1979 i Wittena 1981</em> dla zerowej energii ADM próżni <em>S</em>[<em>g</em><sub>0</sub>] = 0) wymusza <strong><em>K</em><sub>0</sub> = 0</strong> oraz <strong>Riem(<em>g</em><sub>0</sub>) &equiv; 0</strong>.</li>
+    <li><strong>Dowód Części A &mdash; Krok 2 (Wykluczenie ilorazów &#8477;<sup><em>D</em></sup>/&Gamma; i globalna izometria w (A2)):</strong>
+      Z geodezyjnej zupełności rozmaitości oraz Riem(<em>g</em><sub>0</sub>) &equiv; 0 na mocy <em>twierdzenia Cartana–Hadamarda</em> odwzorowanie wykładnicze exp<sub><em>p</em></sub> : <em>T</em><sub><em>p</em></sub><em>M</em> &rarr; <em>M</em> indukuje globalną izometrię (<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) &cong; &#8477;<sup><em>D</em></sup>/&Gamma; dla dyskretnej podgrupy &Gamma; &cong; &pi;<sub>1</sub>(<em>M</em>) działającej swobodnie i właściwie nieciągle. Załóżmy nie wprost, że &Gamma; &ne; {<em>e</em>}, i wybierzmy element &gamma; = (<em>a</em>, <em>A</em>) &isin; &Gamma; &#8726; {<em>e</em>}. Ponieważ &gamma; działa bez punktów stałych, jego składowa translacji w podprzestrzeni własnej +1 jest niezerowa: <em>a</em><sub>&parallel;</sub> &isin; ker(<em>I</em><sub><em>D</em></sub> &minus; <em>A</em>) &#8726; {0}. Składowa spójna normalizatora <em>N</em>(&Gamma;) zachowuje podprzestrzeń niezmienniczą wymiaru 1 &le; <em>k</em> &le; <em>D</em> &minus; 1 (zawierającą <em>a</em><sub>&parallel;</sub>); ponieważ funkcja dim&nbsp;SO(<em>k</em>) + dim&nbsp;SO(<em>D</em> &minus; <em>k</em>) osiąga maksimum dla <em>k</em> = 1, redukuje to ciągłą izotropię w punkcie z &frac12;<em>D</em>(<em>D</em> &minus; 1) do co najwyżej &frac12;(<em>D</em> &minus; 1)(<em>D</em> &minus; 2). Na mocy <em>twierdzeń Bieberbacha (1911) i Wolfa (1967, Tw. 3.2.9)</em> dla każdego <em>D</em> &ge; 3 zachodzi:
+      <span class="eq">dim&nbsp;Isom(&#8477;<sup><em>D</em></sup>/&Gamma;) &le; <em>D</em> + <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">(<em>D</em> &minus; 1)(<em>D</em> &minus; 2)</span><span style="display:block; padding:0 3px;">2</span></span> = <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>D</em>(<em>D</em> + 1)</span><span style="display:block; padding:0 3px;">2</span></span> &minus; (<em>D</em> &minus; 1) &lt; <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>D</em>(<em>D</em> + 1)</span><span style="display:block; padding:0 3px;">2</span></span></span>
+      (gdyż <em>D</em> &minus; 1 &ge; 2 &gt; 0), w sprzeczności z maksymalną symetrią próżni. Zatem &Gamma; = {<em>e</em>}, czyli <strong>&pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}</strong> oraz <strong>(<em>M</em><sup><em>D</em></sup>, <em>g</em><sub>0</sub>) &cong; (&#8477;<sup><em>D</em></sup>, <em>g</em><sub>flat</sub>)</strong>.</li>
+    <li><strong>Dowód Części B (wnioski towarzyszące &mdash; orientowalność i brak modów nawiniętych w (B1)):</strong>
+      Z trywialności &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>} wynika globalna orientowalność bazy oraz brak nieściągalnych cykli &gamma; &ne; 0 generujących energię Casimira próżni, potwierdzając <em>S</em>[<em>g</em><sub>0</sub>] = 0 jako absolutne minimum globalne. &#9632;</li>
+  </ol>
+
+  <h2 id="sec-3">3. Poziom 3: Rozwiązalność równań Eulera–Lagrange&rsquo;a (&Escr;(&Phi;) = 0) i domknięcie wymiaru <em>D</em> = 4 w sygnaturze (1, 3)</h2>
+  <p>
+    Na wyłonionej w Sekcji 2 płaskiej rozmaitości (&#8477;<sup><em>D</em></sup>, <em>g</em><sub>flat</sub>) o <em>D</em><sub><em>s</em></sub> = 3 wymiarach przestrzennych (Twierdzenia 2.1–2.2) nie ustaliliśmy jeszcze liczby osi ewolucyjnych <em>D</em><sub><em>t</em></sub> (<em>D</em> = <em>D</em><sub><em>s</em></sub> + <em>D</em><sub><em>t</em></sub> = 3 + <em>D</em><sub><em>t</em></sub>) ani sygnatury metryki. Trzeci poziom meta-zasady wariacyjnej <strong>(M3)</strong> żąda, aby wyprowadzone z &delta;<em>S</em> = 0 równania Eulera–Lagrange&rsquo;a (&Escr;(&Phi;) = &delta;<em>S</em>/&delta;&Phi; = 0) posiadały w ewolucji <strong>jednoznaczne rozwiązania zależne w sposób ciągły od danych początkowych</strong> w sensie Hadamarda.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 3.1 (Poziom 3 &mdash; Rozwiązalność równań ekstremum &Escr;(&Phi;) = 0: selekcja <em>D</em><sub><em>t</em></sub> = 1, wymiaru <em>D</em> = 4 oraz sygnatury lorentzowskiej (1, 3)) <em>[por. Hadamard 1923; Courant–Hilbert 1962; Tegmark 1997]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech (&#8477;<sup><em>D</em></sup>, &eta;<sub>(<em>D</em><sub><em>t</em></sub>, 3)</sub>) (<em>D</em> = <em>D</em><sub><em>t</em></sub> + 3, gdzie <em>D</em><sub><em>s</em></sub> = 3 z Twierdzenia 2.1) będzie płaską przestrzenią z niezdegenerowaną metryką o <em>D</em><sub><em>t</em></sub> osiach czasowych i 3 osiach przestrzennych, na której zlinearyzowane równanie Eulera–Lagrange&rsquo;a przyjmuje kanoniczną postać drugiego rzędu (&eta;<sup>&mu;&nu;</sup>&part;<sub>&mu;</sub>&part;<sub>&nu;</sub> + <em>m</em><sup>2</sup>)&Phi; = 0 (<em>m</em> &ge; 0). Wymóg <strong>(M3)</strong> dobrej postawialności zagadnienia początkowego Cauchy&rsquo;ego na hiperpłaszczyźnie <em>x</em><sup>0</sup> = 0 w przestrzeniach Sobolewa <em>H</em><sup><em>s</em></sup> wyznacza:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny (selekcja <em>D</em><sub><em>t</em></sub> = 1, <em>D</em> = 4 i sygnatury (1, 3)):</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Eliminacja sygnatur eliptycznych (<em>D</em><sub><em>t</em></sub> = 0, tj. (0, 3) / (4, 0)):</strong> Przy braku osi o przeciwnym znaku metryki operator jest eliptyczny; dowolnie małe zaburzenia danych początkowych w normie Sobolewa <em>H</em><sup><em>s</em></sup> dowolnego rzędu <em>s</em> &ge; 0 rosną wykładniczo dla każdego <em>x</em><sup>0</sup> &gt; 0.</li>
+      <li><strong>(A2) Eliminacja sygnatur ultrahiperbolicznych (<em>D</em><sub><em>t</em></sub> &ge; 2):</strong> Przy dwóch lub więcej osiach czasowych problem Cauchy&rsquo;ego na <em>x</em><sup>0</sup> = 0 jest źle postawiony z powodu wykładniczej niestabilności modów w podprzestrzeni wieloczasowej.</li>
+      <li><strong>(A3) Wyłączność pojedynczej osi ewolucji (<em>D</em><sub><em>t</em></sub> = 1), wymiaru <em>D</em> = 4 i sygnatury (1, 3):</strong> Jedyną realizacją gwarantującą dobrą postawialność w sensie Hadamarda jest <em>D</em><sub><em>t</em></sub> = 1, co z <em>D</em><sub><em>s</em></sub> = 3 (Twierdzenie 2.1) ustala wymiar czasoprzestrzeni <strong><em>D</em> = 3 + 1 = 4</strong> oraz sygnaturę lorentzowską <strong>(1, 3)</strong> (&eta;<sub>&mu;&nu;</sub> = diag(+1, &minus;1, &minus;1, &minus;1)).</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące (stożek przyczynowy i dwoistość euklidesowa):</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Stożek charakterystyk i prędkość graniczna <em>c</em>:</strong> Symbol główny operatora falowego wyznacza stożek przyczynowy <strong><em>ds</em><sup>2</sup> = &eta;<sub>&mu;&nu;</sub><em>dx</em><sup>&mu;</sup><em>dx</em><sup>&nu;</sup> = 0</strong> oraz skończoną prędkość propagacji <em>c</em>.</li>
+      <li><strong>(B2) Pomost do gałęzi euklidesowej (4, 0):</strong> Analityczna kontynuacja osi czasowej <em>x</em><sup>0</sup> &map; &minus;<em>ix</em><sup>4</sup><sub><em>E</em></sub> przekształca sygnaturę (1, 3) w dualną gałąź euklidesową (4, 0), niezbędną do konstrukcji &sigma;-addytywnej miary kwantowej w Poziomie 5.</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 3.1 (pełne rachunki elementarne krok po kroku):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A &mdash; Krok 1 (Niestabilność Hadamarda dla <em>D</em><sub><em>t</em></sub> = 0 w (A1)):</strong>
+      W bazie ortonormalnej bez osi o przeciwnym znaku (np. sygnatury (4, 0) lub (0, 4)) operator ma postać (&part;<sub>0</sub><sup>2</sup> + &Delta;<sub>&#8477;<sup>3</sup></sub> &minus; <em>m</em><sup>2</sup>)&Phi;(<em>x</em><sup>0</sup>, <strong>x</strong>) = 0. Po transformacji Fouriera względem <strong>x</strong> &isin; &#8477;<sup>3</sup> otrzymujemy (&part;<sub>0</sub><sup>2</sup> &minus; &omega;<sub><strong>k</strong></sub><sup>2</sup>)&Phi;&#770;(<em>x</em><sup>0</sup>, <strong>k</strong>) = 0 (&omega;<sub><strong>k</strong></sub> := &radic;<span style="text-decoration:overline;"><strong>k</strong><sup>2</sup> + <em>m</em><sup>2</sup></span>). Dla danych początkowych &Phi;&#770;(0, <strong>k</strong>) = 0 oraz &part;<sub>0</sub>&Phi;&#770;(0, <strong>k</strong>) = &epsilon;&thinsp;<em>e</em><sup>&minus;&radic;<span style="text-decoration:overline;">&omega;<sub><strong>k</strong></sub></span></sup> (&epsilon; &gt; 0) rozwiązanie wynosi &Phi;&#770;(<em>x</em><sup>0</sup>, <strong>k</strong>) = (&epsilon;/&omega;<sub><strong>k</strong></sub>)<em>e</em><sup>&minus;&radic;<span style="text-decoration:overline;">&omega;<sub><strong>k</strong></sub></span></sup>sinh(&omega;<sub><strong>k</strong></sub><em>x</em><sup>0</sup>) &sim; (&epsilon;/2&omega;<sub><strong>k</strong></sub>)exp(&omega;<sub><strong>k</strong></sub><em>x</em><sup>0</sup> &minus; &radic;<span style="text-decoration:overline;">&omega;<sub><strong>k</strong></sub></span>). Ponieważ czynnik (1 + |<strong>k</strong>|<sup>2</sup>)<sup><em>s</em></sup>&omega;<sub><strong>k</strong></sub><sup>2</sup><em>e</em><sup>&minus;2&radic;<span style="text-decoration:overline;">&omega;<sub><strong>k</strong></sub></span></sup> maleje wykładniczo przy |<strong>k</strong>| &rarr; &infin;, całka w normie Sobolewa jest zbieżna dla <em>dowolnego</em> rzędu <em>s</em> &ge; 0 i zachodzi &parallel;&part;<sub>0</sub>&Phi;(0)&parallel;<sub><em>H</em><sup><em>s</em></sup></sub> = <em>O</em>(&epsilon;) &rarr; 0 przy &epsilon; &rarr; 0, lecz &parallel;&Phi;(<em>x</em><sup>0</sup>)&parallel;<sub><em>L</em><sup>2</sup></sub> = +&infin; dla każdego <em>x</em><sup>0</sup> &gt; 0 i &epsilon; &gt; 0 (<em>przykład Hadamarda 1923</em>).</li>
+    <li><strong>Dowód Części A &mdash; Krok 2 (Niestabilność dla sygnatur ultrahiperbolicznych <em>D</em><sub><em>t</em></sub> &ge; 2 w (A2)):</strong>
+      Dla <em>D</em><sub><em>t</em></sub> &ge; 2 wydzielamy dwie osie czasowe (<em>t</em><sub>1</sub>, <em>t</em><sub>2</sub>) oraz <em>D</em><sub><em>t</em></sub> &minus; 2 + 3 współrzędnych poprzecznych <strong>y</strong>. Transformacja Fouriera względem (<em>t</em><sub>2</sub>, <strong>y</strong>) daje (&part;<sub><em>t</em><sub>1</sub></sub><sup>2</sup> + &Omega;<sub><strong>k</strong></sub><sup>2</sup>)&Phi;&#770; = 0, gdzie &Omega;<sub><strong>k</strong></sub><sup>2</sup> := <strong>k</strong><sub>space</sub><sup>2</sup> + <em>m</em><sup>2</sup> &minus; <em>k</em><sub><em>t</em><sub>2</sub></sub><sup>2</sup> &minus; <strong>k</strong><sub>time,&#8869;</sub><sup>2</sup>. W niepustym stożku |<em>k</em><sub><em>t</em><sub>2</sub></sub>| &gt; &radic;<span style="text-decoration:overline;"><strong>k</strong><sub>space</sub><sup>2</sup> + <em>m</em><sup>2</sup></span> zachodzi &Omega;<sub><strong>k</strong></sub><sup>2</sup> = &minus;&gamma;<sub><strong>k</strong></sub><sup>2</sup> &lt; 0, odtwarzając wykładniczy wzrost sinh(&gamma;<sub><strong>k</strong></sub><em>t</em><sub>1</sub>) &rarr; +&infin; przy |<em>k</em><sub><em>t</em><sub>2</sub></sub>| &rarr; &infin; (<em>Tegmark 1997</em>).</li>
+    <li><strong>Dowód Części A &mdash; Krok 3 (Zachowanie normy <em>H</em><sup><em>s</em></sup> dla <em>D</em><sub><em>t</em></sub> = 1, <em>D</em> = 4 i sygnatury (1, 3) w (A3)):</strong>
+      Jedyną pozostałą wartością jest <strong><em>D</em><sub><em>t</em></sub> = 1</strong>, co w połączeniu z <em>D</em><sub><em>s</em></sub> = 3 (Twierdzenie 2.1) ustala <strong><em>D</em> = 3 + 1 = 4</strong> oraz sygnaturę <strong>(1, 3)</strong>. W równaniu ((1/<em>c</em><sup>2</sup>)&part;<sub><em>t</em></sub><sup>2</sup> &minus; &Delta;<sub>&#8477;<sup>3</sup></sub> + <em>m</em><sup>2</sup>)&Phi; = 0 częstość &omega;<sub><strong>k</strong></sub> = <em>c</em>&radic;<span style="text-decoration:overline;"><strong>k</strong><sup>2</sup> + <em>m</em><sup>2</sup></span> &ge; 0 jest ściśle rzeczywista, a tożsamość Plancherela zachowuje energię modu &omega;<sub><strong>k</strong></sub><sup>2</sup>|&Phi;&#770;(<em>t</em>, <strong>k</strong>)|<sup>2</sup> + |&part;<sub><em>t</em></sub>&Phi;&#770;(<em>t</em>, <strong>k</strong>)|<sup>2</sup> = const w każdej normie <em>H</em><sup><em>s</em></sup>(&#8477;<sup>3</sup>) (<em>Courant–Hilbert 1962</em>).</li>
+    <li><strong>Dowód Części B (stożek charakterystyk i pomost do (4, 0) w (B1)–(B2)):</strong>
+      Symbol główny &sigma;<sub>2</sub>(&xi;) = &eta;<sup>&mu;&nu;</sup>&xi;<sub>&mu;</sub>&xi;<sub>&nu;</sub> = 0 wyznacza stożek <strong><em>ds</em><sup>2</sup> = <em>c</em><sup>2</sup><em>dt</em><sup>2</sup> &minus; <em>d</em><strong>x</strong><sup>2</sup> = 0</strong> (prędkość graniczna <em>c</em>; <strong>B1</strong>), a kontynuacja <em>t</em> &map; &minus;<em>ix</em><sup>4</sup><sub><em>E</em></sub> wiąże (1, 3) z gałęzią euklidesową (4, 0) do kwantyzacji w Poziomie 5 (<strong>B2</strong>). &#9632;</li>
+  </ol>
+
+  <h2 id="sec-4">4. Poziom 4: Lokalność, brak duchów Ostrogradskiego i stabilność z istnienia ekstremum pól (&delta;<sub>&Phi;</sub><em>S</em> = 0)</h2>
+  <p>Na wyłonionej w Sekcjach 2–3 płaskiej 4-wymiarowej czasoprzestrzeni (<em>D</em> = 4, sygnatura (1, 3), Twierdzenia 2.1–3.1) czwarty poziom meta-zasady wariacyjnej <strong>(M4)</strong> bada warunki, jakie musi spełniać funkcjonał działania <em>S</em>[<em>A</em>, &Phi;], aby jego pierwsza wariacja &delta;<sub>&Phi;</sub><em>S</em> = 0 definiowała punktowo lokalne równania Eulera–Lagrange&rsquo;a o energii ograniczonej z dołu (bez duchów Ostrogradskiego oraz bez ucieczki potencjału do &minus;&infin;).</p>
+  <div class="theorem-box">
+    <strong>Twierdzenie 4.1 (Poziom 4a &mdash; Punktowość operatora wariacyjnego i eliminacja wyższych pochodnych: &delta;<sub><em>A</em></sub><em>S</em> = 0 &rArr; <em>S</em><sub>YM</sub> bez duchów Ostrogradskiego) <em>[por. Peetre 1959; Utiyama 1956; Ostrogradski 1850; Chern–Weil]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech w wyprowadzonym wymiarze <strong><em>D</em> = 4</strong> (Twierdzenie 3.1) funkcjonał działania pola cechowania <em>S</em>[<em>A</em>] dla nietrywialnej grupy Liego <em>G</em> &ne; {<em>e</em>} (z niezdegenerowaną formą ad-inwariantną &langle;&middot;, &middot;&rangle;<sub>&#120100;</sub> i pojedynczą stałą <em>e</em> &gt; 0) będzie gładki (<em>C</em><sup>&infin;</sup>) wokół próżni <em>A</em> = 0, wolny od zewnętrznych skal wymiarowych (brak skali odcięcia UV) oraz niech jego operator Eulera–Lagrange&rsquo;a &Escr;(<em>A</em>) = &delta;<em>S</em>/&delta;<em>A</em> spełnia warunek <strong>(M4)</strong> zachowania nośnika konfiguracji (supp(&Escr;(<em>A</em>)) &sube; supp(<em>A</em>)). Wówczas:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;"><li><strong>(A1) Jednoznaczność działania Yanga–Millsa i brak wyższych pochodnych:</strong> Funkcjonał działania redukuje się jednoznacznie (z dokładnością do lokalnej pochodnej zupełnej &theta;&int;&langle;<em>F</em> &wedge; <em>F</em>&rangle;<sub>&#120100;</sub>) do klasycznego działania drugiego rzędu <strong><em>S</em><sub>YM</sub>[<em>A</em>] = (4<em>e</em><sup>2</sup>)<sup>&minus;1</sup>&int; &langle;<em>F</em> &wedge; &starf;<em>F</em>&rangle;<sub>&#120100;</sub></strong> z bezwymiarową stałą sprzężenia (<strong>[<em>e</em>] = 0</strong>), wykluczając operatory z wyższymi pochodnymi (rzędu &ge; 4 w polu <em>A</em>).</li></ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;"><li><strong>(B1) Eliminacja niestabilności Ostrogradskiego i własność Markowa:</strong> Równania ruchu &Escr;(<em>A</em>) = 0 są lokalnymi równaniami różniczkowymi drugiego rzędu wolnymi od duchów Ostrogradskiego o nieograniczonej z dołu energii kinetycznej, a punktowość operatora wyklucza nielokalne jądra całkowe.</li></ul>
+  </div>
+  <p><strong>Dowód Twierdzenia 4.1 (pełne rachunki elementarne krok po kroku):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A (rdzeń dedukcyjny &mdash; twierdzenie Peetre&rsquo;a, Utiyamy i bilans masowy w <em>D</em> = 4):</strong>
+      Z warunku zachowania nośnika supp(&Escr;(<em>A</em>)) &sube; supp(<em>A</em>) dla gładkiego operatora &Escr; na mocy <em>twierdzenia Peetre&rsquo;a–Slováka</em> (dla nieliniowych operatorów zachowujących nośnik) wartość (&Escr;(<em>A</em>))(<em>x</em>) zależy wyłącznie od skończonego dżetu <em>j</em><sup><em>r</em></sup><sub><em>x</em></sub><em>A</em> (<em>r</em> &lt; &infin;) w tym samym punkcie <em>x</em>. Z niezmienniczości pod lokalną grupą cechowania &#119970; = <em>C</em><sup>&infin;</sup>(<em>M</em>, <em>G</em>) (<em>twierdzenie Utiyamy 1956</em>) oraz gładkości <em>C</em><sup>&infin;</sup> wokół próżni <em>A</em> = 0 gęstość działania rozwija się w szereg Taylora z resztą Peana względem krzywizny <em>F</em><sub>&mu;&nu;</sub> ([<em>F</em><sub>&mu;&nu;</sub>] = 2) i jej pochodnych kowariantnych <em>D</em><sub>&mu;</sub> ([<em>D</em><sub>&mu;</sub>] = 1). W wyprowadzonym wymiarze <strong><em>D</em> = 4</strong> ([<em>d</em><sup>4</sup><em>x</em>] = &minus;4) operator wielomianowy o <em>n</em> tensorach <em>F</em><sub>&mu;&nu;</sub> i <em>k</em> pochodnych <em>D</em><sub>&mu;</sub> ma wymiar masowy 2<em>n</em> + <em>k</em>, więc stała sprzężenia <em>c</em><sub><em>n</em>,<em>k</em></sub> przed całką &int;<em>d</em><sup>4</sup><em>x</em>&thinsp;<em>c</em><sub><em>n</em>,<em>k</em></sub><em>D</em><sup><em>k</em></sup><em>F</em><sup><em>n</em></sup> ma wymiar [<em>c</em><sub><em>n</em>,<em>k</em></sub>] = 4 &minus; (2<em>n</em> + <em>k</em>). Brak zewnętrznej skali odcięcia UV ([<em>c</em><sub><em>n</em>,<em>k</em></sub>] &ge; 0) obcina wszystkie człony do nierówności <strong>2<em>n</em> + <em>k</em> &le; 4</strong> (<em>n</em> &ge; 1, <em>k</em> &ge; 0):
+      <span class="eq">2<em>n</em> + <em>k</em> &le; 4 &emsp;&rArr;&emsp; (<em>n</em>, <em>k</em>) &isin; {(1, 0), (1, 1), (1, 2), (2, 0)}</span>
+      Dla <em>n</em> = 1 wszystkie kontrakcje znikają lub redukują się tożsamościowo: <em>g</em><sup>&mu;&nu;</sup><em>F</em><sub>&mu;&nu;</sub> &equiv; 0 (<em>k</em> = 0); brak niezerowego skalarnego 3-tensora w (1, 3) dla <em>D</em><sub>&mu;</sub><em>F</em><sub>&nu;&rho;</sub> (<em>k</em> = 1); zaś dla <em>k</em> = 2 zachodzi <em>D</em><sub>&mu;</sub><em>D</em><sub>&nu;</sub><em>F</em><sup>&mu;&nu;</sup> = &frac12;[<em>F</em><sub>&mu;&nu;</sub>, <em>F</em><sup>&mu;&nu;</sup>] &equiv; 0 (z antysymetrii nawiasu Liego) oraz &epsilon;<sup>&alpha;&beta;&mu;&nu;</sup><em>D</em><sub>&alpha;</sub><em>D</em><sub>&beta;</sub><em>F</em><sub>&mu;&nu;</sub> = &frac12;&epsilon;<sup>&alpha;&beta;&mu;&nu;</sup>[<em>F</em><sub>&alpha;&beta;</sub>, <em>F</em><sub>&mu;&nu;</sub>] (stopień <em>n</em> = 2). Jedynym nieznikającym rozwiązaniem jest zatem <strong><em>n</em> = 2, <em>k</em> = 0</strong>, dla którego [<em>e</em>] = (4 &minus; 4)/2 = <strong>0</strong>, co wyznacza <strong><em>S</em><sub>YM</sub>[<em>A</em>] = (4<em>e</em><sup>2</sup>)<sup>&minus;1</sup>&int; &langle;<em>F</em> &wedge; &starf;<em>F</em>&rangle;<sub>&#120100;</sub></strong> (wraz z pochodną zupełną &theta;&int;&langle;<em>F</em> &wedge; <em>F</em>&rangle;<sub>&#120100;</sub> z <em>twierdzenia Cherna–Weila</em>).</li>
+    <li><strong>Dowód Części B (wnioski towarzyszące &mdash; twierdzenie Ostrogradskiego):</strong>
+      Operatory z wyższymi pochodnymi (2<em>n</em> + <em>k</em> &ge; 6, np. &langle;<em>F</em>, <em>D</em><sup>2</sup><em>F</em>&rangle;) mają wymiar sprzężenia &le; &minus;2 i są wykluczone, co na mocy <em>twierdzenia Ostrogradskiego (1850)</em> eliminuje duchy o nieograniczonej z dołu energii kinetycznej. &#9632;</li>
+  </ol>
+
+<div class="theorem-box">
+    <strong>Twierdzenie 4.2 (Poziom 4b &mdash; Stabilność ekstremum: zwartość grupy cechowania <em>G</em>, nieujemność energii <em>T</em><sup>00</sup> &ge; 0 i potencjał kwartyczny deg&nbsp;<em>P</em> &le; 4, &lambda; &gt; 0) <em>[por. Weyl 1925; Howe–Moore 1979; Weierstrass 1861; Tonelli 1909]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech w <em>D</em> = 4 (Twierdzenie 4.1) funkcjonał działania pola cechowania <em>S</em><sub>YM</sub>[<em>A</em>] (Twierdzenie 4.1) oraz lokalny, <em>G</em>-niezmienniczy wielomian potencjału materii <em>P</em> : <em>V</em> &rarr; &#8477; (na skończenie wymiarowej przestrzeni reprezentacji <em>V</em>) spełniają warunek <strong>(M4)</strong> ograniczoności energii z dołu i istnienia globalnego minimum stanu podstawowego (bez wprowadzania skali odcięcia UV).</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Zwartość grupy cechowania <em>G</em> i dodatniość energii:</strong> Żądanie, aby forma Killinga / iloczyn &langle;&middot;, &middot;&rangle;<sub>&#120100;</sub> zapewniał nieujemną gęstość energii <strong><em>T</em><sup>00</sup> &ge; 0</strong> dla wszystkich generatorów algebry &#120100;, wymusza <strong>zwartość grupy <em>G</em></strong> (oraz unitarność reprezentacji <em>R</em> : <em>G</em> &rarr; U(<em>V</em>)).</li>
+      <li><strong>(A2) Selekcja potencjału kwartycznego i koercywność &lambda; &gt; 0:</strong> Brak skali odcięcia UV oraz istnienie globalnego minimum potencjału <em>P</em>(&Phi;) na niezwartej przestrzeni <em>V</em> ograniczają stopień wielomianu do <strong>deg&nbsp;<em>P</em> &le; 4</strong> oraz wymuszają dodatniość sprzężenia kwartycznego <strong>&lambda; &gt; 0</strong>: <strong><em>P</em>(&Phi;) = &minus;&mu;<sup>2</sup>&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>2</sup> + &lambda;&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>4</sup></strong>.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Stabilna próżnia i mechanizm spontanicznego łamania symetrii:</strong> Dla &mu;<sup>2</sup> &gt; 0 oraz &lambda; &gt; 0 potencjał osiąga stabilne minimum globalne na sferze próżni &parallel;&Phi;<sub>0</sub>&parallel;<sub><em>V</em></sub> = <em>v</em>/&radic;<span style="text-decoration:overline;">2</span> = &mu;/&radic;<span style="text-decoration:overline;">2&lambda;</span> &gt; 0, podczas gdy dla &mu;<sup>2</sup> &le; 0 jedynym minimum jest &Phi;<sub>0</sub> = 0.</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 4.2 (pełne rachunki elementarne krok po kroku):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A &mdash; Krok 1 (Zwartość <em>G</em> i nieujemność <em>T</em><sup>00</sup> &ge; 0 w (A1)):</strong>
+      Dla działania Yanga–Millsa z Twierdzenia 4.1 gęstość energii względem osi czasowej <em>x</em><sup>0</sup> wynosi <em>T</em><sup>00</sup> = (2<em>e</em><sup>2</sup>)<sup>&minus;1</sup>(&langle;<strong>E</strong>, <strong>E</strong>&rangle;<sub>&#120100;</sub> + &langle;<strong>B</strong>, <strong>B</strong>&rangle;<sub>&#120100;</sub>). Gdyby grupa <em>G</em> zawierała niezwarty czynnik prosty (lub niezwarte pchnięcia), to na mocy <em>kryterium zwartości Killinga–Weyla (Weyl 1925)</em> oraz <em>twierdzenia Howe&rsquo;a–Moore&rsquo;a (1979)</em> forma Killinga <em>B</em>(<em>X</em>, <em>Y</em>) = Tr(ad<sub><em>X</em></sub>ad<sub><em>Y</em></sub>) miałaby sygnaturę nieokreśloną (istniałby generator <em>X</em><sub>&minus;</sub> &ne; 0 o &langle;<em>X</em><sub>&minus;</sub>, <em>X</em><sub>&minus;</sub>&rangle;<sub>&#120100;</sub> &lt; 0), generując wzbudzenia o dowolnie ujemnej energii <em>T</em><sup>00</sup> &rarr; &minus;&infin; (brak stanu podstawowego). Dodatnia określoność &langle;<em>X</em>, <em>X</em>&rangle;<sub>&#120100;</sub> &gt; 0 (&forall;<em>X</em> &ne; 0) wymusza więc <strong>zwartość spójnej grupy cechowania <em>G</em></strong> (oraz na mocy <em>twierdzenia Weyla</em> unitarność każdej jej skończenie wymiarowej reprezentacji <em>R</em> : <em>G</em> &rarr; U(<em>V</em>)), gwarantując <strong><em>T</em><sup>00</sup> &ge; 0</strong>.</li>
+    <li><strong>Dowód Części A &mdash; Krok 2 (Bilans wymiarowy potencjału i kryterium Weierstrassa w (A2)):</strong>
+      Z unitarności zwartej grupy <em>G</em> oraz lokalności punktowej (Twierdzenie 4.1) <em>G</em>-niezmienniczy wielomian <em>P</em>(&Phi;) zależy wyłącznie od kwadratu normy &parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>2</sup>. W <em>D</em> = 4 z bezwymiarowości członu kinetycznego [&int;<em>d</em><sup>4</sup><em>x</em>&thinsp;&parallel;&part;<sub>&mu;</sub>&Phi;&parallel;<sub><em>V</em></sub><sup>2</sup>] = &minus;4 + 2 + 2[&Phi;] = 0 wynika kanoniczny wymiar pola skalarnego <strong>[&Phi;] = 1</strong>. Dla ogólnego wyrazu wielomianowego &int;<em>d</em><sup>4</sup><em>x</em>&thinsp;&lambda;<sub>2<em>n</em></sub>&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>2<em>n</em></sup> (<em>n</em> &ge; 1) bilans masowy wynosi:
+      <span class="eq">0 = &minus;4 + [&lambda;<sub>2<em>n</em></sub>] + 2<em>n</em>[&Phi;] = &minus;4 + [&lambda;<sub>2<em>n</em></sub>] + 2<em>n</em> &emsp;&rArr;&emsp; [&lambda;<sub>2<em>n</em></sub>] = 4 &minus; 2<em>n</em></span>
+      Brak skali odcięcia UV ([&lambda;<sub>2<em>n</em></sub>] &ge; 0) obcina stopień wielomianu do 2<em>n</em> &le; 4 (<strong>deg&nbsp;<em>P</em> &le; 4</strong>), wyznaczając <em>P</em>(&Phi;) = &minus;&mu;<sup>2</sup>&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>2</sup> + &lambda;&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>4</sup> (z dokładnością do stałej addytywnej <em>P</em>(0)). Gdyby &lambda; &lt; 0, zachodziłoby lim<sub>&parallel;&Phi;&parallel;&rarr;&infin;</sub> <em>P</em>(&Phi;) = &minus;&infin;, więc na mocy <em>twierdzenia Weierstrassa (1861)</em> ciągły wielomian na niezwartej przestrzeni <em>V</em> &cong; &#8477;<sup>dim&nbsp;<em>V</em></sup> nie posiadałby minimum globalnego (a przy &lambda; = 0 i &mu;<sup>2</sup> &gt; 0 również lim<sub>&parallel;&Phi;&parallel;&rarr;&infin;</sub> <em>P</em>(&Phi;) = &minus;&infin;). Zatem <strong>&lambda; &gt; 0</strong>, co implikuje koercywność <em>P</em>(&Phi;) &ge; <em>c</em><sub>1</sub>&parallel;&Phi;&parallel;<sub><em>V</em></sub><sup>2</sup> &minus; <em>c</em><sub>2</sub> (<em>c</em><sub>1</sub> &gt; 0) oraz stabilne minimum globalne w (B1) (gdzie dla &mu;<sup>2</sup> &gt; 0 różniczkowanie &part;<em>P</em>/&part;(&parallel;&Phi;&parallel;<sup>2</sup>) = &minus;&mu;<sup>2</sup> + 2&lambda;&parallel;&Phi;&parallel;<sup>2</sup> = 0 daje <em>v</em><sup>2</sup> = &mu;<sup>2</sup>/&lambda;). &#9632;</li>
+  </ol>
+
+  <h2 id="sec-5">5. Poziom 5: Kwantowa niezmienniczość ekstremum (&delta;<sub>gauge</sub>&Gamma;<sub>eff</sub> = 0) oraz dynamika grawitacyjna</h2>
+  <p>
+    Ostatni, piąty poziom meta-zasady wariacyjnej <strong>(M5)</strong> bada warunki konieczne tego, aby klasyczne ekstremum &delta;<em>S</em> = 0 przetrwało przejście do teorii kwantowej: całka po trajektoriach musi koncentrować się wokół rozwiązania &delta;<em>S</em> = 0 w granicy &hbar; &rarr; 0<sup>+</sup>, jej miara musi być nieujemna (również dla materii spinorowej), ekstremum kwantowego działania efektywnego &Gamma;<sub>eff</sub> musi zachowywać niezmienniczość cechowania (&delta;<sub>gauge</sub>&Gamma;<sub>eff</sub> = 0), a wariacja po lokalnej koneksji grupy izometrii musi wyznaczać spójną dynamikę grawitacyjną.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 5.1 (Poziom 5a &mdash; Koncentracja miary wokół &delta;<em>S</em> = 0: waga boltzmannowska exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;) i nieujemność wyznacznika Diraca det&nbsp;<em>D</em>(<em>U</em>) &ge; 0) <em>[por. Bochner–Minłos 1959; Osterwalder–Schrader 1973; Dyson 1962]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech <em>S</em><sub><em>E</em></sub>[<em>U</em>, &Phi;, &Psi;] będzie euklidesowym funkcjonałem działania w dualnej gałęzi (4, 0) (Twierdzenie 3.1, Część B2) dla zwartej grupy cechowania <em>G</em> (Twierdzenie 4.2) oraz spinorów w algebrze Clifforda <em>Cl</em>(0, 4) &cong; <em>M</em><sub>2</sub>(&#8461;). Wymóg <strong>(M5)</strong> istnienia &sigma;-addytywnej miary probabilistycznej o skończonej wariacji całkowitej na &#119982;&prime;(&#8477;<sup>4</sup>) koncentrującej się wokół ekstremum &delta;<em>S</em><sub><em>E</em></sub> = 0 przy &hbar; &rarr; 0<sup>+</sup> wymusza:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Jednoznaczność wagi tłumiącej exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;):</strong> Waga konfiguracyjna przyjmuje postać <strong>&rho;[&Phi;] = exp(&minus;<em>S</em><sub><em>E</em></sub>[&Phi;]/&hbar;)</strong> (&hbar; &gt; 0), wykluczając w reżimie miarowym oscylacyjną wagę <em>e</em><sup><em>iS</em><sub><em>E</em></sub>/&hbar;</sup>.</li>
+      <li><strong>(A2) Rzeczywistość i nieujemność wyznacznika Diraca (det&nbsp;<em>D</em>(<em>U</em>) &ge; 0):</strong> Dla euklidesowego operatora Diraca <em>D</em>(<em>U</em>) = <em>i</em>&Gamma;<sup>&mu;</sup><em>D</em><sub>&mu;</sub>(<em>U</em>) + <em>m</em> zachodzi tożsamość <strong>&gamma;<sup>5</sup><em>D</em>(<em>U</em>)&gamma;<sup>5</sup> = <em>D</em>(<em>U</em>)<sup>&dagger;</sup></strong> (skąd det&nbsp;<em>D</em>(<em>U</em>) &isin; &#8477;), a w reprezentacjach wektorowych (<em>R</em> &oplus; <em>R&#772;</em>) i pseudrzeczywistych (<em>degeneracja Kramersa</em>) wartości własne parują się w (&lambda;<sub><em>k</em></sub>, <span style="text-decoration:overline;">&lambda;<sub><em>k</em></sub></span>), gwarantując <strong>det&nbsp;<em>D</em>(<em>U</em>) = &prod;<sub><em>k</em></sub> |&lambda;<sub><em>k</em></sub>|<sup>2</sup> &ge; 0</strong>.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Granica klasyczna i brak globalnej anomalii Wittena:</strong> Przy &hbar; &rarr; 0<sup>+</sup> <em>metoda Laplace&rsquo;a</em> odtwarza klasyczne równania &delta;<em>S</em> = 0, natomiast dla sektorów chiralnych SU(2) zachowanie znaku Pfaffiana Pf(<em>D</em>) &ge; 0 wymaga braku globalnej anomalii homotopijnej &pi;<sub>4</sub>(<em>G</em>) (<em>twierdzenie Wittena 1982</em>).</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 5.1 (pełne rachunki elementarne):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A &mdash; Krok 1 (Waga exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;) z twierdzenia Minłosa–Bochnera i metody Laplace&rsquo;a w (A1)):</strong>
+      Z addytywności działania <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub> + &Phi;<sub>2</sub>] = <em>S</em><sub><em>E</em></sub>[&Phi;<sub>1</sub>] + <em>S</em><sub><em>E</em></sub>[&Phi;<sub>2</sub>] dla rozłącznych nośników i multiplikatywności miary niezależnych podukładów równanie Cauchy&rsquo;ego daje &rho;[&Phi;] = exp(&minus;&alpha;<em>S</em><sub><em>E</em></sub>[&Phi;]). Na mocy <em>twierdzenia Bochnera–Minłosa (1959)</em> istnienie &sigma;-addytywnej miary o skończonej wariacji na &#119982;&prime;(&#8477;<sup>4</sup>) wymaga Re(&alpha;) &gt; 0, a zgodność z odbiciem Osterwaldera–Schradera (<em>Osterwalder–Schrader 1973</em>) wymusza &alpha; &isin; &#8477;, tj. &alpha; = 1/&hbar; &gt; 0. Wokół konfiguracji stacjonarnej &Phi;<sub>cl</sub> (&delta;<em>S</em><sub><em>E</em></sub>/&delta;&Phi;|<sub>&Phi;<sub>cl</sub></sub> = 0) rozwinięcie &Phi; = &Phi;<sub>cl</sub> + &radic;<span style="text-decoration:overline;">&hbar;</span>&thinsp;&eta; daje <em>S</em><sub><em>E</em></sub>[&Phi;]/&hbar; = <em>S</em><sub><em>E</em></sub>[&Phi;<sub>cl</sub>]/&hbar; + &frac12;&langle;&eta;, <em>S</em>&Prime;<sub><em>E</em></sub>[&Phi;<sub>cl</sub>]&eta;&rangle; + <em>O</em>(&radic;<span style="text-decoration:overline;">&hbar;</span>), koncentrując miarę wokół &delta;<em>S</em><sub><em>E</em></sub> = 0 przy &hbar; &rarr; 0<sup>+</sup> (<em>metoda Laplace&rsquo;a</em>).</li>
+    <li><strong>Dowód Części A &mdash; Krok 2 (&gamma;<sup>5</sup>-hermitowskość i parowanie wartości własnych w (A2)):</strong>
+      W algebrze <em>Cl</em>(0, 4) generatory antyhermitowskie (&Gamma;<sup>&mu;</sup>)<sup>&dagger;</sup> = &minus;&Gamma;<sup>&mu;</sup> oraz pochodna kowariantna <em>D</em><sub>&mu;</sub><sup>&dagger;</sup> = &minus;<em>D</em><sub>&mu;</sub> czynią operator <em>i</em>&Gamma;<sup>&mu;</sup><em>D</em><sub>&mu;</sub> hermitowskim. Ponieważ &gamma;<sup>5</sup> = &Gamma;<sup>1</sup>&Gamma;<sup>2</sup>&Gamma;<sup>3</sup>&Gamma;<sup>4</sup> spełnia (&gamma;<sup>5</sup>)<sup>2</sup> = <em>I</em><sub>4</sub> i {&gamma;<sup>5</sup>, &Gamma;<sup>&mu;</sup>} = 0, zachodzi &gamma;<sup>5</sup><em>D</em>(<em>U</em>)&gamma;<sup>5</sup> = &gamma;<sup>5</sup>(<em>i</em>&Gamma;<sup>&mu;</sup><em>D</em><sub>&mu;</sub> + <em>m</em>)&gamma;<sup>5</sup> = &minus;<em>i</em>&Gamma;<sup>&mu;</sup><em>D</em><sub>&mu;</sub> + <em>m</em> = <em>D</em>(<em>U</em>)<sup>&dagger;</sup> &rArr; det&nbsp;<em>D</em>(<em>U</em>) = <span style="text-decoration:overline;">det&nbsp;<em>D</em>(<em>U</em>)</span> &isin; &#8477;. Dla multipletu wektorowego (<em>R</em> &oplus; <em>R&#772;</em>) otrzymujemy det&nbsp;<em>D</em><sub><em>R</em>&oplus;<em>R&#772;</em></sub> = |det&nbsp;<em>D</em><sub><em>R</em></sub>|<sup>2</sup> &ge; 0, zaś dla reprezentacji pseudrzeczywistych (<em>J</em><sub><em>R</em></sub><sup>2</sup> = &minus;<em>I</em>) oraz kwaternionowej struktury <em>Cl</em>(0, 4) &cong; <em>M</em><sub>2</sub>(&#8461;) <em>twierdzenie o degeneracji Kramersa</em> paruje wszystkie mody w dublety o równej krotności, dając <strong>det&nbsp;<em>D</em>(<em>U</em>) = &prod;<sub><em>k</em></sub> |&lambda;<sub><em>k</em></sub>|<sup>2</sup> &ge; 0</strong> (oraz brak zmiany znaku Pfaffiana przy &pi;<sub>4</sub>(<em>G</em>) = 0; <em>Witten 1982</em>). &#9632;</li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 5.2 (Poziom 5b &mdash; Kwantowa niezmienniczość ekstremum pod transformacjami cechowania: &delta;<sub>gauge</sub>&Gamma;<sub>eff</sub> = 0 &rArr; <em>d</em><sup><em>abc</em></sup> = 0 i automatyzm dla Spin(10)) <em>[por. Adler 1969; Bell–Jackiw 1969; Georgi–Glashow 1972; Chevalley 1955]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech &Gamma;<sub>eff</sub>[<em>A</em>] := &minus;&hbar; ln &int; &#119967;&psi;&#119967;&psi;&#772;&thinsp;exp(&minus;<em>S</em><sub><em>E</em></sub>[<em>A</em>, &psi;, &psi;&#772;]/&hbar;) będzie fermionowym działaniem efektywnym dla chiralnej reprezentacji <em>R</em> zwartej grupy <em>G</em>. Wymóg <strong>(M5)</strong>, aby ekstremum &delta;&Gamma;<sub>eff</sub> = 0 zachowywało lokalną symetrię cechowania (&delta;<sub>&Lambda;</sub>&Gamma;<sub>eff</sub>[<em>A</em>] = 0 dla &delta;<sub>&Lambda;</sub><em>A</em><sub>&mu;</sub> = <em>D</em><sub>&mu;</sub>&Lambda;), jest równoważny:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Kasowanie trzeciego symbolu Dynkina:</strong> Wariacja cechowania działania efektywnego wynosi &delta;<sub>&Lambda;</sub>&Gamma;<sub>eff</sub>[<em>A</em>] = (24&pi;<sup>2</sup>)<sup>&minus;1</sup>&int; &Lambda;<sup><em>a</em></sup><em>d</em><sup><em>abc</em></sup>(<em>R</em>)&thinsp;Tr(<em>F</em><sup><em>b</em></sup> &wedge; <em>F</em><sup><em>c</em></sup>), co wymusza warunek <strong><em>d</em><sup><em>abc</em></sup>(<em>R</em>) := Tr<sub><em>R</em></sub>(<em>T</em><sup><em>a</em></sup>{<em>T</em><sup><em>b</em></sup>, <em>T</em><sup><em>c</em></sup>}) = 0</strong> (oraz Tr<sub><em>R</em></sub>(<em>T</em><sup><em>a</em></sup>) = 0 dla anomalii mieszanej grawitacyjno-cechowania).</li>
+      <li><strong>(A2) Twierdzenie Georgiego–Glashowa o bezwarunkowym zaniku dla grup prostych poza SU(<em>N</em> &ge; 3):</strong> W klasyfikacji Cartana–Killinga warunek <em>d</em><sup><em>abc</em></sup>(<em>R</em>) &equiv; 0 jest spełniony tożsamościowo dla wszystkich zwartych grup prostych poza serią <em>A</em><sub><em>N</em>&minus;1</sub> = SU(<em>N</em>) (<em>N</em> &ge; 3) &mdash; w szczególności dla <strong>Spin(10)</strong> (z nieredukowalnym spinorem <strong>16</strong>) oraz <strong><em>E</em><sub>6</sub></strong> (z multipletem <strong>27</strong>).</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Kwantowanie hiperładunku w Modelu Standardowym:</strong> Zanurzenie generacji fermionów w multiplet <strong>16</strong> grupy Spin(10) automatycznie spełnia wszystkie równania kasowania anomalii Modelu Standardowego (Tr(<em>Y</em>) = 0, Tr(<em>Y</em><sup>3</sup>) = 0) i sztywno wyznacza ładunki elektryczne cząstek.</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 5.2 (pełne rachunki elementarne):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A (rdzeń dedukcyjny &mdash; wariacja Fujikawy, ślady dla <em>R&#772;</em> i stopnie Kazimira Chevalleya):</strong>
+      Pod infinitezymalną transformacją chiralną miara Grassmanna zmienia się o jakobian Fujikawy &delta;<sub>&Lambda;</sub>(&#119967;&psi;&#119967;&psi;&#772;) = exp(&minus;<em>i</em>(24&pi;<sup>2</sup>)<sup>&minus;1</sup>&int;&Lambda;<sup><em>a</em></sup><em>d</em><sup><em>abc</em></sup>(<em>R</em>)<em>F</em><sup><em>b</em></sup> &wedge; <em>F</em><sup><em>c</em></sup>), skąd niezmienniczość ekstremum &delta;<sub>&Lambda;</sub>&Gamma;<sub>eff</sub> = 0 wymusza <strong><em>d</em><sup><em>abc</em></sup>(<em>R</em>) = 0</strong> (<em>Adler 1969; Bell–Jackiw 1969</em>). Dla reprezentacji sprzężonej <em>T&#772;</em><sup><em>a</em></sup> = &minus;(<em>T</em><sup><em>a</em></sup>)<sup><em>T</em></sup> zachodzi <em>d</em><sup><em>abc</em></sup>(<em>R&#772;</em>) = &minus;<em>d</em><sup><em>abc</em></sup>(<em>R</em>), więc <em>d</em><sup><em>abc</em></sup> &equiv; 0 dla wszystkich reprezentacji samosprzężonych (<em>B</em><sub><em>n</em></sub>, <em>C</em><sub><em>n</em></sub>, <em>D</em><sub>2<em>k</em></sub>, <em>G</em><sub>2</sub>, <em>F</em><sub>4</sub>, <em>E</em><sub>7</sub>, <em>E</em><sub>8</sub>). Z kolei na mocy <em>twierdzenia Chevalleya (1955)</em> pierścień niezmienników Kazimira dla <em>D</em><sub>5</sub> = &#120112;&#120108;(10) ma stopnie {2, 4, 5, 6, 8}, a dla <em>E</em><sub>6</sub> stopnie {2, 5, 6, 8, 9, 12} &mdash; brak symetrycznego niezmiennika stopnia 3 wymusza <em>d</em><sup><em>abc</em></sup> &equiv; 0 nawet dla zespolonych spinorów <strong>16</strong> w Spin(10) (<em>Georgi–Glashow 1972</em>).</li>
+    <li><strong>Dowód Części B (wnioski towarzyszące &mdash; weryfikacja dla rozkładu <strong>16</strong> &rarr; <em>G</em><sub>SM</sub> w (B1)):</strong>
+      W rozkładzie spinora <strong>16</strong> grupy Spin(10) względem <em>G</em><sub>SM</sub> = SU(3)<sub><em>C</em></sub> &times; SU(2)<sub><em>L</em></sub> &times; U(1)<sub><em>Y</em></sub> (<strong>16</strong> &rarr; (<strong>3</strong>, <strong>2</strong>)<sub>1/6</sub> &oplus; (<strong>3&#772;</strong>, <strong>1</strong>)<sub>&minus;2/3</sub> &oplus; (<strong>3&#772;</strong>, <strong>1</strong>)<sub>1/3</sub> &oplus; (<strong>1</strong>, <strong>2</strong>)<sub>&minus;1/2</sub> &oplus; (<strong>1</strong>, <strong>1</strong>)<sub>1</sub> &oplus; (<strong>1</strong>, <strong>1</strong>)<sub>0</sub>) bezpośrednie sumowanie daje Tr<sub><strong>16</strong></sub>(<em>Y</em>) = 6(&frac16;) + 3(&minus;&frac23;) + 3(&frac13;) + 2(&minus;&frac12;) + 1(1) + 0 = 0 oraz Tr<sub><strong>16</strong></sub>(<em>Y</em><sup>3</sup>) = 6(&frac16;)<sup>3</sup> + 3(&minus;&frac23;)<sup>3</sup> + 3(&frac13;)<sup>3</sup> + 2(&minus;&frac12;)<sup>3</sup> + 1(1)<sup>3</sup> + 0 = (1 &minus; 32 + 4 &minus; 9 + 36)/36 = 0. &#9632;</li>
+  </ol>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 5.3 (Poziom 5c &mdash; Lokalna wariacja grupy izometrii spinorowej: &delta;<sub>(<em>e</em>,&omega;)</sub><em>S</em> = 0 &rArr; równania Einsteina–Cartana z torsją) <em>[por. Cartan 1922; Utiyama 1956; Kibble 1961; Sciama 1962; Lovelock 1971]</em>:</strong>
+    <p style="margin-top:0.5rem;">Niech globalna grupa izometrii spinorowej płaskiej czasoprzestrzeni ISpin(1, 3) = &#8477;<sup>1,3</sup> &rtimes; Spin(1, 3) (Twierdzenie 3.1) zostanie zlokalizowana do grupy cechowania <em>C</em><sup>&infin;</sup>(<em>M</em><sup>4</sup>, ISpin(1, 3)) z 1-formą koneksji &Ascr;<sub>&mu;</sub> = <em>e</em><sup><em>a</em></sup><sub>&mu;</sub><em>P</em><sub><em>a</em></sub> + &frac12;&omega;<sup><em>ab</em></sup><sub>&mu;</sub><em>J</em><sub><em>ab</em></sub> (det&nbsp;<em>e</em><sup><em>a</em></sup><sub>&mu;</sub> &ne; 0) i stałą Newtona <em>G</em><sub><em>N</em></sub> ([<em>G</em><sub><em>N</em></sub>] = &minus;2, Definicja 1.1). Wymóg lokalności i braku wyższych pochodnych (<strong>M4</strong>) wraz z zasadą wariacyjną &delta;<sub><em>e</em></sub><em>S</em> = 0 i &delta;<sub>&omega;</sub><em>S</em> = 0 wyznacza jednoznacznie:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Działanie Einsteina–Hilberta–Palatiniego–Lovelocka:</strong> W <em>D</em> = 4 jedynym kowariantnym działaniem drugiego rzędu jest <strong><em>S</em><sub>grav</sub>[<em>e</em>, &omega;] = (16&pi;<em>G</em><sub><em>N</em></sub>)<sup>&minus;1</sup>&int; &epsilon;<sub><em>abcd</em></sub>&thinsp;<em>e</em><sup><em>a</em></sup> &wedge; <em>e</em><sup><em>b</em></sup> &wedge; <em>R</em><sup><em>cd</em></sup>(&omega;) &minus; 2&Lambda;&int; &epsilon;<sub><em>abcd</em></sub>&thinsp;<em>e</em><sup><em>a</em></sup> &wedge; <em>e</em><sup><em>b</em></sup> &wedge; <em>e</em><sup><em>c</em></sup> &wedge; <em>e</em><sup><em>d</em></sup></strong> (z dokładnością do wyrazów topologicznych).</li>
+      <li><strong>(A2) Równania Einsteina–Cartana i torsja sprzężona ze spinem:</strong> Wariacja względem tetrady (&delta;<em>S</em>/&delta;<em>e</em><sup><em>a</em></sup> = 0) wyznacza równania Einsteina <em>G</em><sub>&mu;&nu;</sub>(&omega;) + &Lambda;<em>g</em><sub>&mu;&nu;</sub> = 8&pi;<em>G</em><sub><em>N</em></sub><em>T</em><sub>&mu;&nu;</sub>, natomiast wariacja względem połączenia spinowego (&delta;<em>S</em>/&delta;&omega;<sup><em>ab</em></sup> = 0) daje algebraiczne równanie Cartana wiążące <strong>torsję <em>T</em><sup><em>a</em></sup> = <em>de</em><sup><em>a</em></sup> + &omega;<sup><em>a</em></sup><sub><em>b</em></sub> &wedge; <em>e</em><sup><em>b</em></sup></strong> z gęstością spinu fermionów.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące:</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Rozgraniczenie reżimu kwantowania:</strong> Ze względu na niezwartość grupy ISpin(1, 3) (<em>twierdzenie Howe&rsquo;a–Moore&rsquo;a</em>) oraz nieograniczoność działania <em>S</em><sub>grav</sub> z dołu pod przeskalowaniem konforemnym (<em>Gibbons–Hawking–Perry 1978</em>), pole grawitacyjne nie podlega kwantowaniu miarą Haara z Twierdzenia 5.1, lecz działa jako klasyczne/efektywne tło lub równanie stanu horyzontów splątania (<em>Jacobson 1995</em>).</li>
+    </ul>
+  </div>
+
+  <p><strong>Dowód Twierdzenia 5.3 (pełne rachunki elementarne):</strong></p>
+  <ol>
+    <li><strong>Dowód Części A (krzywizna iloczynu półprostego &#8477;<sup>1,3</sup> &rtimes; Spin(1, 3), twierdzenie Lovelocka i wariacje w (A1)–(A2)):</strong>
+      W algebrze Liego &#120102;&#120112;&#120109;&#120102;&#120107;(1, 3) nawiasy Liego generatorów translacji <em>P</em><sub><em>a</em></sub> i obrotów <em>J</em><sub><em>ab</em></sub> wynoszą [<em>P</em><sub><em>a</em></sub>, <em>P</em><sub><em>b</em></sub>] = 0 oraz [<em>J</em><sub><em>ab</em></sub>, <em>P</em><sub><em>c</em></sub>] = &eta;<sub><em>bc</em></sub><em>P</em><sub><em>a</em></sub> &minus; &eta;<sub><em>ac</em></sub><em>P</em><sub><em>b</em></sub>. Obliczając 2-formę krzywizny &Fscr; = <em>d</em>&Ascr; + &Ascr; &wedge; &Ascr; dla 1-formy koneksji &Ascr; = <em>e</em><sup><em>a</em></sup><em>P</em><sub><em>a</em></sub> + &frac12;&omega;<sup><em>ab</em></sup><em>J</em><sub><em>ab</em></sub>:
+      <span class="eq">&Fscr; = <em>d</em>&Ascr; + &Ascr; &wedge; &Ascr; = \underbrace{(<em>de</em><sup><em>a</em></sup> + &omega;<sup><em>a</em></sup><sub><em>b</em></sub> &wedge; <em>e</em><sup><em>b</em></sup>)}_{T^a \text{ (torsja)}} P_a + \frac{1}{2}\underbrace{(<em>d</em>&omega;<sup><em>ab</em></sup> + &omega;<sup><em>a</em></sup><sub><em>c</em></sub> &wedge; &omega;<sup><em>cb</em></sup>)}_{R^{ab} \text{ (krzywizna)}} J_{ab}</span>
+      (<em>Kibble 1961; Sciama 1962</em>). Na mocy <em>twierdzenia Lovelocka (1971)</em> w <em>D</em> = 4 jedynym kowariantnym działaniem bez wyższych pochodnych dla tetrady i połączenia spinowego jest działanie Einsteina–Hilberta–Palatiniego <em>S</em><sub>grav</sub>[<em>e</em>, &omega;] (z dokładnością do wyrazów topologicznych Holsta, Nieh–Yana i Gaussa–Bonneta; <strong>A1</strong>). Niezależna wariacja po &omega;<sup><em>ab</em></sup> (wraz z minimalnym sprzężeniem spinorów <em>D</em><sub>&mu;</sub>&psi; = (&part;<sub>&mu;</sub> + &frac14;&omega;<sup><em>ab</em></sup><sub>&mu;</sub>&gamma;<sub><em>ab</em></sub>)&psi;) daje algebraiczne równanie Cartana <em>T</em><sup><em>a</em></sup><sub>&mu;&nu;</sub> + &delta;<sup><em>a</em></sup><sub>&mu;</sub><em>T</em><sup><em>b</em></sup><sub><em>b</em>&nu;</sub> &minus; &delta;<sup><em>a</em></sup><sub>&nu;</sub><em>T</em><sup><em>b</em></sup><sub><em>b</em>&mu;</sub> = 8&pi;<em>G</em><sub><em>N</em></sub>&hbar;&thinsp;<em>S</em><sup><em>a</em></sup><sub>&mu;&nu;</sub>(&psi;), podczas gdy wariacja po tetradzie <em>e</em><sup><em>a</em></sup> wyznacza równania Einsteina–Cartana <em>G</em><sub>&mu;&nu;</sub>(&omega;) + &Lambda;<em>g</em><sub>&mu;&nu;</sub> = 8&pi;<em>G</em><sub><em>N</em></sub><em>T</em><sub>&mu;&nu;</sub> (<strong>A2</strong>).</li>
+    <li><strong>Dowód Części B (niezwartość ISpin(1, 3) i reżim semiklasyczny/termodynamiczny w (B1)):</strong>
+      Z <em>twierdzenia Howe&rsquo;a–Moore&rsquo;a (1979)</em> niezwarta grupa Spin(1, 3) (oraz ISpin(1, 3)) nie posiada wiernych skończenie wymiarowych reprezentacji unitarnych, a euklidesowe działanie Einsteina–Hilberta pod przeskalowaniem konforemnym <em>g</em><sub>&mu;&nu;</sub> &map; &Omega;<sup>2</sup><em>g</em><sub>&mu;&nu;</sub> uzyskuje ujemny wyraz kinetyczny &minus;(&nabla;&Omega;)<sup>2</sup> (<em>Gibbons–Hawking–Perry 1978</em>), co wyklucza zwykłą miarę probabilistyczną na geometrii i sytuuje grawitację w reżimie klasycznym lub termodynamicznym (<em>Jacobson 1995</em>). &#9632;</li>
+  </ol>
+
+
+
+
+  <h2 id="sec-6">6. Synteza: Pełny lagranżjan jako jedyne rozwiązanie meta-zasady (&delta;<em>S</em> = 0)</h2>
+  <p>
+    Zebranie wszystkich pięciu poziomów wykonalności meta-zasady wariacyjnej (Twierdzenia 2.1–5.3) zamyka odwrotny problem rachunku wariacyjnego: wewnątrz dziedziny konfiguracji z Definicji 1.1 istnieje dokładnie jedna spójna struktura geometryczno-dynamiczna oraz dokładnie jedna postać funkcjonału działania.
+  </p>
+
+  <div class="theorem-box">
+    <strong>Twierdzenie 6.1 (Synteza meta-wariacyjna &mdash; Jednoznaczność pełnego lagranżjanu rzeczywistości z wykonalności &delta;<em>S</em> = 0):</strong>
+    <p style="margin-top:0.5rem;">Niech teoria pola na dziedzinie z Definicji 1.1 (z zwartą grupą unifikacji <em>G</em> wolną od anomalii, np. Spin(10) z multipletem <strong>16</strong>, oraz lokalną koneksją ISpin(1, 3)) spełnia pięć warunków wykonalności meta-zasady <strong>(M1)&ndash;(M5)</strong>. Wówczas:</p>
+    <p style="margin-bottom:0.35rem;"><strong>Część A &mdash; Rdzeń dedukcyjny (kanoniczna postać lagranżjanu):</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.55rem;">
+      <li><strong>(A1) Jednoznaczna struktura czasoprzestrzeni:</strong> Wymiar przestrzeni bazowej wynosi <strong><em>D</em> = 4</strong>, próżnia jest płaska i jednospójna (Riem(<em>g</em><sub>0</sub>) &equiv; 0, &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}), ewolucja klasyczna zachodzi w sygnaturze lorentzowskiej <strong>(1, 3)</strong> (stożek <em>ds</em><sup>2</sup> = 0), a kwantyzacja miarowa w dualnej gałęzi euklidesowej <strong>(4, 0)</strong> z wagą exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;).</li>
+      <li><strong>(A2) Jednoznaczny lagranżjan 4D:</strong> Z dokładnością do wyrazów topologicznych gęstość lagranżjanu przyjmuje postać <strong>&Lscr; = &Lscr;<sub>grav</sub>(<em>e</em>, &omega;) + &Lscr;<sub>YM</sub>(<em>A</em>) + &Lscr;<sub>Dirac</sub>(&psi;, <em>e</em>, &omega;, <em>A</em>) + &Lscr;<sub>Higgs</sub>(&Phi;, <em>A</em>) + &Lscr;<sub>Yuk</sub>(&psi;, &Phi;)</strong>, gdzie wszystkie stałe sprzężenia materii i cechowania ([<em>g</em>] = 0, [<em>y</em>] = 0, [&lambda;] = 0) są bezwymiarowe.</li>
+    </ul>
+    <p style="margin-bottom:0.35rem;"><strong>Część B &mdash; Wnioski towarzyszące (granice predykcyjności meta-zasady):</strong></p>
+    <ul style="margin-top:0; margin-bottom:0.2rem;">
+      <li><strong>(B1) Parametry niezdeterminowane przez samą formę &delta;<em>S</em> = 0:</strong> Meta-zasada &delta;<em>S</em> = 0 wyznacza <em>strukturę</em> wszystkich członów lagranżjanu, lecz nie narzuca konkretnych wartości liczbowych stałych sprzężenia (<em>g</em><sub>GUT</sub>, &lambda;, <em>y</em><sub><em>f</em></sub>), skali Plancka <em>G</em><sub><em>N</em></sub>, stałej kosmologicznej &Lambda; ani liczby generacji fermionów (<em>N</em><sub>gen</sub> = 3), które stanowią parametry empiryczne modelu. &#9632;</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%;">Poziom meta-zasady &delta;<em>S</em> = 0</th>
+        <th style="width:37%;">Warunek matematyczny na ekstremum</th>
+        <th style="width:37%;">Wyprowadzona struktura (Twierdzenie)</th>
+      </tr>
+    </thead>
+    <tbody>
+            <tr>
+        <td><strong>1. Stabilność ekstremów stacjonarnych</strong><br>(&delta;<em>S</em> = 0 w granicy eikonalnej i kwantowej)</td>
+        <td>Swoboda asymptotyczna (<em>D</em><sub><em>s</em></sub> &gt; 2) i stabilność <em>d</em><sup>2</sup><em>V</em><sub>eff</sub>/<em>dr</em><sup>2</sup> &gt; 0 (<em>D</em><sub><em>s</em></sub> &lt; 4) (<em>Ehrenfest, Bertrand, Tangherlini</em>)</td>
+        <td>Wymiar przestrzeni <strong><em>D</em><sub><em>s</em></sub> = 3</strong>, prawo odwrotności kwadratów <em>V</em>(<em>r</em>) = &minus;&kappa;&#771;/<em>r</em> (Tw. 2.1).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Globalne minimum tła</strong><br>(<em>S</em>[<em>g</em><sub>0</sub>] = min&nbsp;<em>S</em> = 0)</td>
+        <td>Dodatniość działania i zanik krzywizny przy <em>x</em> &rarr; &infin; (<em>Schoen–Yau, Witten, Bieberbach</em>)</td>
+        <td>Płaska, niezwarta, jednospójna próżnia <strong>Riem(<em>g</em><sub>0</sub>) &equiv; 0, &pi;<sub>1</sub>(<em>M</em>) = {<em>e</em>}</strong> w <em>D</em> &ge; 3 (Tw. 2.2).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Rozwiązalność równań ruchu</strong> (&Escr;(&Phi;) = &delta;<em>S</em>/&delta;&Phi; = 0)</td>
+        <td>Dobra postawialność zagadnienia Cauchy&rsquo;ego w normach Sobolewa <em>H</em><sup><em>s</em></sup> (<em>Hadamard, Tegmark</em>)</td>
+        <td>Selekcja <strong><em>D</em><sub><em>t</em></sub> = 1</strong>, domknięcie <strong><em>D</em> = 4</strong>, sygnatura <strong>(1, 3)</strong> i stożek <em>ds</em><sup>2</sup> = 0 (Tw. 3.1).</td>
+      </tr>
+      <tr>
+        <td><strong>4. Istnienie i stabilność ekstremum pól</strong> (&delta;<sub>&Phi;</sub><em>S</em> = 0)</td>
+        <td>Lokalność <em>Peetre&rsquo;a</em> (2<em>n</em> + <em>k</em> &le; 4), energia <em>T</em><sup>00</sup> &ge; 0 i minimum <em>Weierstrassa</em></td>
+        <td>Działanie <strong><em>S</em><sub>YM</sub></strong> ([<em>e</em>] = 0, brak duchów Ostrogradskiego), <strong>zwartość <em>G</em></strong> oraz <strong>deg&nbsp;<em>P</em> &le; 4, &lambda; &gt; 0</strong> (Tw. 4.1–4.2).</td>
+      </tr>
+      <tr>
+        <td><strong>5. Niezmienniczość ekstremum kwantowego</strong> (&delta;<sub>gauge</sub>&Gamma;<sub>eff</sub> = 0)</td>
+        <td>Koncentracja <em>Laplace&rsquo;a</em>, brak anomalii ABJ (<em>d</em><sup><em>abc</em></sup> = 0) i lokalizacja ISpin(1, 3) (<em>Lovelock</em>)</td>
+        <td>Waga exp(&minus;<em>S</em><sub><em>E</em></sub>/&hbar;), det&nbsp;<em>D</em> &ge; 0, kasowanie anomalii w <strong>Spin(10)</strong> oraz równania <strong>Einsteina–Cartana z torsją</strong> (Tw. 5.1–5.3).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="eq" style="text-align:left; font-size:0.96rem; line-height:1.85;">
+    <strong>Jawna postać wyprowadzonego lagranżjanu w <em>D</em> = 4 (sygnatura (+, &minus;, &minus;, &minus;), &Lscr;<sub>Higgs</sub> = &Lscr;<sub>kin</sub> &minus; <em>P</em>(&Phi;)):</strong><br>
+    &Lscr; = det(<em>e</em>)&thinsp;<span style="font-size:1.25em;">[</span><span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;"><em>c</em><sup>4</sup></span><span style="display:block; padding:0 3px;">16&pi;<em>G</em><sub><em>N</em></sub></span></span> (<em>e</em><sub><em>a</em></sub><sup>&mu;</sup><em>e</em><sub><em>b</em></sub><sup>&nu;</sup><em>R</em><sup><em>ab</em></sup><sub>&mu;&nu;</sub>(&omega;) &minus; 2&Lambda;) &minus; <span style="display:inline-block; vertical-align:middle; text-align:center; line-height:1.1;"><span style="display:block; border-bottom:1px solid currentColor; padding:0 3px;">1</span><span style="display:block; padding:0 3px;">4<em>g</em><sup>2</sup></span></span> <em>g</em><sup>&mu;&rho;</sup><em>g</em><sup>&nu;&sigma;</sup><em>F</em><sub>&mu;&nu;</sub><sup>&alpha;</sup><em>F</em><sub>&rho;&sigma;</sub><sup>&alpha;</sup> + &psi;&#772;<em>i</em>&hbar;<em>c</em>&gamma;<sup><em>a</em></sup><em>e</em><sub><em>a</em></sub><sup>&mu;</sup>(&part;<sub>&mu;</sub> + &frac14;&omega;<sup><em>bc</em></sup><sub>&mu;</sub>&gamma;<sub><em>bc</em></sub> + <em>igA</em><sub>&mu;</sub><sup>&alpha;</sup><em>T</em><sup>&alpha;</sup>)&psi; + &frac12;<em>g</em><sup>&mu;&nu;</sup>(<em>D</em><sub>&mu;</sub>&Phi;)<sup>&dagger;</sup>(<em>D</em><sub>&nu;</sub>&Phi;) &minus; (&minus;&mu;<sup>2</sup>&parallel;&Phi;&parallel;<sup>2</sup> + &lambda;&parallel;&Phi;&parallel;<sup>4</sup>) &minus; (<em>y</em>&thinsp;&psi;&#772;<sub><em>L</em></sub>&Phi;&psi;<sub><em>R</em></sub> + h.c.)<span style="font-size:1.25em;">]</span> + &theta;&thinsp;&epsilon;<sup>&mu;&nu;&rho;&sigma;</sup>Tr(<em>F</em><sub>&mu;&nu;</sub><em>F</em><sub>&rho;&sigma;</sub>)
+  </div>
+
+  <div class="note-box">
+    <strong>Podsumowanie metodologiczne i podziękowania (Audit Trail):</strong>
+    Przedstawione wyprowadzenie dowodzi, że zasada najmniejszego działania (&delta;<em>S</em> = 0) nie jest jedynie wygodnym narzędziem rachunkowym, lecz fundamentalnym kryterium selekcji strukturalnej: sama wykonalność ekstremum na pięciu poziomach wariacji wyznacza wymiar <em>D</em> = 4, płaską próżnię, sygnatury (1, 3) i (4, 0), zwartość grup cechowania, brak duchów Ostrogradskiego oraz strukturę oddziaływań i grawitacji z torsją. Praca jest w pełni samowystarczalna i stanowi niezależne studium fundamentów rachunku wariacyjnego w fizyce teoretycznej.
+  </div>
+
+  <h2 id="bibliografia">Wybrana bibliografia źródłowa</h2>
+  <ol>
+    <li>Bertrand, J., <em>Théorème relatif au mouvement d&rsquo;un point attiré vers un centre fixe</em>, C. R. Acad. Sci. 77 (1873), 849–853.</li>
+    <li>Ehrenfest, P., <em>In what way does it become manifest in the fundamental laws of physics that space has three dimensions?</em>, Proc. KNAW 20 (1917), 200–209.</li>
+    <li>Ostrogradski, M., <em>Mémoires sur les équations différentielles, relatives au problème des isopérimètres</em>, Mem. Acad. St. Petersbourg 6 (1850), 385–517.</li>
+    <li>Weierstrass, K., <em>Vorlesungen über die Theorie der analytischen Funktionen</em>, Berlin (1861).</li>
+    <li>Bieberbach, L., <em>Über die Bewegungsgruppen der Euklidischen Räume</em>, Mathematische Annalen 70 (1911), 297–336.</li>
+    <li>Cartan, É., <em>Les groupes réels simples, finis et continus</em>, Ann. Sci. École Norm. Sup. 31 (1914), 263–355; oraz <em>Sur une généralisation de la notion de courbure de Riemann</em>, C. R. Acad. Sci. 174 (1922), 593–595.</li>
+    <li>Weyl, H., <em>Theorie der Darstellung kontinuierlicher halb-einfacher Gruppen. I</em>, Math. Z. 23 (1925), 271–309.</li>
+    <li>Hadamard, J., <em>Lectures on Cauchy&rsquo;s Problem in Linear Partial Differential Equations</em>, Yale University Press, New Haven (1923).</li>
+    <li>Myers, S. B., Steenrod, N. E., <em>The Group of Isometries of a Riemannian Manifold</em>, Annals of Mathematics 40 (1939), 400–416.</li>
+    <li>Chevalley, C., <em>Invariants of finite groups generated by reflections</em>, American Journal of Mathematics 77 (1955), 778–782.</li>
+    <li>Utiyama, R., <em>Invariant Theoretical Interpretation of Interaction</em>, Physical Review 101 (1956), 1597–1607.</li>
+    <li>Peetre, J., <em>Une caractérisation abstraite des opérateurs différentiels</em>, Mathematica Scandinavica 7 (1959), 211–218.</li>
+    <li>Minłos, R. A., <em>Generalized random processes and their extension to a measure</em>, Trudy Moskov. Mat. Obshch. 8 (1959), 497–518.</li>
+    <li>Kibble, T. W. B., <em>Lorentz Invariance and the Gravitational Field</em>, Journal of Mathematical Physics 2 (1961), 212–221; oraz Sciama, D. W., <em>On the analogy between charge and spin in general relativity</em>, w: <em>Recent Developments in General Relativity</em>, Pergamon, Oxford (1962), 415–439.</li>
+    <li>Tangherlini, F. R., <em>Schwarzschild Field in n Dimensions and the Dimensionality of Space Problem</em>, Nuovo Cimento 27 (1963), 636–651.</li>
+    <li>Courant, R., Hilbert, D., <em>Methods of Mathematical Physics, Vol. II: Partial Differential Equations</em>, Interscience, New York (1962).</li>
+    <li>Dyson, F. J., <em>The Threefold Way. Algebraic Structure of Symmetry Groups and Ensembles in Quantum Mechanics</em>, Journal of Mathematical Physics 3 (1962), 1199–1215.</li>
+    <li>Wolf, J. A., <em>Spaces of Constant Curvature</em>, McGraw-Hill, New York (1967).</li>
+    <li>Adler, S. L., <em>Axial-Vector Vertex in Spinor Electrodynamics</em>, Physical Review 177 (1969), 2426–2438; oraz Bell, J. S., Jackiw, R., <em>A PCAC puzzle: &pi;<sup>0</sup> &rarr; &gamma;&gamma; in the &sigma;-model</em>, Nuovo Cimento A 60 (1969), 47–61.</li>
+    <li>Lovelock, D., <em>The Einstein Tensor and Its Generalizations</em>, Journal of Mathematical Physics 12 (1971), 498–501.</li>
+    <li>Georgi, H., Glashow, S. L., <em>Gauge Theories without Anomalies</em>, Physical Review D 6 (1972), 429–431.</li>
+    <li>Osterwalder, K., Schrader, R., <em>Axioms for Euclidean Green&rsquo;s Functions</em>, Communications in Mathematical Physics 31 (1973), 83–112.</li>
+    <li>Gibbons, G. W., Hawking, S. W., Perry, M. J., <em>Path Integrals and the Indefiniteness of the Gravitational Action</em>, Nuclear Physics B 138 (1978), 141–150.</li>
+    <li>Fujikawa, K., <em>Path-Integral Measure for Gauge-Invariant Fermion Theories</em>, Physical Review Letters 42 (1979), 1195–1198.</li>
+    <li>Howe, R. E., Moore, C. C., <em>Asymptotic properties of unitary representations</em>, Journal of Functional Analysis 32 (1979), 72–96.</li>
+    <li>Schoen, R., Yau, S.-T., <em>Proof of the Positive Action Conjecture in Quantum Relativity</em>, Physical Review Letters 42 (1979), 547–548; oraz Witten, E., <em>A New Proof of the Positive Energy Theorem</em>, Communications in Mathematical Physics 80 (1981), 381–402.</li>
+    <li>Witten, E., <em>An SU(2) Anomaly</em>, Physics Letters B 117 (1982), 324–328.</li>
+    <li>Jacobson, T., <em>Thermodynamics of Spacetime: The Einstein Equation of State</em>, Physical Review Letters 75 (1995), 1260–1263.</li>
+    <li>Tegmark, M., <em>On the dimensionality of spacetime</em>, Classical and Quantum Gravity 14 (1997), L69–L75.</li>
+  </ol>
+
+  <footer>
+    Opracowanie formalne: Jarosław Biesiadziński &bull; Samodzielne studium o zasadzie najmniejszego działania (&delta;<em>S</em> = 0) jako meta-zasadzie wariacyjnej w fizyce teoretycznej.
+  </footer>
+</article>
+</body>
+</html>
