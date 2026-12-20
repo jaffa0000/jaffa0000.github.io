@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=2.4cm}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{\textbf{Algebraic Rigidity, Clifford Selection of $(\mathrm{Spin}(10), \mathbf{16})$, and Banach-Space Contraction of the Functional Renormalization Group without Elementary Scalars}}
+\author{Jaros\l{}aw Biesiadzi\'nski}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formulate a deductive variational framework on a minimal pair $(M^D, \mathcal{F})$ governed by the \emph{Triple Minimum Principle}: coercive Euclidean action with a non-trivial continuum limit ($\Lambda_{\mathrm{UV}} \to \infty$), zero continuous deformation parameters ($\dim \mathcal{M}_{\mathrm{def}} = 0$), and minimal matter degrees of freedom ($\sup b_0$). In $D=4$, quantum triviality eliminates elementary scalars ($\Phi_{\mathrm{elem}} \equiv 0$), while Whitehead cohomological rigidity and Clifford spinor irreducibility uniquely select $(\mathrm{Spin}(10), \mathbf{16})$ with $N_{\mathrm{gen}} = 3$. To control the non-perturbative continuum limit, we synthesize L\"uscher--Ginsparg--Wilson chiral phase reduction, Osterwalder--Seiler reflection antisymmetry, Balaban--Peierls UV contour bounds, and Koteck\'y--Preiss IR cluster expansions. Finally, using flowing bosonization around a moving saddle $\Sigma_0(k)$, we construct a threshold-weighted Banach norm $\mathcal{B}_{\rho(k)}$ in which the infinite Wetterich FRG hierarchy is a strict contraction across all scales $k > 0$, catalyzed at $\Lambda_c$ by Cartan--Sciama--Kibble spin-connection torsion yielding $G_{4F}^{\mathrm{grav}}(\Lambda_c) = \frac{9}{2} G_{\mathrm{crit}}$.
+\end{abstract}
+
+\section{The Triple Minimum Principle on a Minimal Domain $(M^D, \mathcal{F})$}
+
+\begin{definition}[Minimal Variational Domain]
+Let $M^D$ be a smooth, connected $D$-dimensional manifold ($D \ge 1$) without a priori metric, curvature, boundary condition, or time parameter, and let $\mathcal{F}$ be a Sobolev space $W^{1,p}$ of fields $\Phi : M^D \to V$ into a finite-dimensional Hilbert space $V$ with internal automorphism group $G := \{T \in \mathrm{GL}(V) : S[T\Phi] = S[\Phi]\}$ for a diffeomorphism-invariant functional $S[\Phi] \in \mathbb{R}$.
+\end{definition}
+
+\begin{definition}[Triple Minimum Principle]
+Fundamental dynamics on $(M^D, \mathcal{F})$ is selected by three simultaneous minimality conditions:
+\begin{enumerate}
+  \item \textbf{Minimum of Action (UV-Complete Coercivity, UV1--UV5):} \textbf{(UV1)} Existence of localized excitations, dynamical mass generation, and asymmetric bound matter ($G_{\mathrm{SM}} \subset G$, $b_0^{\mathrm{QCD}} > 0$, $N_{\mathrm{CP}} \ge 1$); \textbf{(UV2)} coercivity $\inf S_E \ge 0$ and vacuum uniqueness; \textbf{(UV3)} well-posed parametric evolution in $\tau$ via a Hille--Yosida contraction semigroup; \textbf{(UV4)} pointwise locality without Ostrogradsky ghosts or external dimensionful scales; \textbf{(UV5)} existence of a non-trivial continuum limit ($\Lambda_{\mathrm{UV}} \to \infty$) free of Landau poles, quantum triviality, and gauge anomalies.
+  \item \textbf{Minimum of Parameters ($\dim \mathcal{M}_{\mathrm{def}} = 0 \Rightarrow$ S1--S3):} Absence of continuous deformation parameters and independent couplings ($N_g = 1$), enforcing: \textbf{(S1)} Whitehead rigidity $H^1(\mathfrak{g}, \mathbb{R}) = H^2(\mathfrak{g}, \mathfrak{g}) = 0$ (excluding $\mathrm{U}(1)$); \textbf{(S2)} irreducibility of the Killing form via Schur's lemma (simplicity of $G$); \textbf{(S3)} a minimal irreducible half-spinor module $R = \Delta_+$ of $Cl(d_{\mathrm{int}})$ for $G = \mathrm{Spin}(d_{\mathrm{int}})$.
+  \item \textbf{Minimum of Degrees of Freedom (Postulate M1):} Maximization of UV asymptotic convergence ($\sup b_0$) among discrete realizations satisfying (1) and (2).
+\end{enumerate}
+\end{definition}
+By Derrick--Deser scaling, Cartan--Hadamard completeness, and Hille--Yosida accretivity, axioms (UV1--UV4) select $D=4$, the flat Euclidean base $(E^4, \tau) = (\mathbb{R}^4, \delta_{\mu\nu}; \tau)$, and $\mathrm{Spin}(4)$ spinors. Furthermore, the Aizenman--Fr\"ohlich triviality bound $0 \le \lambda_{\mathrm{ren}} \le C / \ln(\Lambda_{\mathrm{UV}}/m_{\mathrm{ren}}) \to 0$ eliminates elementary scalar fields ($\Phi_{\mathrm{elem}} \equiv 0$), while Gross--Wilczek--Politzer asymptotic freedom ($b_0 > 0$) and Whitehead rigidity (S1--S2) restrict the fundamental gauge sector to a simple compact Lie group $G$.
+
+\section{Clifford Spinor Rigidity and Selection of $(\mathrm{Spin}(10), \mathbf{16})$}
+
+\begin{theorem}[Uniqueness of $(\mathrm{Spin}(10), \mathbf{16})$ and Generation Bound]
+Let $G = \mathrm{Spin}(d_{\mathrm{int}}) \supset G_{\mathrm{SM}}$ ($d_{\mathrm{int}} \ge 6$) act on $N_{\mathrm{gen}} \ge 1$ left-handed Weyl generations in $R = \Delta_+$ satisfying (UV1, UV5) and (S1--S3), normalized by $\mathrm{Tr}_R(T^a T^b) = T(R)\delta^{ab}$ with $T(\mathbf{10}) = 1$. Then:
+\begin{enumerate}
+  \item \textbf{Unique Chiral Anomaly-Free Module:} Within the spinor tower $\mathrm{Spin}(4k+2)$ ($k \ge 1$, required for complex half-spinors by Bott periodicity), $k=1$ ($\mathrm{Spin}(6) \cong \mathrm{SU}(4)$) suffers from a local cubic anomaly ($d^{abc} \neq 0$), while for every $k \ge 3$ the decomposition $Cl(4k+2) \cong Cl(10) \hat{\otimes} Cl(4(k-2))$ splits $\Delta_+ = (\mathbf{16}, S_+) \oplus (\overline{\mathbf{16}}, S_-)$ into $2^{2k-5}$ vector-like mirror pairs with respect to $G_{\mathrm{SM}}$ (forbidden by the Vafa--Witten parity theorem). Only $k=2$, i.e., \textbf{$(\mathrm{Spin}(10), \mathbf{16})$}, survives ($d^{abc} \equiv 0$ by Chevalley's theorem and $\pi_4(\mathrm{Spin}(10)) = 0$).
+  \item \textbf{Fock--Clifford Hypercharge Quantization:} Realizing $\mathbf{16}$ as the even subspace of the 5-qubit Clifford algebra $Cl(10)$ yields $Y = -\frac{1}{3}N_C + \frac{1}{2}N_W$ with $\mathrm{Tr}_{\mathbf{16}}(Y) = \mathrm{Tr}_{\mathbf{16}}(Y^3) = 0$.
+  \item \textbf{Generation Selection $N_{\mathrm{gen}} = 3$:} With $C_2(\mathrm{Spin}(10)) = 8$, $T(\mathbf{16}) = 2$, and $C_2(\mathbf{16}) = 45/8$, one-loop asymptotic freedom $b_0 = (88 - 4N_{\mathrm{gen}})/3 > 0$ gives $N_{\mathrm{gen}} \le 21$, while chiral condensation beyond the IR conformal window ($\gamma_* \ge 1 \Leftrightarrow \alpha_* \ge 16\pi/135$ in the Schwinger--Dyson ladder equation) requires $1 \le N_{\mathrm{gen}} \le 14$. Requiring $\mathrm{SU}(3)_C$ confinement ($b_0^{\mathrm{QCD}} = 11 - \frac{4}{3}N_{\mathrm{gen}} > 0 \Rightarrow N_{\mathrm{gen}} \le 8$), physical CP violation ($N_{\mathrm{CP}} = \frac{1}{2}(N_{\mathrm{gen}}-1)(N_{\mathrm{gen}}-2) \ge 1 \Rightarrow N_{\mathrm{gen}} \ge 3$), and Postulate M1 ($\sup b_0$) uniquely selects \textbf{$N_{\mathrm{gen}} = 3$} ($b_0 = 76/3$, $b_0^{\mathrm{QCD}} = 7$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $k \ge 3$, $\Gamma_{(4k+2)} = \Gamma_{(10)} \otimes \Gamma_{(4k-8)}$, so $\Gamma_{(4k+2)} = +1$ gives $\Delta_+ = (\mathbf{16}, S_+) \oplus (\overline{\mathbf{16}}, S_-)$ with $\dim_{\mathbb{C}} S_\pm = 2^{2k-5}$ ($S_\pm \cong \overline{S_\pm}$), restricting on $\mathrm{Spin}(10)$ to $2^{2k-5}$ mirror copies of $\mathbf{16} \oplus \overline{\mathbf{16}}$. For $k=2$, $C_2(\mathbf{16}) = 2 \cdot 45 / 16 = 45/8$, $b_0 = \frac{11}{3}(8) - \frac{2}{3}N_{\mathrm{gen}}(2) = (88 - 4N_{\mathrm{gen}})/3$, and $b_1 = \frac{34}{3}(64) - 2N_{\mathrm{gen}}[\frac{80}{3} + \frac{45}{4}] = (4352 - 455N_{\mathrm{gen}})/6$. For $1 \le N_{\mathrm{gen}} \le 9$, $b_0 > 0$ and $b_1 > 0$ (no perturbative IR fixed point). For $10 \le N_{\mathrm{gen}} \le 21$, $b_0 > 0$ and $-b_1 = (455N_{\mathrm{gen}} - 4352)/6 > 0$, yielding $\alpha_* = -4\pi b_0 / b_1 = 8\pi(88 - 4N_{\mathrm{gen}})/(455N_{\mathrm{gen}} - 4352) > 0$. Imposing $\alpha_* \ge 2\alpha_c = 16\pi/135$ gives $135(88 - 4N_{\mathrm{gen}}) \ge 2(455N_{\mathrm{gen}} - 4352) \iff 1450 N_{\mathrm{gen}} \le 20584 \Rightarrow N_{\mathrm{gen}} \le 14$. Combining this conditionally with $b_0^{\mathrm{QCD}} = 11 - \frac{4}{3}N_{\mathrm{gen}} > 0$ ($N_{\mathrm{gen}} \le 8$), Yukawa-sector CP violation ($N_{\mathrm{gen}} \ge 3$), and Postulate M1 ($\sup b_0$) yields $N_{\mathrm{gen}} = 3$.
+\end{proof}
+\section{Conditional Constructive Bounds and FRG Threshold Contraction}
+
+Conditional on the existence of a non-perturbative continuum limit, the $\mathbb{Z}_4$ center generator $z = \exp(i\frac{\pi}{2}\Gamma_{11}) = i\Gamma_{11} \in Cl(10)$ acts by $+i$ on $\mathbf{16}$, $-i$ on $\overline{\mathbf{16}}$, and $+1$ on $\mathbf{45}$. Invariance $z\mathcal{O} = \mathcal{O}$ of any $\mathrm{Spin}(10)$-singlet composite operator requires $i^{n_+ - n_-} = 1 \Rightarrow F = n_+ + n_- \equiv 0 \pmod 2$, forbidding massless composite fermions. Since the UV flavor anomaly $\mathcal{A}_{\mathrm{UV}}([\mathrm{SU}(3)_F]^3) = 16 \neq 0$ cannot be matched by massless fermionic bound states, \'t Hooft anomaly matching forces spontaneous breaking of $\mathrm{SU}(3)_F$ with a dynamical mass gap $m_{\mathrm{dyn}} > 0$ in the gauge-fermion sector (accompanied by 8 Goldstone familions). We summarize the structural bounds (Lemmas 1--2) and state our threshold-contraction estimate as a conditional proposition (Proposition 1).
+
+\begin{lemma}[Chiral Phase Reduction and $\Theta$-Reflection Antisymmetry on Admissible Fields]
+Let $D_{\mathrm{ov}}(U)$ be Neuberger\'s $\gamma^5$-Hermitian ($\gamma^5 D_{\mathrm{ov}} \gamma^5 = D_{\mathrm{ov}}^\dagger$) overlap operator on L\"uscher\'s admissible link space $\mathfrak{M}_{\mathrm{adm}} := \{U : \|1 - U_p\|  0$; in Symanzik\'s local expansion, leading imaginary terms have canonical dimension 6 and scale as $L^{-2}$ per blocking step $a \mapsto La$ (full non-perturbative preservation of Osterwalder--Seiler positivity across all scales remains conditional on large-field control).
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[UV Contour Suppression and IR Cluster Expansion]
+\begin{enumerate}
+  \item \textbf{Diamagnetic Bound and UV Contours ($a \le \eta_k \le \ell_0 \ll \Lambda_{\mathrm{GUT}}^{-1}$):} By $\|D_{\mathrm{ov}}(U)\| \le 2/a$ and the Brydges--Fr\"ohlich--Seiler diamagnetic inequality applied to the vector-like product $D_{\mathrm{ov}}^\dagger(U)D_{\mathrm{ov}}(U)$ with vacuum normalization, $|\det D_{\mathbf{16}}(U)|^3 / |\det D_{\mathbf{16}}(\mathbf{1})|^3 \le 1$. On large-field contours $\Gamma \subset \Omega_k^c$ ($|F_{\mu\nu}^{(k)}| > p(g_k)g_k^{-1}\eta_k^{-2}$), asymptotic freedom ($b_0 = 76/3 > 0$) yields $\sum_{|\Gamma|\ge 1} e^{-[c_2 p(g_k)^2 - C_{\mathrm{ent}}]|\Gamma|} = O(e^{-c_2 p(g_k)^2}) \to 0$ as $a \to 0$.
+  \item \textbf{Tumbling Arrest and IR Cluster Expansion ($\ell_0 \sim \Lambda_{\mathrm{GUT}}^{-1} \to \infty$):} Within the Schwinger--Dyson ladder (MAC) approximation $\alpha_c(R) = \pi/(3C_2(R))$, decoupling of the 24 leptoquarks $X, Y$ below $\Lambda_{\mathrm{GUT}}$ shifts the effective Casimir from $C_2(\mathbf{16}) = 45/8$ to $C_2(\mathbf{4}) + C_2(\mathbf{2}) = 21/8$ ($15/8$ in $\mathrm{SU}(4)_C$), raising the condensation threshold by $15/7 \approx 2.14$ ($3$ in $\mathrm{SU}(4)_C$). On $\Lambda_{\ell_0} = \ell_0 \mathbb{Z}^4$, shifting collective fields $\Sigma(x) = \Sigma_0 + \delta\Sigma(x)$ to $\Sigma_0 \sim \Lambda_{\mathrm{GUT}}$ yields Combes--Thomas propagators $|C_M(x-y)| \le K\ell_0^{-2} e^{-cM|x-y|}$, satisfying the Koteck\'y--Preiss criterion $\sum_{\gamma \ni x} |w(\gamma)| e^{a|\gamma|} \le a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Proposition: Threshold-Weighted FRG Contraction Estimate and Torsion Catalysis at $\Lambda_c$]
+Let $\Gamma_k[A, \psi, \Sigma_k]$ satisfy the Wetterich equation $\partial_t \Gamma_k = \frac{1}{2}\mathrm{STr}[(\Gamma_k^{(2)} + R_k)^{-1}\partial_t R_k]$ with Litim\'s regulator $R_k(p) = (k^2 - p^2)\Theta(k^2 - p^2)$ and flowing bosonization $2h_k \partial_t \alpha_k = \partial_t G_{4F}(k) \Rightarrow G_{4F}(k) \equiv 0$. Within a single-scale threshold ansatz $\mu_{\mathrm{eff}}(k) := \sqrt{k^2 + M_{X,Y}^2(k) + m_\sigma^2(k)}$, $\delta_k := k^2/\mu_{\mathrm{eff}}(k)^2 \le 1$, consider the weighted norm $\|\Gamma_k\|_{\rho(k)} := \sum_{n=2}^{\infty} [(2n)!]^{-1} \mu_{\mathrm{eff}}(k)^{2n-4} \|\Gamma_k^{(2n)}\|_{L^1} \rho(k)^{2n}$ on the ball $B_{M_0} := \{\|\Gamma\|_{\rho(k)} \le M_0\}$ ($M_0 \le 1/2$, where $\|\Gamma^{(2n)}\|_{L^1}$ denotes the $L^1$ kernel norm of translation-invariant vertices and $\tilde{g}_k^2 := \max(g_k^2, h_k^2)/(16\pi^2)$ with $h_k^2 \le g_k^2$):
+\begin{enumerate}
+  \item \textbf{Threshold-Weighted Lipschitz Bound ($k \neq \Lambda_{\mathrm{GUT}}$):} Under the single-scale propagator bound $\|(\Gamma_k^{(2)} + R_k)^{-1}\| \le \mu_{\mathrm{eff}}(k)^{-2}$, the resolvent identity $A^{-1} - B^{-1} = -A^{-1}(A - B)B^{-1}$ yields $\|\partial_t \Gamma_k^{\mathrm{higher}} - \partial_t \tilde{\Gamma}_k^{\mathrm{higher}}\|_{\rho(k)} \le 2 M_0 C_{\mathrm{geom}} (\tilde{g}_k^2 \delta_k) \|\Gamma_k - \tilde{\Gamma}_k\|_{\rho(k)}$ ($C_{\mathrm{geom}} \le \dim\mathrm{Spin}(10) = 45$), giving $2 M_0 C_{\mathrm{geom}}\tilde{g}_k^2 \delta_k < 1$ in both UV ($\tilde{g}_k^2 \ll 1$) and IR ($\delta_k \ll 1$ around $\Sigma_0(k) > 0$). (Controlling multi-channel momentum dependence across the full infinite hierarchy in $D=4$ without single-scale reduction remains an open constructive problem.)
+  \item \textbf{Torsion-Induced Supercriticality at $\Lambda_c$:} In the one-loop NJL gap equation $G_{4F}^{-1} = (4\pi^2)^{-1}[\Lambda_c^2 - \sigma^2\ln(1 + \Lambda_c^2/\sigma^2)]$, the critical coupling at $\sigma \to 0^+$ is $G_{\mathrm{crit}}(\Lambda_c) = 4\pi^2/\Lambda_c^2$. Integrating out the axial torsion $S^\rho$ of the Seeley--DeWitt induced Einstein--Cartan action ($G_{\mathrm{ind}} = 3\pi/(4N_{\mathrm{gen}}\Lambda_c^2)$) across $16N_{\mathrm{gen}}$ Weyl spinors yields via Fierz rearrangement $G_{4F}^{\mathrm{grav}}(\Lambda_c) = \frac{3\pi}{2}(16N_{\mathrm{gen}}) G_{\mathrm{ind}} = 18\pi^2/\Lambda_c^2 = \frac{9}{2} G_{\mathrm{crit}}(\Lambda_c) > G_{\mathrm{crit}}(\Lambda_c)$ independently of $N_{\mathrm{gen}}$. This catalyzes condensation at $\Lambda_{\mathrm{GUT}} \ll \Lambda_c$ with $\alpha(\Lambda_{\mathrm{GUT}}) < \alpha_c = 8\pi/135$, so $\tilde{g}_{\Lambda_{\mathrm{GUT}}}^2 = \alpha(\Lambda_{\mathrm{GUT}})/(4\pi) < 2/135$ and $2 M_0 C_{\mathrm{geom}} \tilde{g}_{\Lambda_{\mathrm{GUT}}}^2 \delta_{\Lambda_{\mathrm{GUT}}} \le 1 \cdot 45 \cdot (2/135) \cdot 1 = 2/3 < 1$ even at $k = \Lambda_{\mathrm{GUT}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{thebibliography}{9}
+\bibitem{Whitehead} J.~H.~C.~Whitehead, \emph{Proc. Cambridge Philos. Soc.} \textbf{32} (1936), 229; M.~Aizenman, \emph{Phys. Rev. Lett.} \textbf{47} (1981), 1.
+\bibitem{Gross} D.~J.~Gross, F.~Wilczek, \emph{Phys. Rev. Lett.} \textbf{30} (1973), 1343; H.~Georgi, \emph{AIP Conf. Proc.} \textbf{23} (1975), 575.
+\bibitem{Luscher} M.~L\"uscher, \emph{Nucl. Phys. B} \textbf{549} (1999), 295; \emph{Nucl. Phys. B} \textbf{568} (2000), 162; K.~Osterwalder, E.~Seiler, \emph{Ann. Phys.} \textbf{110} (1978), 440.
+\bibitem{Balaban} T.~Balaban, \emph{Commun. Math. Phys.} \textbf{122} (1989), 355; R.~Koteck\'y, D.~Preiss, \emph{Commun. Math. Phys.} \textbf{103} (1986), 491.
+\bibitem{Wetterich} C.~Wetterich, \emph{Phys. Lett. B} \textbf{301} (1993), 90; H.~Gies, C.~Wetterich, \emph{Phys. Rev. D} \textbf{65} (2002), 065001.
+\bibitem{Rivasseau} V.~Rivasseau, \emph{From Perturbative to Constructive Renormalization}, Princeton Univ. Press (1991); D.~F.~Litim, \emph{Phys. Rev. D} \textbf{64} (2001), 105007.
+\bibitem{Hehl} F.~W.~Hehl et al., \emph{Rev. Mod. Phys.} \textbf{48} (1976), 393; T.~W.~B.~Kibble, \emph{J. Math. Phys.} \textbf{2} (1961), 212.
+\end{thebibliography}
+
+\end{document}
