@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Algebraic Rigidity and Clifford Spinor Selection of $(\mathrm{Spin}(10), \mathbf{16})$\\
+in Scalar-Free Asymptotically Free Gauge Theories}}
+\author{Jaros\l{}aw Biesiadzi\'nski}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate how far algebraic rigidity and ultraviolet (UV) asymptotic freedom constrain gauge-fermion theories without elementary scalar fields. Starting from a smooth manifold $M^D$ equipped with a diffeomorphism-invariant Euclidean action $S[\Phi] \ge 0$, we impose absence of continuous deformation parameters ($\dim \mathcal{M}_{\mathrm{def}} = 0$), Whitehead cohomological rigidity, Clifford half-spinor irreducibility, and anomaly cancellation. While the representation theory of $\mathrm{Spin}(10)$ and its anomaly cancellation are classical, our contribution is twofold: (i) an axiomatic synthesis showing that parameter minimality, quantum triviality ($\Phi_{\mathrm{elem}} \equiv 0$), and Vafa--Witten parity protection isolate $(\mathrm{Spin}(10), \mathbf{16})$ and (jointly with $\mathrm{SU}(3)_C$ confinement, CP violation, and maximization of $b_0$) selects $N_{\mathrm{gen}} = 3$ ($b_0 = 76/3$, $b_0^{\mathrm{QCD}} = 7$) without postulating grand unification \emph{a priori}; and (ii) two quantitative one-loop results in the induced-gravity cascade—a generation-independent torsional supercriticality ratio $G_{4F}^{\mathrm{grav}}/G_{\mathrm{crit}} = 9/2$ and a $3\times$ Casimir threshold jump arresting direct tumbling. The principal limitation of this framework is that the non-perturbative existence of the $D=4$ continuum measure and dynamical symmetry breaking remain open constructive problems; we outline a falsifiable Pati--Salam condensation hypothesis as a phenomenological outlook.
+\end{abstract}
+
+\section{Minimal Variational Setup and Selection Axioms}
+
+\begin{definition}[Minimal Domain and Selection Conditions]
+Let $M^D$ be a smooth, connected manifold ($D \ge 1$) without \emph{a priori} metric, curvature, or boundary conditions, and let $\mathcal{F}$ be a Sobolev space $W^{1,p}$ of fields $\Phi : M^D \to V$ into a finite-dimensional Hilbert space $V$ with internal symmetry group $G := \{T \in \mathrm{GL}(V) : S[T\Phi] = S[\Phi]\}$. We impose four selection conditions:
+\begin{enumerate}
+\item \textbf{Coercive Action and Continuum Limit (A1--A4):} \textbf{(A1)} Non-trivial localized excitations containing $G_{\mathrm{SM}} \subset G$ with $b_0^{\mathrm{QCD}} > 0$ and CP violation ($N_{\mathrm{CP}} \ge 1$); \textbf{(A2)} coercivity $\inf S_E \ge 0$ and unique vacuum; \textbf{(A3)} pointwise locality without Ostrogradsky ghosts or external dimensionful scales; \textbf{(A4)} perturbative asymptotic freedom ($b_0 > 0$) and cancellation of local and global gauge anomalies.
+\item \textbf{Parameter Rigidity ($\dim \mathcal{M}_{\mathrm{def}} = 0 \Rightarrow \text{S1--S3}$):} Absence of continuous deformation parameters and independent couplings ($N_g = 1$): \textbf{(S1)} Whitehead rigidity $H^1(\mathfrak{g}, \mathbb{R}) = H^2(\mathfrak{g}, \mathfrak{g}) = 0$; \textbf{(S2)} irreducibility of the Killing form (simplicity of $G$); \textbf{(S3)} a minimal irreducible half-spinor module $R = \Delta_+$ of $Cl(d_{\mathrm{int}})$ for $G = \mathrm{Spin}(d_{\mathrm{int}})$.
+\item \textbf{Minimal Degrees of Freedom (M1):} Maximization of UV asymptotic convergence ($\sup b_0$) among discrete models satisfying (1) and (2).
+\item \textbf{Continuum Spectral Regularization (Q1):} One-loop fermion determinants in external gauge fields $A_\mu$ are defined via the Dirac zeta-function invariant $\Gamma_{\mathrm{eff}}[A] = -\frac{1}{2}\zeta'_{D_A^\dagger D_A}(0)$ with decay boundary conditions on $\mathbb{R}^4$ and Seeley--DeWitt counterterms subtracted (Hawking 1977).
+\end{enumerate}
+\end{definition}
+\begin{lemma}[Dimensionality $D=4$, Flat Euclidean Base $E^4$, and Absence of Elementary Scalars]
+Under \textbf{(A1--A3)}, Derrick scaling ($D \ge 1 \Rightarrow \dim G \ge 1$), Cartan's closed-subgroup theorem, and Noether--Utiyama gauge localization yield a Lie group $G$ and connection $D_\mu = \partial_\mu + A_\mu$. Principal-symbol symmetry and coercivity \textbf{(A2)} fix Euclidean signature $(D, 0)$, while Yang--Mills scaling $S_{\mathrm{YM}}[A_\lambda] = \lambda^{4-D}S_{\mathrm{YM}}[A]$ \textbf{(A1)} selects $D = 4$ (with Bogomolny bound $S_{\mathrm{YM}}[A] \ge (2\pi^2/e^2)|k|$ for $k \in \mathbb{Z}$). Prior to inducing metric dynamics, the background $g_0$ is non-dynamical: $\mathrm{Riem}(g_0) \equiv 0$ by \textbf{(A2, A3)}, and for a smooth, complete, flat manifold $M^4 \cong \mathbb{R}^4/\Gamma$ (Bieberbach 1911), absence of fixed points excludes orbifold cones while prohibition of minimal geodesic periods $L_\gamma > 0$ \textbf{(A3)} forces $\Gamma = \{e\}$. By the Cartan--Hadamard theorem, $(M^4, g_0) \cong E^4 = (\mathbb{R}^4, \delta_{\mu\nu})$ with $\mathrm{Spin}(4)$ spinors. Furthermore, \textbf{Parameter Rigidity} ($\dim \mathcal{M}_{\mathrm{def}} = 0$) forbids continuous quartic and Yukawa couplings, enforcing $\Phi_{\mathrm{elem}} \equiv 0$ (consistent with Aizenman--Fr\"ohlich triviality $\lambda_{\mathrm{ren}} \to 0$ in $D=4$), while Whitehead rigidity \textbf{(S1--S2)} eliminates $\mathrm{U}(1)$ factors and restricts $G$ to a simple compact Lie group with $b_0 > 0$.
+\end{lemma}
+
+\section{Main Result: Clifford Rigidity and Selection of $(\mathrm{Spin}(10), \mathbf{16})$}
+
+\begin{theorem}[Uniqueness of $(\mathrm{Spin}(10), \mathbf{16})$ and Generation Selection]
+Let $G$ be a simple compact Lie group containing $G_{\mathrm{SM}}$ acting on $N_{\mathrm{gen}} \ge 1$ left-handed Weyl generations in $R$ satisfying \textbf{(A1, A4)} and \textbf{(S1--S3)}, normalized by $\mathrm{Tr}_R(T^a T^b) = T(R)\delta^{ab}$ with $T(\mathbf{10}) = 1$ for $\mathfrak{so}(10)$. Then:
+\begin{enumerate}
+\item \textbf{Unique Chiral Anomaly-Free Module:} By Axiom \textbf{(S3)}, the gauge group is restricted to the spinor series $G = \mathrm{Spin}(d_{\mathrm{int}})$ acting on its irreducible half-spinor module $R = \Delta_+$ (thus excluding non-spinor GUT realizations such as $\mathrm{SU}(5)$ or $\mathrm{E}_6$ by definition, while $\mathrm{Spin}(2n+1)$ and $\mathrm{Spin}(4k)$ admit only real or pseudoreal spinors). Within the complex spinor tower $\mathrm{Spin}(4k+2)$ ($k \ge 1$ by Bott periodicity), $k=1$ ($\mathrm{Spin}(6) \cong \mathrm{SU}(4)$) suffers from a local cubic anomaly ($d^{abc} \neq 0$), whereas for every $k \ge 3$ the decomposition $Cl(4k+2) \cong Cl(10)\,\widehat{\otimes}\,Cl(4(k-2))$ splits $\Delta_+ = (\mathbf{16}, S_+) \oplus (\overline{\mathbf{16}}, S_-)$ into $2^{2k-5}$ physical mirror copies of $\mathbf{16}\oplus\overline{\mathbf{16}}$ under $G_{\mathrm{SM}}$ (so the $\mathrm{Spin}(10)$ gauge sector is vector-like; for $\Phi_{\mathrm{elem}} \equiv 0$ and $\theta = 0$, the Vafa--Witten theorem prevents $\mathrm{Spin}(10)$ gauge dynamics from spontaneously breaking parity to yield a net chiral IR spectrum). Only $k = 2$, i.e., $(\mathrm{Spin}(10), \mathbf{16})$, survives ($d^{abc} \equiv 0$ by Chevalley's theorem and $\pi_4(\mathrm{Spin}(10)) = 0$ by Witten's homotopy test).
+\item \textbf{Fock--Clifford Hypercharge Quantization:} Acting on the Clifford vacuum $|0\rangle \equiv \nu_R^c$ with three color creation operators $a_i^\dagger \sim (\mathbf{3},\mathbf{1})_{-1/3}$ ($i=1,2,3$, occupation $N_C$) and two weak operators $a_\alpha^\dagger \sim (\mathbf{1},\mathbf{2})_{+1/2}$ ($\alpha=4,5$, occupation $N_W$), the even-grade subspace $\Lambda^{\mathrm{even}}(\mathbb{C}^5) \cong \mathbf{16}$ ($N_C + N_W \in \{0,2,4\}$) yields $Y = -\frac{1}{3}N_C + \frac{1}{2}N_W$ and exact $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L$ multiplicities $\binom{3}{N_C}\binom{2}{N_W}$, where $\psi_R^c \equiv C\overline{\psi}_R^T$ denote \emph{left-handed} charge-conjugate Weyl spinors with $Y(\psi_R^c) = -Y(\psi_R)$, satisfying $\mathrm{Tr}_{\mathbf{16}}(Y) = \mathrm{Tr}_{\mathbf{16}}(Y^3) = 0$:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Left-handed state ($\mathbf{16}$)} & $\nu_R^c$ & $Q_L=(u_L, d_L)$ & $e_R^c$ & $u_R^c$ & $d_R^c$ & $L_L=(\nu_L, e_L)$ \\
+\midrule
+$(N_C, N_W)$ & $(0,0)$ & $(1,1)$ & $(0,2)$ & $(2,0)$ & $(2,2)$ & $(3,1)$ \\
+Multiplicity & $1$ & $3\times 2 = 6$ & $1$ & $3$ & $3$ & $2$ \\
+$Y = -\frac{1}{3}N_C + \frac{1}{2}N_W$ & $0$ & $+\frac{1}{6}$ & $+1$ & $-\frac{2}{3}$ & $+\frac{1}{3}$ & $-\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\item \textbf{Generation Selection $N_{\mathrm{gen}} = 3$:} For integer $N_{\mathrm{gen}} \ge 1$, one-loop asymptotic freedom ($b_0 > 0$) gives $N_{\mathrm{gen}} < 22$ ($N_{\mathrm{gen}} \le 21$), while $\mathrm{SU}(3)_C$ asymptotic freedom ($b_0^{\mathrm{QCD}} = 11 - \frac{4}{3}N_{\mathrm{gen}} > 0$) narrows this to $N_{\mathrm{gen}} \le 8$. Together with physical CP violation ($N_{\mathrm{CP}} = \frac{1}{2}(N_{\mathrm{gen}}-1)(N_{\mathrm{gen}}-2) \ge 1 \Rightarrow N_{\mathrm{gen}} \ge 3$), this leaves $N_{\mathrm{gen}} \in \{3,\dots,8\}$; Postulate \textbf{M1} ($\sup b_0$) then selects $N_{\mathrm{gen}} = 3$ ($b_0 = 76/3$, $b_0^{\mathrm{QCD}} = 7$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $k \ge 3$, $\Gamma_{(4k+2)} = \Gamma_{(10)} \otimes \Gamma_{(4k-8)}$, so $\Gamma_{(4k+2)} = +1$ gives $\Delta_+ = (\mathbf{16}, S_+) \oplus (\overline{\mathbf{16}}, S_-)$ with $\dim_{\mathbb{C}} S_\pm = 2^{2k-5}$ ($S_\pm \cong \overline{S_\pm}$), restricting on $\mathrm{Spin}(10)$ to $2^{2k-5}$ mirror pairs $\mathbf{16} \oplus \overline{\mathbf{16}}$. For $k=2$, $C_2(\mathrm{Spin}(10)) = 8$, $T(\mathbf{16}) = 2$, and $C_2(\mathbf{16}) = 2\cdot 45/16 = 45/8$, yielding $b_0 = \frac{11}{3}(8) - \frac{2}{3}N_{\mathrm{gen}}(2) = (88 - 4N_{\mathrm{gen}})/3 > 0 \Leftrightarrow N_{\mathrm{gen}} \le 21$ and two-loop coefficient $b_1 = \frac{34}{3}(64) - 2N_{\mathrm{gen}}[\frac{80}{3} + \frac{45}{4}] = (4352 - 455N_{\mathrm{gen}})/6 > 0$ for $N_{\mathrm{gen}} \le 9$. Intersecting $N_{\mathrm{gen}} \le 8$ ($b_0^{\mathrm{QCD}} > 0$) with $N_{\mathrm{gen}} \ge 3$ ($N_{\mathrm{CP}} \ge 1$) leaves $N_{\mathrm{gen}} \in \{3,\dots,8\}$, where $b_0(N_{\mathrm{gen}})$ attains its unique maximum $76/3$ at $N_{\mathrm{gen}} = 3$. Explicit summation over the $16$ states in the table yields $\mathrm{Tr}_{\mathbf{16}}(Y) = 1(0) + 6(\frac{1}{6}) + 1(1) + 3(-\frac{2}{3}) + 3(+\frac{1}{3}) + 2(-\frac{1}{2}) = 0$ and $\mathrm{Tr}_{\mathbf{16}}(Y^3) = 6(\frac{1}{216}) + 1(1) + 3(-\frac{8}{27}) + 3(\frac{1}{27}) + 2(-\frac{1}{8}) = \frac{1 + 36 - 28 - 9}{36} = 0$.
+\end{proof}
+
+\section{Constructive Limitations and Falsifiable Phenomenological Outlook}
+
+Theorem 1 establishes an algebraic uniqueness result at the level of Lie algebras, Clifford modules, and perturbative beta functions. Turning this into a complete physical theory requires resolving two open constructive problems and testing a concrete phenomenological hypothesis:
+\begin{enumerate}
+\item \textbf{Open Constructive Problems (Measure and IR Phase):} Defining the full path-integral measure $\mathcal{D}A\,\Delta_{\mathrm{FP}}[A]\,e^{-S_{\mathrm{YM}}[A]-\Gamma_{\mathrm{eff}}[A]}$ with non-perturbative Osterwalder--Schrader reflection positivity in $D=4$ remains open (the Millennium Yang--Mills problem), although UV instanton sectors $k \neq 0$ are suppressed as $\exp(-S_{\mathrm{YM}}) \le (\Lambda_{\mathrm{dyn}}/\mu)^{(76/3)|k|}$ via $g^{-2}(\mu) = \frac{19}{6\pi^2}\ln(\mu/\Lambda_{\mathrm{dyn}})$ ($b_0/(8\pi^2) = 19/(6\pi^2)$). Furthermore, while the $\mathbb{Z}_4 \subset Cl(10)$ center forbids massless composite fermions and the flavor anomaly $16 \in \Omega_5^{\mathrm{Spin}}(B\mathrm{SU}(3)_F) \cong \mathbb{Z}$ excludes $\mathrm{SU}(3)_F$-preserving gapped TQFTs (C\'ordova--Ohmori 2020), proving dynamical chiral condensation rigorously beyond ladder approximations remains open.
+\item \textbf{Phenomenological Hypothesis (Pati--Salam RGE Window):} Using one-loop coefficients $(b_1,b_2,b_3)_{\mathrm{SM}} = (-\frac{41}{6}, \frac{19}{6}, 7)$ below $M_I$ and $(b_{2R},b_{2L},b_4)_{\mathrm{PS}} = (\frac{7}{3}, \frac{5}{3}, \frac{13}{2})$ on $[M_I, \Lambda_{\mathrm{GUT}}]$ against $\overline{\mathrm{MS}}$ inputs at $M_Z$ ($\alpha_3^{-1} \approx 8.47$, $\alpha_2^{-1} \approx 29.57$, $\alpha_1^{-1} \approx 59.00$) yields a consistent threshold window around $M_I \approx 1.2 \times 10^{11}\,\mathrm{GeV}$ and $\Lambda_{\mathrm{GUT}} \approx 6.5 \times 10^{15}\,\mathrm{GeV}$ (up to factor $2\text{--}5$ heavy-threshold uncertainties), predicting proton decay $\tau(p \to e^+\pi^0) \approx 1.5 \times 10^{35\pm 1}\,\mathrm{yr}$ within reach of Hyper-Kamiokande.\n\end{enumerate}
+
+\begin{proposition}[One-Loop Torsion Supercriticality and Casimir Tumbling Arrest]
+Within the one-loop induced-gravity and ladder MAC approximations, two parameter-free quantitative mechanisms govern symmetry breaking below $\Lambda_c$:
+\begin{enumerate}
+\item \textbf{Generation-Independent Torsion Supercriticality ($9/2$):} Integrating out axial spin-connection torsion $S^\rho$ in the Seeley--DeWitt induced Einstein--Cartan action ($G_{\mathrm{ind}} = 3\pi/(4N_{\mathrm{gen}}\Lambda_c^2)$ with $\Lambda_c = \sqrt{2}\pi M_{\mathrm{Pl}}$) coupled to $16N_{\mathrm{gen}}$ Weyl spinors yields via Fierz projection onto the scalar channel $(\bar{\psi}\psi)^2$ a four-fermion coupling
+\[
+G_{4F}^{\mathrm{grav}}(\Lambda_c) = \frac{3\pi}{2}(16N_{\mathrm{gen}})G_{\mathrm{ind}} = \frac{18\pi^2}{\Lambda_c^2} = \frac{9}{2}\,G_{\mathrm{crit}}(\Lambda_c) > G_{\mathrm{crit}}(\Lambda_c)
+\]
+independently of $N_{\mathrm{gen}}$ (where $G_{\mathrm{crit}}(\Lambda_c) = 4\pi^2/\Lambda_c^2$ is the one-loop gap threshold).
+\item \textbf{Casimir Threshold Jump ($3\times$ and $15/7$):} First-stage condensation in $\mathbf{16}\otimes\overline{\mathbf{16}} \to \mathbf{45}_A$ breaks $\mathrm{Spin}(10) \to G_{\mathrm{PS}} = \mathrm{SU}(4)_C \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$, decoupling $24$ heavy $X,Y$ bosons. This lowers the fermion Casimir from $C_2(\mathbf{16}) = 45/8$ to $C_2(\mathbf{4}) = 15/8$ in $\mathrm{SU}(4)_C$ ($C_2(\mathbf{4}) + C_2(\mathbf{2}) = 21/8$ in $G_{\mathrm{PS}}$), raising the ladder threshold $\alpha_c(R) = \pi/(3C_2(R))$ by a factor of $3$ in $\mathrm{SU}(4)_C$ and $15/7 \approx 2.14$ in $G_{\mathrm{PS}}$, thereby arresting direct tumbling until radiative Coleman--Weinberg condensation of a composite triplet $\Delta_R \subset \overline{\mathbf{126}}_S$ at $M_I$.
+\end{enumerate}
+\end{proposition}
+
+\begin{thebibliography}{9}
+\bibitem{HawkingBieberbach} S.~W.~Hawking, \emph{Commun. Math. Phys.} \textbf{55}, 133 (1977); L.~Bieberbach, \emph{Math. Ann.} \textbf{70}, 297 (1911); J.~H.~C.~Whitehead, \emph{Proc. Cambridge Philos. Soc.} \textbf{32}, 229 (1936).
+\bibitem{AizenmanFrohlich} M.~Aizenman, \emph{Phys. Rev. Lett.} \textbf{47}, 1 (1981); J.~Fr\"ohlich, \emph{Nucl. Phys. B} \textbf{200}, 281 (1982).
+\bibitem{GrossWilczekGeorgi} D.~J.~Gross and F.~Wilczek, \emph{Phys. Rev. Lett.} \textbf{30}, 1343 (1973); H.~Georgi, \emph{AIP Conf. Proc.} \textbf{23}, 575 (1975).
+\bibitem{WittenVafa} E.~Witten, \emph{Phys. Lett. B} \textbf{117}, 324 (1982); C.~Vafa and E.~Witten, \emph{Nucl. Phys. B} \textbf{234}, 173 (1984).
+\bibitem{tHooftCordova} G.~'t~Hooft, \emph{NATO Adv. Study Inst. Ser. B Phys.} \textbf{59}, 135 (1980); C.~C\'ordova and K.~Ohmori, arXiv:1910.04962 (2020).
+\bibitem{SakharovHehl} A.~D.~Sakharov, \emph{Dokl. Akad. Nauk SSSR} \textbf{177}, 70 (1967); F.~W.~Hehl \emph{et al.}, \emph{Rev. Mod. Phys.} \textbf{48}, 393 (1976); T.~W.~B.~Kibble, \emph{J. Math. Phys.} \textbf{2}, 212 (1961).
+\bibitem{RabyColeman} S.~Raby, S.~Dimopoulos, and L.~Susskind, \emph{Nucl. Phys. B} \textbf{169}, 373 (1980); S.~Coleman and E.~Weinberg, \emph{Phys. Rev. D} \textbf{7}, 1888 (1973).
+\end{thebibliography}
+
+\end{document}
