@@ -1,0 +1,224 @@
+plik background.js:
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.type !== "RUN_CMD") {
+    return;
+  }
+
+  // Opcjonalna kontrola, że żądanie pochodzi ze strony, na której
+  // rozszerzenie ma działać. Dopasuj domenę do manifest.json.
+  const allowedHost = "jaffa0000.github.io/test/";
+
+  if (!sender.url || new URL(sender.url).hostname !== allowedHost) {
+    sendResponse({ output: "Zablokowano żądanie z nieautoryzowanej strony." });
+    return;
+  }
+
+  if (typeof request.command !== "string" || !request.command.trim()) {
+    sendResponse({ output: "Brak komendy do wykonania." });
+    return;
+  }
+
+  chrome.runtime.sendNativeMessage(
+    "com.lean.bridge",
+    { type: "CMD", command: request.command },
+    response => {
+      if (chrome.runtime.lastError) {
+        sendResponse({
+          output: "Błąd połączenia z hostem: " +
+            chrome.runtime.lastError.message
+        });
+        return;
+      }
+
+      sendResponse(response ?? { output: "Host nie zwrócił odpowiedzi." });
+    }
+  );
+
+  // Pozostawia kanał otwarty do czasu odpowiedzi asynchronicznej.
+  return true;
+});
+
+plik content.js:
+
+(() => {
+  // Nie instaluj panelu ponownie, jeśli skrypt został wstrzyknięty drugi raz.
+  if (window.__leanBridgeInstalled) return;
+  window.__leanBridgeInstalled = true;
+
+  let isBusy = false;
+  let lastProcessedCommand = "";
+
+  const panel = document.createElement("div");
+  panel.style.cssText = [
+    "position:fixed",
+    "bottom:20px",
+    "right:20px",
+    "z-index:2147483647",
+    "background:#1e1e1e",
+    "color:#fff",
+    "padding:12px",
+    "border-radius:8px",
+    "font:13px sans-serif",
+    "box-shadow:0 4px 12px rgba(0,0,0,.4)",
+    "width:300px"
+  ].join(";");
+
+  panel.innerHTML = `
+    <div style="font-weight:bold;margin-bottom:8px">Lean Bridge for Opera</div>
+    <button id="leanBridgeRun" type="button">Uruchom ostatnią komendę</button>
+    <div id="leanBridgeStatus" style="margin-top:8px;color:#ccc">
+      Gotowy. Komendy wymagają potwierdzenia.
+    </div>
+  `;
+
+  document.documentElement.appendChild(panel);
+
+  const status = panel.querySelector("#leanBridgeStatus");
+  const runButton = panel.querySelector("#leanBridgeRun");
+
+  function getLatestCodeBlock() {
+    const blocks = [...document.querySelectorAll("pre code")]
+      .filter(el => !panel.contains(el));
+
+    return blocks.length ? blocks.at(-1).innerText.trim() : "";
+  }
+
+  function sendCommand(command) {
+    if (isBusy) return;
+
+    if (!globalThis.chrome?.runtime?.sendMessage) {
+      status.textContent =
+        "Nie można połączyć się z rozszerzeniem. Sprawdź jego uprawnienia.";
+      return;
+    }
+
+    isBusy = true;
+    runButton.disabled = true;
+    status.textContent = "Wysyłanie komendy do lokalnego hosta…";
+
+    chrome.runtime.sendMessage(
+      { type: "RUN_CMD", command },
+      response => {
+        const runtimeError = chrome.runtime.lastError;
+
+        if (runtimeError) {
+          status.textContent = `Błąd rozszerzenia: ${runtimeError.message}`;
+          isBusy = false;
+          runButton.disabled = false;
+          return;
+        }
+
+        const output = response?.output ?? "Brak odpowiedzi z lokalnego hosta.";
+        insertReply(
+          `WYNIK Z TERMINALA:\n${output}\n\n` +
+          "Sprawdź wynik przed wykonaniem kolejnych kroków."
+        );
+      }
+    );
+  }
+
+  function insertReply(text) {
+    const fields = [...document.querySelectorAll(
+      'textarea, [contenteditable="true"]'
+    )].filter(el =>
+      !panel.contains(el) &&
+      el.offsetParent !== null &&
+      !el.disabled &&
+      !el.readOnly
+    );
+
+    const input = fields.at(-1);
+
+    if (!input) {
+      status.textContent =
+        "Nie znaleziono widocznego pola wpisywania odpowiedzi.";
+      isBusy = false;
+      runButton.disabled = false;
+      return;
+    }
+
+    input.focus();
+
+    if (input instanceof HTMLTextAreaElement) {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLTextAreaElement.prototype,
+        "value"
+      ).set;
+
+      setter.call(input, text);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      input.textContent = text;
+      input.dispatchEvent(new InputEvent("input", {
+        bubbles: true,
+        inputType: "insertText",
+        data: text
+      }));
+    }
+
+    status.textContent =
+      "Wynik wstawiono do pola. Sprawdź go i wyślij ręcznie.";
+
+    // Celowo nie klikamy przycisku wysyłania automatycznie.
+    isBusy = false;
+    runButton.disabled = false;
+  }
+
+  runButton.addEventListener("click", () => {
+    const command = getLatestCodeBlock();
+
+    if (!command) {
+      status.textContent = "Nie znaleziono bloku kodu na stronie.";
+      return;
+    }
+
+    if (command === lastProcessedCommand) {
+      status.textContent = "Ten blok kodu został już uruchomiony.";
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "Czy na pewno uruchomić tę komendę na komputerze?\n\n" +
+      command.slice(0, 1500)
+    );
+
+    if (!confirmed) {
+      status.textContent = "Anulowano.";
+      return;
+    }
+
+    lastProcessedCommand = command;
+    sendCommand(command);
+  });
+})();
+
+plik manifest.json :
+
+{
+  "manifest_version": 3,
+  "name": "Lean Bridge for Opera",
+  "version": "1.0.0",
+  "description": "Łączy stronę czatu z lokalnym mostkiem Lean 4.",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://jaffa0000.github.io/test/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jaffa0000.github.io/test/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
