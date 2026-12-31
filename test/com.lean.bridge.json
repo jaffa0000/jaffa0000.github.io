@@ -1,0 +1,9 @@
+{
+  "name": "com.lean.bridge",
+  "description": "Mostek Google AI do terminala Lean 4",
+  "path": "C:\\lean-bridge\\host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://adophcipnfgefoigifhcbfeingkagdjk/"
+  ]
+}
